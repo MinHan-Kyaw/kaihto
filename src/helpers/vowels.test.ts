@@ -43,13 +43,7 @@ describe('getVowelLabel', () => {
 
   describe('given a mark above or below the consonant', () => {
     it('shows the mark on a dotted circle', () => {
-      expect(['-ิ', '-ุ', 'เ-ีย', '-ัวะ', '-ำ'].map((id) => getVowelLabel(vowel(id)))).toEqual([
-        '◌ิ',
-        '◌ุ',
-        'เ◌ีย',
-        '◌ัวะ',
-        '◌ำ',
-      ]);
+      expect(['-ิ', '-ุ', 'เ-ีย', '-ัวะ', '-ำ'].map((id) => getVowelLabel(vowel(id)))).toEqual(['◌ิ', '◌ุ', 'เ◌ีย', '◌ัวะ', '◌ำ']);
     });
   });
 });
