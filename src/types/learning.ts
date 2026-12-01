@@ -51,6 +51,12 @@ export interface MeaningWord {
 // The meanings words of one source chapter, shown under its own heading on the meanings screen.
 export interface MeaningChapter {
   chapter: number; // the source's chapter number, e.g. 3
+  sections: MeaningSection[]; // one untitled section, or one per page of the source with its heading
+}
+
+// A page of a chapter's words, e.g. chapter 5's words for one consonant group.
+export interface MeaningSection {
+  title?: string; // the source's English heading, e.g. "Gp 2 + Vowels + Tone Mark"; the section's dropdown heading
   words: MeaningWord[];
 }
 

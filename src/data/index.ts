@@ -23,8 +23,8 @@ export const consonantClasses = consonantClassesData as ConsonantClass[];
 export const consonants = consonantsData as Consonant[];
 export const guide = guideData as Guide;
 export const meaningChapters = meaningsData as MeaningChapter[];
-// Every chapter's words, in chapter order.
-export const meanings = meaningChapters.flatMap((chapter) => chapter.words);
+// Every chapter's words, in chapter and section order.
+export const meanings = meaningChapters.flatMap(({ sections }) => sections.flatMap(({ words }) => words));
 export const tones = tonesData as Tone[];
 export const toneMarks = toneMarksData as ToneMark[];
 export const vowelGroups = vowelGroupsData as VowelGroup[];
