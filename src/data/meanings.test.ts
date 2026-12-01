@@ -3,10 +3,15 @@ import { join } from 'node:path';
 
 import { findSyllableTone } from '../helpers/vowels';
 
-import { consonants, meaningChapters, meanings, vowels } from '.';
+import { consonantClasses, consonants, meaningChapters, meanings, vowels } from '.';
+
+const chapterWords = (number: number) =>
+  meaningChapters.find(({ chapter }) => chapter === number)?.sections.flatMap(({ words }) => words) ?? [];
 
 const THAI_TEXT = /^[\u0E00-\u0E7F]+$/;
 const MYANMAR_SCRIPT = /^[\u1000-\u109F/]+$/;
+// The source's meanings also use brackets (စီးသည်(ခွ)) and dots for a gap (မ...ဘူး).
+const BURMESE_MEANING = /^[\u1000-\u109F/().]+$/;
 const INVISIBLE_CHARACTERS = /[\u200B-\u200D\uFEFF]/;
 const VISUAL_ORDER_VOWEL_SIGN_E = /(^|[^\u1000-\u109F])\u1031/;
 const ENGLISH_MEANING = /^[a-z][a-z ]*$/;
@@ -15,11 +20,35 @@ const publicFileExists = (path: string) => existsSync(join(process.cwd(), 'publi
 
 describe('meanings', () => {
   it('contains the 60 words of the source chapter 3', () => {
-    expect(meaningChapters.find(({ chapter }) => chapter === 3)?.words).toHaveLength(60);
+    expect(chapterWords(3)).toHaveLength(60);
   });
 
-  it('contains the 20 words of the source chapter 5, group 1 with tone marks', () => {
-    expect(meaningChapters.find(({ chapter }) => chapter === 5)?.words).toHaveLength(20);
+  it("contains the source chapter 5's 20 words for each consonant group, under the source's headings", () => {
+    const sections = meaningChapters.find(({ chapter }) => chapter === 5)?.sections ?? [];
+
+    expect(sections.map(({ title, words }) => [title, words.length])).toEqual([
+      ['Gp 1 + Vowels + Tone Mark', 20],
+      ['Gp 2 + Vowels + Tone Mark', 20],
+      ['Gp 3 + Vowels + Tone Mark', 20],
+    ]);
+  });
+
+  it("starts every word in a group's section with a consonant of that group", () => {
+    meaningChapters
+      .flatMap(({ sections }) => sections)
+      .forEach(({ title, words }) => {
+        const group = Number(title?.match(/^Gp (\d) /)?.[1]);
+
+        if (!group) {
+          return;
+        }
+        words.forEach((word) => {
+          const consonant = consonants.find(({ character }) => word.thai.replace(/^[เแโใไ]/, '').startsWith(character));
+          const consonantClass = consonantClasses.find(({ id }) => id === consonant?.class);
+
+          expect(consonantClass?.group, word.id).toBe(group);
+        });
+      });
   });
 
   it('groups the words by source chapter, each chapter once, in chapter order, with at least one word', () => {
@@ -27,7 +56,10 @@ describe('meanings', () => {
 
     chapterNumbers.forEach((chapter) => expect(Number.isInteger(chapter) && chapter > 0, String(chapter)).toBe(true));
     expect(chapterNumbers).toEqual([...new Set(chapterNumbers)].sort((a, b) => a - b));
-    meaningChapters.forEach(({ chapter, words }) => expect(words.length, `chapter ${chapter}`).toBeGreaterThan(0));
+    meaningChapters.forEach(({ chapter, sections }) => {
+      expect(sections.length, `chapter ${chapter}`).toBeGreaterThan(0);
+      sections.forEach(({ title, words }) => expect(words.length, `chapter ${chapter} ${title}`).toBeGreaterThan(0));
+    });
   });
 
   it('uses unique ids: the Thai word, with the English meaning added for words spelt alike', () => {
@@ -55,7 +87,7 @@ describe('meanings', () => {
 
   it('gives every word a Burmese meaning in Unicode logical order', () => {
     meanings.forEach((word) => {
-      expect(word.meaning, word.id).toMatch(MYANMAR_SCRIPT);
+      expect(word.meaning, word.id).toMatch(BURMESE_MEANING);
       expect(word.meaning, word.id).not.toMatch(INVISIBLE_CHARACTERS);
       expect(word.meaning, word.id).not.toMatch(VISUAL_ORDER_VOWEL_SIGN_E);
       expect(word.meaning, word.id).not.toContain('\u1040');

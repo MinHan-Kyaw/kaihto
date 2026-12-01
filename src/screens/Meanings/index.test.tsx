@@ -22,7 +22,7 @@ const meaningsAt = (route: string) => (
 
 const renderMeanings = (route = '/meanings') => render(meaningsAt(route));
 
-const firstChapterWords = meaningChapters[0]?.words ?? [];
+const firstChapterWords = meaningChapters[0]?.sections.flatMap(({ words }) => words) ?? [];
 
 const toggleChapter = (name: RegExp) => userEvent.click(screen.getByRole('button', { name }));
 
@@ -50,7 +50,29 @@ describe('Meanings', () => {
       'meanings-chapter-5-title',
     ]);
     expect(screen.getByRole('button', { name: 'Chapter 3 60 words' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Chapter 5 20 words' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Chapter 5 60 words' })).toBeInTheDocument();
+  });
+
+  it("shows chapter 5's words under the source's heading for each consonant group", async () => {
+    renderMeanings();
+
+    await toggleChapter(/^Chapter 5/);
+    const chapter = screen.getByRole('region', { name: 'Chapter 5' });
+
+    expect(
+      within(chapter)
+        .getAllByRole('heading', { level: 3 })
+        .map((heading) => heading.textContent)
+    ).toEqual(['Gp 1 + Vowels + Tone Mark', 'Gp 2 + Vowels + Tone Mark', 'Gp 3 + Vowels + Tone Mark']);
+    expect(within(chapter).getByRole('heading', { name: 'Gp 2 + Vowels + Tone Mark' })).toHaveAttribute('lang', 'en');
+
+    const group2 = within(chapter).getByRole('region', { name: 'Gp 2 + Vowels + Tone Mark' });
+    const group3 = within(chapter).getByRole('region', { name: 'Gp 3 + Vowels + Tone Mark' });
+
+    expect(within(group2).getAllByRole('article')).toHaveLength(20);
+    expect(within(group2).getAllByRole('article')[0]).toHaveTextContent('เข่าknee');
+    expect(within(group3).getAllByRole('article')).toHaveLength(20);
+    expect(within(group3).getAllByRole('article')[19]).toHaveTextContent('ม้าhorse');
   });
 
   describe('given the chapters', () => {
@@ -69,12 +91,12 @@ describe('Meanings', () => {
       await toggleChapter(/^Chapter 5/);
 
       expect(screen.getByRole('button', { name: /^Chapter 5/ })).toHaveAttribute('aria-expanded', 'true');
-      expect(within(screen.getByRole('region', { name: 'Chapter 5' })).getAllByRole('article')).toHaveLength(20);
+      expect(within(screen.getByRole('region', { name: 'Chapter 5' })).getAllByRole('article')).toHaveLength(60);
 
       await toggleChapter(/^Chapter 3/);
 
       expect(within(screen.getByRole('region', { name: 'Chapter 3' })).queryAllByRole('article')).toHaveLength(0);
-      expect(screen.getAllByRole('article')).toHaveLength(20);
+      expect(screen.getAllByRole('article')).toHaveLength(60);
     });
 
     it('keeps each chapter open or closed when switching tabs', async () => {
@@ -86,7 +108,7 @@ describe('Meanings', () => {
       await userEvent.click(screen.getByRole('button', { name: /^Text/ }));
 
       expect(screen.getByRole('button', { name: /^Chapter 3/ })).toHaveAttribute('aria-expanded', 'false');
-      expect(screen.getAllByRole('article')).toHaveLength(20);
+      expect(screen.getAllByRole('article')).toHaveLength(60);
     });
   });
 
@@ -129,7 +151,7 @@ describe('Meanings', () => {
       await toggleChapter(/^Chapter 5/);
 
       expect(within(screen.getByRole('region', { name: 'Chapter 3' })).getAllByRole('article')).toHaveLength(60);
-      expect(within(screen.getByRole('region', { name: 'Chapter 5' })).getAllByRole('article')).toHaveLength(20);
+      expect(within(screen.getByRole('region', { name: 'Chapter 5' })).getAllByRole('article')).toHaveLength(60);
     });
 
     it('shows the tone of each syllable', () => {
@@ -203,8 +225,11 @@ describe('Meanings', () => {
       expect(screen.getByRole('article', { name: 'มือ' })).toHaveTextContent('အသံ အလယ်');
       expect(screen.getByRole('article', { name: 'มือ' })).toHaveTextContent('လက် (မူး)');
       expect(screen.getByRole('article', { name: 'ภูเขา' })).toHaveTextContent('တောင်တန်း (ဖူးခေါင်)');
-      expect(screen.getByRole('button', { name: 'အခန်း 5 20 လုံး' })).toHaveAttribute('aria-expanded', 'true');
+      expect(screen.getByRole('button', { name: 'အခန်း 5 60 လုံး' })).toHaveAttribute('aria-expanded', 'true');
       expect(screen.getByRole('article', { name: 'เก้าอี้' })).toHaveTextContent('ကုလားထိုင် (ကောင့်အီ့)');
+      expect(screen.getByRole('heading', { level: 3, name: 'Gp 3 + Vowels + Tone Mark' })).toBeInTheDocument();
+      expect(screen.getByRole('article', { name: 'เฝ้า' })).toHaveTextContent('စောင့်သည်(အိမ်) (ဖောင့်)');
+      expect(screen.getByRole('article', { name: 'ม้า' })).toHaveTextContent('မြင်း (မား)');
     });
 
     it('offers every part in the card options', async () => {
