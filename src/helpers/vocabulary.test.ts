@@ -7,17 +7,13 @@ const consonants: Consonant[] = [
     id: 'ก',
     character: 'ก',
     class: 'middle',
-    words: [
-      { id: 'ก-ไก่', thai: 'ไก่', pronunciation: 'ကောကိုင်', meaning: 'ကြက်', meaningEn: 'chicken', pronunciationEn: 'gor gai' },
-    ],
+    words: [{ id: 'ก-ไก่', thai: 'ไก่', pronunciation: 'ကောကိုင်', meaning: 'ကြက်', meaningEn: 'chicken', pronunciationEn: 'gor gai' }],
   },
   {
     id: 'ข',
     character: 'ข',
     class: 'high',
-    words: [
-      { id: 'ข-ไข่', thai: 'ไข่', pronunciation: 'ခေါခိုင်', meaning: 'ဥ', meaningEn: 'egg', pronunciationEn: 'khor khai' },
-    ],
+    words: [{ id: 'ข-ไข่', thai: 'ไข่', pronunciation: 'ခေါခိုင်', meaning: 'ဥ', meaningEn: 'egg', pronunciationEn: 'khor khai' }],
   },
 ];
 

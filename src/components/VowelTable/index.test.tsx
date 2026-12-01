@@ -92,12 +92,7 @@ describe('VowelTable', () => {
 
       expect(rowHeader).toHaveTextContent('-ะ ( အ - a )');
       expect(within(rowHeader).getByText('အ')).toHaveAttribute('lang', 'my');
-      expect(screen.getAllByRole('columnheader').map((header) => header.textContent)).toEqual([
-        'စဉ်',
-        'သရ',
-        'အလယ်သံ ก',
-        'အမြင့်သံ ข',
-      ]);
+      expect(screen.getAllByRole('columnheader').map((header) => header.textContent)).toEqual(['စဉ်', 'သရ', 'အလယ်သံ ก', 'အမြင့်သံ ข']);
     });
   });
 
