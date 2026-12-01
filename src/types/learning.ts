@@ -56,7 +56,7 @@ export interface MeaningChapter {
 
 // A page of a chapter's words, e.g. chapter 5's words for one consonant group.
 export interface MeaningSection {
-  title?: string; // the source's English heading, e.g. "Gp 2 + Vowels + Tone Mark"; shown as a subtitle
+  title?: string; // the source's English heading, e.g. "Gp 2 + Vowels + Tone Mark"; the section's dropdown heading
   words: MeaningWord[];
 }
 

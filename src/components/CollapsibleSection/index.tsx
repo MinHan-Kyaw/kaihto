@@ -33,7 +33,7 @@ const CollapsibleSection = ({
 
   return (
     <section aria-labelledby={`${id}-title`}>
-      <Heading className={HEADING_CLASS_NAMES[level]} data-level={level}>
+      <Heading className={HEADING_CLASS_NAMES[level]}>
         <button
           type="button"
           className="flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-xl text-left hover:text-brand"
