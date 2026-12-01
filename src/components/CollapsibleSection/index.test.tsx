@@ -19,6 +19,29 @@ describe('CollapsibleSection', () => {
     expect(screen.getByRole('button', { name: 'Chapter 5 20 words' })).toBeInTheDocument();
   });
 
+  describe('given a section inside another', () => {
+    it('uses an h3 heading, with the title in its own language', () => {
+      render(
+        <CollapsibleSection
+          id="gp-2"
+          title="Gp 2 + Vowels + Tone Mark"
+          count={20}
+          countLabel="words"
+          level={3}
+          titleLang="en"
+          open
+          onToggle={vi.fn()}
+        >
+          <p>Words of group 2</p>
+        </CollapsibleSection>
+      );
+
+      expect(screen.getByRole('heading', { level: 3 })).toContainElement(screen.getByRole('button'));
+      expect(screen.getByRole('region', { name: 'Gp 2 + Vowels + Tone Mark' })).toBeInTheDocument();
+      expect(screen.getByText('Gp 2 + Vowels + Tone Mark')).toHaveAttribute('lang', 'en');
+    });
+  });
+
   it('shows the count without the count label on screen', () => {
     renderSection();
 
