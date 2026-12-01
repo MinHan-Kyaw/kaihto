@@ -44,12 +44,29 @@ const getWordTones = (word: MeaningWord) =>
 
 const wordTones = new Map(meanings.map((word) => [word.id, getWordTones(word)]));
 
-// "Gp 2 + Vowels + Tone Mark" → "gp-2-vowels-tone-mark", for the section's heading id.
-const getSectionSlug = (title: string) =>
-  title
+// A titled section's id, e.g. chapter 5's "Gp 2 + Vowels + Tone Mark" → "meanings-chapter-5-gp-2-vowels-tone-mark".
+const getSectionId = (chapter: number, title: string) =>
+  `meanings-chapter-${chapter}-${title
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
+    .replace(/^-|-$/g, '')}`;
+
+// Each chapter's first titled section starts open, e.g. chapter 5's group 1.
+const FIRST_SECTION_IDS = meaningChapters.flatMap(({ chapter, sections }) => {
+  const title = sections.find((section) => section.title)?.title;
+
+  return title ? [getSectionId(chapter, title)] : [];
+});
+
+// Adds the key if it is missing, removes it if it is there.
+const toggle = <T,>(current: ReadonlySet<T>, key: T): ReadonlySet<T> => {
+  const next = new Set(current);
+
+  if (!next.delete(key)) {
+    next.add(key);
+  }
+  return next;
+};
 
 const handlePlayAudio = (word: MeaningWord) => {
   void playAudio(assetUrl(word.audio));
@@ -77,22 +94,50 @@ const Meanings = ({ showText = false }: MeaningsProps) => {
     () => new Set(meaningChapters.slice(0, 1).map(({ chapter }) => chapter))
   );
 
+  // Inside a chapter, its first group starts open and the others closed, kept like the chapters.
+  const [openSections, setOpenSections] = useState<ReadonlySet<string>>(() => new Set(FIRST_SECTION_IDS));
+
   useEffect(() => () => stopAudio(), []);
 
   const handleToggleChapter = (chapter: number) => {
-    setOpenChapters((current) => {
-      const next = new Set(current);
+    setOpenChapters((current) => toggle(current, chapter));
+  };
 
-      if (!next.delete(chapter)) {
-        next.add(chapter);
-      }
-      return next;
-    });
+  const handleToggleSection = (sectionId: string) => {
+    setOpenSections((current) => toggle(current, sectionId));
   };
 
   const handleShownPartChange = (part: CardPart, checked: boolean) => {
     setShownParts((current) => ({ ...current, [part]: checked }));
   };
+
+  // The words as picture cards, or as compact text cards on the Text tab.
+  const renderWords = (words: MeaningWord[]) =>
+    showText ? (
+      <ul className="grid grid-cols-[repeat(auto-fill,minmax(8rem,1fr))] gap-2" role="list">
+        {words.map((word) => (
+          <li key={word.id}>
+            <WordCard
+              word={word}
+              size="compact"
+              showPicture={false}
+              showThai={shownParts.thai}
+              showMeaning={shownParts.meaning}
+              showPronunciation={shownParts.pronunciation}
+              tones={shownParts.tone ? wordTones.get(word.id) : undefined}
+            />
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,8.5rem),1fr))] gap-3 xs:gap-4 md:grid-cols-5" role="list">
+        {words.map((word) => (
+          <li key={word.id}>
+            <WordCard word={word} onPlayAudio={handlePlayAudio} />
+          </li>
+        ))}
+      </ul>
+    );
 
   const handleSelectTab = (tabId: MeaningsTabId) => {
     if (tabId === selectedTabId) {
@@ -141,49 +186,28 @@ const Meanings = ({ showText = false }: MeaningsProps) => {
             onToggle={() => handleToggleChapter(chapter)}
           >
             {sections.map(({ title, words }) => {
-              const sectionId = title && `meanings-chapter-${chapter}-${getSectionSlug(title)}`;
+              if (!title) {
+                return <div key={chapter}>{renderWords(words)}</div>;
+              }
+              const sectionId = getSectionId(chapter, title);
 
+              // One page of the source, e.g. chapter 5's words for one consonant group, with its own dropdown, indented
+              // under the chapter by a line from its arrow.
               return (
-                // A titled section is one page of the source, e.g. chapter 5's words for one consonant group.
-                <section
-                  key={title ?? chapter}
-                  className="not-first:mt-6"
-                  aria-labelledby={sectionId ? `${sectionId}-title` : undefined}
-                >
-                  {title && (
-                    <h3 id={`${sectionId}-title`} className="mb-2 font-extrabold" lang="en">
-                      {title}
-                    </h3>
-                  )}
-                  {showText ? (
-                    <ul className="grid grid-cols-[repeat(auto-fill,minmax(8rem,1fr))] gap-2" role="list">
-                      {words.map((word) => (
-                        <li key={word.id}>
-                          <WordCard
-                            word={word}
-                            size="compact"
-                            showPicture={false}
-                            showThai={shownParts.thai}
-                            showMeaning={shownParts.meaning}
-                            showPronunciation={shownParts.pronunciation}
-                            tones={shownParts.tone ? wordTones.get(word.id) : undefined}
-                          />
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <ul
-                      className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,8.5rem),1fr))] gap-3 xs:gap-4 md:grid-cols-5"
-                      role="list"
-                    >
-                      {words.map((word) => (
-                        <li key={word.id}>
-                          <WordCard word={word} onPlayAudio={handlePlayAudio} />
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </section>
+                <div key={sectionId} className="ml-2.5 border-l-2 border-line pb-1 pl-3">
+                  <CollapsibleSection
+                    id={sectionId}
+                    title={title}
+                    titleLang="en"
+                    level={3}
+                    count={words.length}
+                    countLabel={t('meanings.count')}
+                    open={openSections.has(sectionId)}
+                    onToggle={() => handleToggleSection(sectionId)}
+                  >
+                    {renderWords(words)}
+                  </CollapsibleSection>
+                </div>
               );
             })}
           </CollapsibleSection>

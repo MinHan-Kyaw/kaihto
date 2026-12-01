@@ -107,7 +107,7 @@ public/
   `<consonant>อ <word>` ("กอ ไก่"), matching the Burmese pronunciation — even though the screen shows only `ไก่`.
 - Meanings words (`src/data/meanings.json`) are grouped by source chapter, then by the source's pages
   (`{ "chapter": 5, "sections": [{ "title": "Gp 2 + Vowels + Tone Mark", "words": [...] }] }`); each chapter shows under its
-  own heading and a titled section under its subtitle. Keep each chapter's words in its own entry. They have the Thai word as id; words spelt alike add the
+  own heading and a titled section in a dropdown under its title. Keep each chapter's words in its own entry. They have the Thai word as id; words spelt alike add the
   English meaning (`กา-kettle`, `กา-crow`). Their audio says just the word, `public/audio/meanings/<slug>.m4a`. The Text
   tab shows the meaning with its pronunciation in brackets, `mountain (phuu-khao)` in English and `တောင်တန်း (ဖူးခေါင်)`
   in Burmese.
