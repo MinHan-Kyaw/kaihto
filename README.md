@@ -10,8 +10,9 @@ A responsive, client-side web app for Burmese-speaking learners studying Thai co
   scroll. Each card shows the letter, a picture, the Thai word, its Burmese meaning and pronunciation, and plays the Thai
   letter name (e.g. "กอ ไก่").
 - **Tones:** the five tones, each with a pitch curve and audio, and the tone short and long vowels take in each consonant
-  group. The Tone marks tab shows the four tone marks on กา, said in all five tones, and the tone each mark gives in each
-  group.
+  group. The Tone marks tab shows the four tone marks on กา, said in all five tones, and the book's tone rules per group.
+  The Final sounds tab shows the eight final sounds (five live, three dead), the letters that sound like them, and the
+  tone rules for syllables with a final, each with the book's words and audio.
 - **Meanings:** the 60 words of the source book's chapter 3 and the 60 of chapter 5 (20 per consonant group, each in a
   dropdown under the book's heading, e.g. "Gp 2 + Vowels + Tone Mark"), each with a picture, the Thai word, its meaning and its
   Thai audio; the Text tab shows the Thai word, its meaning with its pronunciation and each syllable's tone as a small pitch curve, any of which

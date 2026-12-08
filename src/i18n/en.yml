@@ -138,6 +138,8 @@ tonesPage:
   tonesCount: tones
   marksTab: Tone marks
   marksCount: tone marks
+  finalsTab: Final sounds
+  finalsCount: final sounds
   intro: Thai has five tones. A syllable's tone comes from its consonant class, whether it is live or dead, and its tone mark.
   five: The five tones
   fourMarks: The four tone marks
@@ -147,9 +149,35 @@ tonesPage:
   vowelTones: Short and long vowels
   vowelTonesNote: With no tone mark and no final consonant, the tone comes from the vowel's length and the consonant's group. A short vowel makes a dead syllable, a long vowel a live one.
   marks: Tone marks on each group
-  markDetail: Tone mark
   notUsed: Not used
   exploreVowels: Explore Vowels
+
+finalsPage:
+  title: Final sounds
+  intro: A final consonant (สะกด) closes a syllable. Thai has eight final sounds, five live and three dead. A live final makes a live syllable, a dead final a dead one.
+  live: Live finals
+  dead: Dead finals
+  sameSound: Letters with the same final sound
+  sameSoundIntro: At the end of a syllable, these letters sound like the final above them.
+  extraLive: Five more live finals
+  extraDead: More dead finals
+  mostlyUsed: Mostly used
+  soundsLike: '{name}: sounds like {letter}'
+  example: The sound is the same.
+  notFinals: Never a final
+  notFinalsNote: In modern Thai these consonants are not used as finals.
+  rules: Tones with a final
+  rulesIntro: With no tone mark, the tone comes from the consonant's group, the vowel's length and the final.
+  rule: 'Gp {groups} + {vowel} + {final} = {tone}'
+  vowel:
+    any: short/long vowel
+    short: short vowel
+    long: long vowel
+  final:
+    live: live final
+    dead: dead final
+  toneMarkNote: With a tone mark, the tone follows the tone mark rule.
+  words: Words
 
 practice:
   title: Practice
