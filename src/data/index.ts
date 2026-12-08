@@ -1,6 +1,7 @@
 import type {
   Consonant,
   ConsonantClass,
+  FinalSounds,
   Guide,
   MeaningChapter,
   Tone,
@@ -12,6 +13,7 @@ import type {
 
 import consonantClassesData from './consonantClasses.json';
 import consonantsData from './consonants.json';
+import finalSoundsData from './finalSounds.json';
 import guideData from './guide.json';
 import meaningsData from './meanings.json';
 import toneMarksData from './toneMarks.json';
@@ -21,6 +23,7 @@ import vowelsData from './vowels.json';
 
 export const consonantClasses = consonantClassesData as ConsonantClass[];
 export const consonants = consonantsData as Consonant[];
+export const finalSounds = finalSoundsData as FinalSounds;
 export const guide = guideData as Guide;
 export const meaningChapters = meaningsData as MeaningChapter[];
 // Every chapter's words, in chapter and section order.

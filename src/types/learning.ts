@@ -98,6 +98,56 @@ export interface ToneMark {
   audio: string; // the example said in Thai, e.g. "/audio/tone-marks/gaa-low.m4a"
 }
 
+// Chapter 6 of the source: the eight final sounds (สะกด), the letters that share them, and the tone a final gives.
+export interface FinalSound {
+  letter: string; // the final consonant, e.g. "ง"
+  type: SyllableType; // live (สะกดเป็น) or dead (สะกดตาย)
+  sound: string; // the final sound in Latin letters, e.g. "ng"
+  pronunciation: string; // Burmese: the letter's name with အသတ်, e.g. "ငေါအသတ်"
+}
+
+// Letters that, as a final, sound like one of the eight, e.g. ญ ณ ร ล ฬ sound like น (แม่กน).
+export interface SameSoundGroup {
+  final: string; // one of the eight finals, e.g. "น"
+  thaiName: string; // the source's name for the group, e.g. "แม่กน"
+  letters: string[];
+  mostlyUsed?: boolean; // the owner marks the extra live finals as mostly used
+}
+
+// One of the source's rules, e.g. "Gp 1/3 + short/long vowel + live final = Mid Tone". Its words are shown in UI text.
+export interface FinalToneRule {
+  groups: number[]; // consonant groups, e.g. [1, 3]
+  vowel: 'any' | 'short' | 'long';
+  final: SyllableType;
+  tone: ToneId;
+}
+
+// A word from the source's chapter 6 lists, shown under the rules it follows.
+export interface FinalWord {
+  id: string; // the Thai word
+  thai: string;
+  meaning: string; // Burmese, from the source
+  meaningEn: string;
+  audio: string; // the Thai word said aloud, e.g. "/audio/finals/an.m4a"
+}
+
+export interface FinalToneSection {
+  id: string;
+  rules: FinalToneRule[];
+  toneMarkNote?: boolean; // also states that a tone mark's own rule applies
+  words: FinalWord[];
+}
+
+export interface FinalSounds {
+  types: Record<SyllableType, { thaiName: string }>;
+  finals: FinalSound[];
+  sameSound: SameSoundGroup[];
+  // The owner's example: กิ ending in น or ร sounds the same, "kin".
+  sameSoundExample: { start: string; finals: string[]; sound: string };
+  notFinals: string[]; // consonants never used as a final in modern Thai
+  toneSections: FinalToneSection[];
+}
+
 export type VowelGroupId = 'short' | 'long' | 'extra' | 'standalone';
 
 // Names live in the translation files: vowelGroups.<id>.name and vowelGroups.<id>.shortName.

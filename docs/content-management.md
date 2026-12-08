@@ -11,6 +11,7 @@
 | `src/data/tones.json`                | The five tones: Thai name, an example syllable (คา ข่า ข้า ค้า ขา), pitch contour, `audio`                                      |
 | `src/data/toneMarks.json`            | The four tone marks (chapter 4): mark, Thai name, Burmese and romanized pronunciation, the mark on กา (`example`), `audio`   |
 | `src/data/guide.json`                | Thai names of live and dead syllables; chapter 4's unmarked syllable กา                                                      |
+| `src/data/finalSounds.json`          | Chapter 6: the eight finals, letters with the same final sound, non-finals, tone rules (`toneSections`) with their words     |
 | `src/data/meanings.json`             | Meanings words by source chapter and page (chapter 3: 60, chapter 5: 3 × 20): `chapter`, `sections` (`title`, `words`)       |
 | `src/i18n/en.yml`, `src/i18n/mm.yml` | UI text in English and Burmese, including the names of classes, tones, vowel groups and syllables and the tones explanations |
 | `public/images/words/*.svg`          | Vocabulary pictures (vector)                                                                                                 |
@@ -19,6 +20,7 @@
 | `public/images/meanings/*.svg`       | Meanings pictures (vector)                                                                                                   |
 | `public/audio/meanings/*.m4a`        | Thai audio of the Meanings words                                                                                             |
 | `public/audio/tone-marks/*.m4a`      | Thai audio of กา with no mark and with each tone mark                                                                        |
+| `public/audio/finals/*.m4a`          | Thai audio of the chapter 6 (final sounds) words                                                                             |
 
 ## Word schema
 
@@ -110,6 +112,19 @@ Each word:
   `public/images/words/` picture of the same thing, as ฝา, เสือ, ไก่ and เต่า use); the audio says only the word, so words spelt
   alike share it. `src/data/meanings.test.ts` checks the fields, syllables, Unicode and files.
 
+## Final sounds
+
+`src/data/finalSounds.json` is the source's chapter 6 (PDF pages 74–77):
+
+- `finals`: the eight finals in the book's order, `type` `live` (สะกดเป็น) or `dead` (สะกดตาย), the `sound` in Latin letters
+  (`ng`, `k`) and the Burmese `pronunciation`, the letter's name from the consonant chart with `အသတ်` (ง `ငေါအသတ်`), as the
+  owner asked. `src/data/finalSounds.test.ts` checks the name against the chart.
+- `sameSound`: the book's four แม่ groups, the letters that sound like a final (แม่กน: ญ ณ ร ล ฬ). The owner marked the
+  extra live finals `mostlyUsed`. With `finals` and `notFinals` (ฉ ฌ ผ ฝ ห อ ฮ), every consonant appears exactly once.
+- `toneSections`: the book's rules (`groups`, `vowel` `any`/`short`/`long`, `final`, `tone`; the wording is UI text) with
+  their words. Group 1 and group 2 dead finals share one rule, `Gp 1/2`, as the owner wrote it; the book has one per group.
+  Words have the Thai word as id, the Burmese `meaning` as the book gives it, `meaningEn` and `audio`.
+
 ## Burmese pronunciation
 
 The book's pronunciations are stored exactly as given. For a word the book has none for, write it in the book's style:
@@ -200,6 +215,11 @@ Tone marks:
   or with a mark (ก่า `low`, ก้า `falling`, ก๊า `high`, ก๋า `rising`), played from the Tone marks tab. Placeholder
   text-to-speech: `say -v Kanya "ก่า"`.
 
+Final sounds:
+
+- `public/audio/finals/<romanized-slug>.m4a`, e.g. `rongrian.m4a`: just the word; words romanized alike add the English
+  meaning (`khao-white`, `khao-rice`). Placeholder text-to-speech: `say -v Kanya "โรงเรียน"`.
+
 Meanings:
 
 - `public/audio/meanings/<romanized-slug>.m4a`, e.g. `hu.m4a`: just the word, "หู", with no letter name. Words spelt alike
@@ -234,6 +254,10 @@ Converting a recording on macOS: `afconvert -f m4af -d aac -b 64000 recording.wa
   group with the book's words, Burmese included (`Tone Mark အသံ`, group 3 `Tone Mark အသံတစ်ခုကျော်`); only the spacing is
   normalised (`Gp1` → `Gp 1`, `-Mid Tone` → `- Mid Tone`, `Long /Short` → `Long/Short`).
   English vowel `sound`s and group names are not from the book.
+- **Final sounds** (chapter 6, PDF pages 74–77) were read from the rendered pages and checked against the text layer:
+  the eight finals, the แม่ groups, the non-finals and the 46 words with their Burmese meanings (stored as given, two-line
+  meanings joined without a space). The Burmese final names (`ငေါအသတ်`), the "Mostly used" tag and the `กิ + น / ร → kin`
+  example are the owner's (2026-12-08); English meanings and the `sound` romanizations are not from the book.
 - **Images** are vector SVGs: Microsoft Fluent Emoji (MIT licence, copyright Microsoft Corporation — see
   `public/images/words/LICENSE-fluentui-emoji.txt`) plus custom drawings made for this project in the same style.
   Nothing is taken from the PDF's picture chart, whose licence was unclear.
@@ -278,21 +302,26 @@ Items for the project owner to confirm.
 | `นะ` English meaning                          | The source gives `နော်`, a sentence particle; stored in English as `softening particle`. Confirm or reword.                                                                                                                                                                                                                                                                                                                                                                                  |
 | Tone mark pronunciation                       | The source names the four marks in Thai only (chapter 4). Their Burmese `pronunciation` was written by Claude (2026-11-05) in the book's style, with ไม้ as in ใบไม้ `ဘိုင်မိုင်း` (the owner confirmed `မိုင်း` over `မိုက်`, 2026-11-05): ไม้เอก `မိုင်းအေ့`, ไม้โท `မိုင်းထိုး`, ไม้ตรี `မိုင်းသရီး`, ไม้จัตวา `မိုင်းကျတ်သဝါး`; and the romanized `pronunciationEn` (`mai-ek`, `mai-tho`, `mai-dtrii`, `mai-jat-dta-waa`). To be reviewed by the owner.                                                                      |
 | Tone marks UI text                            | The Tone marks tab's English and Burmese explanations (`tonesPage.*` in `src/i18n`) were written by Claude (2026-11-05). To be reviewed by the owner.                                                                                                                                                                                                                                                                                                                                       |
+| Final sounds English meanings                 | The 46 chapter 6 `meaningEn` values were written by Claude (2026-12-08). อัน is `piece (classifier)`, นัก `person who does` (the book's `သမား`), ถูก `cheap` (the book's `ဈေးနှုန်း(သက်သာသည်)`). To be reviewed by the owner.                                                                                                                                                                                                                                                                       |
+| `ราด` meaning                                 | The book writes `ဆမ်း/ခင်းသည်` with `လမ်း` above it; stored as `ဆမ်း/လမ်းခင်းသည်` (pour over / pave a road). Confirm.                                                                                                                                                                                                                                                                                                                                                                               |
+| Final sounds rules and UI text                | The rules are shown from data with UI text: English `Gp 1/3 + short/long vowel + live final = Mid Tone`, Burmese in the book's words with the Burmese tone name (`= အလယ်အသံ`, the book writes `Mid Tone`). The tab's explanations, the "Mostly used" tag and its Burmese `အသုံးများ` were written by Claude (2026-12-08). To be reviewed by the owner.                                                                                                                                          |
+| `เค้ก` tone                                    | The book lists เค้ก under `Gp 3 + long vowel + dead final = Falling Tone`, but its ้ makes it high on a group 3 consonant. Kept as the book has it; confirm.                                                                                                                                                                                                                                                                                                                                  |
 | Audio                                         | Placeholder text-to-speech; see [Sources and licensing](#sources-and-licensing).                                                                                                                                                                                                                                                                                                                                                                                                            |
 
 ### Mechanical Unicode fixes applied (no change in rendering)
 
-| Word                                                         | Source text layer                                          | Stored                                           |
-| ------------------------------------------------------------ | ---------------------------------------------------------- | ------------------------------------------------ |
-| `ฃ-ขวด` pronunciation                                        | `ခေါခု၀ပ်` (digit zero `၀` U+1040)                           | `ခေါခုဝပ်` (letter wa `ဝ` U+101D)                  |
-| `ว-แหวน` pronunciation                                       | ZWNJ + `ေ` typed before `၀` (visual order)                 | `ဝေါဝယ်(န်)` (logical order)                       |
-| `ผ-ผึ้ง` pronunciation                                         | asat before dot-below                                      | `ဖောဖွန့်` (canonical order: dot-below, then asat)  |
-| `ร-เรือ` pronunciation, `บ-ใบไม้`, `ฐ-ฐาน`, `ภ-สำเภา` meanings | spaces inserted by PDF text extraction                     | spaces removed                                   |
-| Vowel `-ัวะ` pronunciation                                    | `အူ၀` (digit zero `၀` U+1040)                               | `အူဝ` (letter wa `ဝ` U+101D)                      |
-| Class name `အမြင့်သံဗျည်းအုပ်စု`                                    | stray `ံ` after `့`                                          | removed                                          |
-| Meanings `ดีใจ` meaning                                       | `၀မ်းသာသည်` (digit zero `၀` U+1040)                          | `ဝမ်းသာသည်` (letter wa `ဝ` U+101D)                 |
-| Meanings `โมโห` meaning                                      | `စိ်တ်ဆိုးသည်` (stray asat after `ိ`)                             | `စိတ်ဆိုးသည်`                                         |
-| Meanings `โต๊ะ` meaning                                       | `စားပဲွ` (`ဲ` before `ွ`)                                      | `စားပွဲ` (medial `ွ`, then `ဲ`)                      |
-| Meanings `เสื้อ` meaning                                       | `အကျႌ` (kinzi and `ီ` drawn together over `ကျ`)             | `အင်္ကျီ` (logical order: `င်္` before `ကျ`, then `ီ`) |
-| Meanings `ใส่`, `สู้` meanings                                  | split over two lines (`ဝတ်/` / `ထည့်သည်`, `ယှဉ်ပြိုင်၊` / `တိုက်ခိုက်သည်`) | joined without a space                           |
-| Meanings `ทำ`, `เยอะแยะ`                                     | `ทํา` (U+0E4D U+0E32), `เยอะเเยะ` (two `เ`)                 | `ทำ` (U+0E33), `เยอะแยะ` (`แ`)                   |
+| Word                                                         | Source text layer                                          | Stored                                              |
+| ------------------------------------------------------------ | ---------------------------------------------------------- | --------------------------------------------------- |
+| `ฃ-ขวด` pronunciation                                        | `ခေါခု၀ပ်` (digit zero `၀` U+1040)                           | `ခေါခုဝပ်` (letter wa `ဝ` U+101D)                     |
+| `ว-แหวน` pronunciation                                       | ZWNJ + `ေ` typed before `၀` (visual order)                 | `ဝေါဝယ်(န်)` (logical order)                          |
+| `ผ-ผึ้ง` pronunciation                                         | asat before dot-below                                      | `ဖောဖွန့်` (canonical order: dot-below, then asat)     |
+| `ร-เรือ` pronunciation, `บ-ใบไม้`, `ฐ-ฐาน`, `ภ-สำเภา` meanings | spaces inserted by PDF text extraction                     | spaces removed                                      |
+| Vowel `-ัวะ` pronunciation                                    | `အူ၀` (digit zero `၀` U+1040)                               | `အူဝ` (letter wa `ဝ` U+101D)                         |
+| Class name `အမြင့်သံဗျည်းအုပ်စု`                                    | stray `ံ` after `့`                                          | removed                                             |
+| Meanings `ดีใจ` meaning                                       | `၀မ်းသာသည်` (digit zero `၀` U+1040)                          | `ဝမ်းသာသည်` (letter wa `ဝ` U+101D)                    |
+| Meanings `โมโห` meaning                                      | `စိ်တ်ဆိုးသည်` (stray asat after `ိ`)                             | `စိတ်ဆိုးသည်`                                            |
+| Meanings `โต๊ะ` meaning                                       | `စားပဲွ` (`ဲ` before `ွ`)                                      | `စားပွဲ` (medial `ွ`, then `ဲ`)                         |
+| Meanings `เสื้อ` meaning                                       | `အကျႌ` (kinzi and `ီ` drawn together over `ကျ`)             | `အင်္ကျီ` (logical order: `င်္` before `ကျ`, then `ီ`)    |
+| Meanings `ใส่`, `สู้` meanings                                  | split over two lines (`ဝတ်/` / `ထည့်သည်`, `ယှဉ်ပြိုင်၊` / `တိုက်ခိုက်သည်`) | joined without a space                              |
+| Final sounds `ดึก`, `นึก`, `แคบ` meanings                      | `ဥ်` (U+1025 + asat) in `ညဥ့်`, `စဥ်း`, `ကျဥ်း`                 | `ဉ်` (U+1009 + asat): `ညဉ့်နက်သည်`, `စဉ်းစားသည်`, `ကျဉ်းသည်` |
+| Meanings `ทำ`, `เยอะแยะ`                                     | `ทํา` (U+0E4D U+0E32), `เยอะเเยะ` (two `เ`)                 | `ทำ` (U+0E33), `เยอะแยะ` (`แ`)                      |

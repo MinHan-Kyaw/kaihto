@@ -6,7 +6,7 @@ import ButtonLink from '../../components/Button/ButtonLink';
 import ClassTable from '../../components/ClassTable';
 import ClassTabs from '../../components/ClassTabs';
 import ToneContour from '../../components/ToneContour';
-import { consonantClasses, consonants, guide, toneById, toneMarks, tones, vowelGroups, vowels } from '../../data';
+import { consonantClasses, consonants, finalSounds, guide, toneById, toneMarks, tones, vowelGroups, vowels } from '../../data';
 import { assetUrl } from '../../helpers/assetUrl';
 import { getContentText, getPronunciation } from '../../helpers/language';
 import { getMarkedTone } from '../../helpers/tones';
@@ -15,17 +15,24 @@ import { useTranslation } from '../../i18n';
 import { playAudio, stopAudio } from '../../services/audio';
 import type { Consonant, ConsonantClassId, Tone, ToneId, ToneMark, Vowel, VowelGroupId } from '../../types/learning';
 
-type TonesTabId = 'tones' | 'marks';
+import FinalSounds from './FinalSounds';
 
-const TAB_PATHS: Record<TonesTabId, string> = { tones: '/tones', marks: '/tones/marks' };
+export type TonesTabId = 'tones' | 'marks' | 'finals';
+
+const TAB_PATHS: Record<TonesTabId, string> = { tones: '/tones', marks: '/tones/marks', finals: '/tones/finals' };
 
 // Labels are translation keys.
 const tabs: { id: TonesTabId; label: string }[] = [
   { id: 'tones', label: 'tonesPage.tonesTab' },
   { id: 'marks', label: 'tonesPage.marksTab' },
+  { id: 'finals', label: 'tonesPage.finalsTab' },
 ];
 
-const tabCounts: Record<TonesTabId, number> = { tones: tones.length, marks: toneMarks.length };
+const tabCounts: Record<TonesTabId, number> = {
+  tones: tones.length,
+  marks: toneMarks.length,
+  finals: finalSounds.finals.length,
+};
 
 interface ToneRow {
   id: string;
@@ -185,16 +192,6 @@ const FourMarks = () => {
   const { lang, t } = useTranslation();
   const contentText = getContentText(lang);
 
-  const markRows = toneMarks.map(({ mark, thaiName }): ToneRow => ({
-    id: mark,
-    label: (
-      <span className="font-thai font-medium" lang="th">
-        อ{mark} {thaiName}
-      </span>
-    ),
-    getTone: (consonantClass) => getMarkedTone(consonantClass, mark),
-  }));
-
   return (
     <>
       <section aria-labelledby="four-marks-title">
@@ -249,7 +246,7 @@ const FourMarks = () => {
       </section>
 
       <section aria-labelledby="tone-marks-title">
-        {/* The source states the rules instead of a title; the heading stays for screen readers and names the table. */}
+        {/* The source states the rules instead of a title; the heading stays for screen readers. */}
         <h2 id="tone-marks-title" className="sr-only">
           {t('tonesPage.marks')}
         </h2>
@@ -277,22 +274,24 @@ const FourMarks = () => {
             </ul>
           ))}
         </div>
-        <div className="mt-4">
-          <ToneTable rows={markRows} firstColumnLabel={t('tonesPage.markDetail')} labelledBy="tone-marks-title" />
-        </div>
       </section>
     </>
   );
 };
 
 interface TonesProps {
-  showMarks?: boolean;
+  tab?: TonesTabId;
 }
 
-const Tones = ({ showMarks = false }: TonesProps) => {
+const TAB_CONTENT: Record<TonesTabId, () => ReactNode> = {
+  tones: () => <FiveTones />,
+  marks: () => <FourMarks />,
+  finals: () => <FinalSounds />,
+};
+
+const Tones = ({ tab: selectedTabId = 'tones' }: TonesProps) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const selectedTabId: TonesTabId = showMarks ? 'marks' : 'tones';
 
   useEffect(() => () => stopAudio(), []);
 
@@ -314,13 +313,17 @@ const Tones = ({ showMarks = false }: TonesProps) => {
           counts={tabCounts}
           selectedId={selectedTabId}
           label={t('tonesPage.tabs')}
-          countLabel={{ tones: t('tonesPage.tonesCount'), marks: t('tonesPage.marksCount') }}
+          countLabel={{
+            tones: t('tonesPage.tonesCount'),
+            marks: t('tonesPage.marksCount'),
+            finals: t('tonesPage.finalsCount'),
+          }}
           onSelect={handleSelectTab}
         />
       </div>
 
       <div className="mt-4 flex flex-col gap-8">
-        {showMarks ? <FourMarks /> : <FiveTones />}
+        {TAB_CONTENT[selectedTabId]()}
 
         <ButtonLink to="/vowels" variant="secondary" fullWidth>
           {t('tonesPage.exploreVowels')}
