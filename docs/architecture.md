@@ -48,7 +48,7 @@ language they start in. The paths below are relative to that basename.
 | `/vowels?group=short\|long\|extra\|standalone` | The 32 vowels in group tabs (group kept in the URL), with the short and long vowel tone rules and a middle / high / low class example per vowel                                                                                                                                                                                                                                           |
 | `/tones`                                       | The Tones tab: the five tones, then a table with a Group 1 / 2 / 3 column per consonant class for short and long vowels (the tone each group takes, e.g. short + group 3 = high)                                                                                                                                                                                                          |
 | `/tones/marks`                                 | The Tone marks tab (the source's chapter 4): the four marks on กา, which says it in all five tones, then the source's tone rules for each group                                                                                                                                                                                                                                           |
-| `/tones/finals`                                | The Final sounds tab (the source's chapter 6): the five live and three dead finals, the letters that sound like them, the consonants never used as finals, then the tone rules for syllables with a final, each with its words                                                                                                                                                            |
+| `/tones/finals`                                | The Final sounds tab (the source's chapter 6): the five live and three dead finals, the letters that sound like them, the consonants never used as finals, then the tone rules for syllables with a final                                                                                                                                                                                 |
 | `/meanings`                                    | The Meanings words under a heading per source chapter (Chapter 3: 60 words; Chapter 5: 60 words in a dropdown per consonant group, e.g. "Gp 2 + Vowels + Tone Mark") (Pictures tab): picture, Thai word, meaning and a button that plays the word, in the source's order                                                                                                                  |
 | `/meanings/text`                               | The Text tab: the same words as compact cards with the Thai word, its meaning followed by its pronunciation in brackets (`mountain (phuu-khao)`, `တောင်တန်း (ဖူးခေါင်)`), and each syllable's tone as a small pitch curve in the top right corner (its name for screen readers only); a three-dot Card options menu hides the Thai, tone, meaning or pronunciation, at least one stays ticked |
 | `/practice`                                    | Practice categories: Consonants or Vowels                                                                                                                                                                                                                                                                                                                                                 |
@@ -210,11 +210,12 @@ the per-group marks table, 2026-12-08). The Tones tab's table uses `ClassTable` 
 column with its group number.
 
 The Final sounds tab (`src/screens/Tones/FinalSounds.tsx`) shows `finalSounds.json` (the source's chapter 6): the eight
-finals as cards (letter, the Burmese name `ငေါအသတ်` on the Burmese page, the sound `ng`), the letters that sound like a
-final grouped under the source's แม่ names (the extra live finals, แม่กน, tagged "Mostly used", with the owner's
-`กิ + น / ร → kin` example), the consonants never used as finals, and the source's tone rules (`Gp 1/3 + short/long vowel +
-live final = Mid Tone`), built from each rule's `groups`, `vowel`, `final` and `tone` with UI text, each over its words
-(Thai, meaning, a button that plays `public/audio/finals/<slug>.m4a`). Word tones are not derived: the rules give them.
+finals as cards (letter, the Burmese name `ငေါအသတ်` on the Burmese page, the sound `ng`) under "Live finals" and "Dead
+finals", both tagged "Mostly used"; the letters that sound like a final, grouped under the source's แม่ names with that
+final's name and sound (the extra live finals, แม่กน, also tagged "Mostly used", with the owner's `กิ + น / ร → kin`
+example); the consonants never used as finals; and the source's tone rules (`Gp 1/3 + short/long vowel + live final = Mid
+Tone`), built from each rule's `groups`, `vowel`, `final` and `tone` with UI text. The owner had the rules' example words
+removed (2026-12-08).
 
 - `src/helpers/tones.ts`: `getUnmarkedTone(class, 'live' | 'dead')` and `getMarkedTone(class, mark)` hold the tone rules.
   Only open syllables (no final consonant) are modelled.
