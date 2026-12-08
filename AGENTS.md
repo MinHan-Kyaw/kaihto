@@ -115,7 +115,7 @@ public/
   Vowel audio, `public/audio/vowels/<sound>.m4a`, says the vowel on `อ` (`-ะ` → "อะ"). Tone marks (`toneMarks.json`, the
   source's chapter 4) are shown on กา; their audio, `public/audio/tone-marks/gaa-<tone id>.m4a`, says that syllable.
   Final sounds (`finalSounds.json`, the source's chapter 6) list the eight finals, the letters that sound like them and
-  the tone rules with their words; word audio, `public/audio/finals/<slug>.m4a`, says just the word.
+  the tone rules (no example words, as the owner asked).
 - Full procedure: [docs/content-management.md](docs/content-management.md).
 
 ## Burmese pronunciation

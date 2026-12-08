@@ -177,7 +177,6 @@ finalsPage:
     live: live final
     dead: dead final
   toneMarkNote: With a tone mark, the tone follows the tone mark rule.
-  words: Words
 
 practice:
   title: Practice

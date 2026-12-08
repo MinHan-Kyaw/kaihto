@@ -114,7 +114,7 @@ export interface SameSoundGroup {
   mostlyUsed?: boolean; // the owner marks the extra live finals as mostly used
 }
 
-// One of the source's rules, e.g. "Gp 1/3 + short/long vowel + live final = Mid Tone". Its words are shown in UI text.
+// One of the source's rules, e.g. "Gp 1/3 + short/long vowel + live final = Mid Tone"; its wording is UI text.
 export interface FinalToneRule {
   groups: number[]; // consonant groups, e.g. [1, 3]
   vowel: 'any' | 'short' | 'long';
@@ -122,24 +122,14 @@ export interface FinalToneRule {
   tone: ToneId;
 }
 
-// A word from the source's chapter 6 lists, shown under the rules it follows.
-export interface FinalWord {
-  id: string; // the Thai word
-  thai: string;
-  meaning: string; // Burmese, from the source
-  meaningEn: string;
-  audio: string; // the Thai word said aloud, e.g. "/audio/finals/an.m4a"
-}
-
 export interface FinalToneSection {
   id: string;
   rules: FinalToneRule[];
   toneMarkNote?: boolean; // also states that a tone mark's own rule applies
-  words: FinalWord[];
 }
 
 export interface FinalSounds {
-  types: Record<SyllableType, { thaiName: string }>;
+  types: Record<SyllableType, { thaiName: string; mostlyUsed?: boolean }>; // the owner marks the eight finals as mostly used
   finals: FinalSound[];
   sameSound: SameSoundGroup[];
   // The owner's example: กิ ending in น or ร sounds the same, "kin".

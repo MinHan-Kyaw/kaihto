@@ -1,10 +1,6 @@
-import AudioButton from '../../components/AudioButton';
 import ToneContour from '../../components/ToneContour';
 import { finalSounds, toneById } from '../../data';
-import { assetUrl } from '../../helpers/assetUrl';
-import { getContentText, getMeaning } from '../../helpers/language';
 import { useTranslation } from '../../i18n';
-import { playAudio } from '../../services/audio';
 import type { FinalSound, FinalToneRule, SameSoundGroup, SyllableType } from '../../types/learning';
 
 const { types, finals, sameSound, sameSoundExample, notFinals, toneSections } = finalSounds;
@@ -15,18 +11,20 @@ const sectionTitleClassName = 'text-[1.375rem] font-extrabold';
 const subtitleClassName = 'flex flex-wrap items-baseline gap-x-2 text-lg font-extrabold';
 const cardClassName = 'rounded-2xl border-2 border-line shadow-edge';
 
-const FinalCard = ({ letter, sound, pronunciation }: FinalSound) => {
+const finalByLetter = Object.fromEntries(finals.map((final) => [final.letter, final])) as Record<string, FinalSound>;
+
+const MostlyUsedTag = () => {
+  const { t } = useTranslation();
+
+  return <span className="rounded-full bg-brand px-2.5 py-0.5 text-sm font-bold text-on-fill">{t('finalsPage.mostlyUsed')}</span>;
+};
+
+// The Burmese page names the final as the source does, ငေါအသတ်; both pages give its sound.
+const FinalName = ({ sound, pronunciation }: Pick<FinalSound, 'sound' | 'pronunciation'>) => {
   const { lang } = useTranslation();
 
   return (
-    <li className={`flex flex-col items-center gap-1 px-2 py-3 text-center ${cardClassName}`}>
-      <span
-        className="grid size-16 place-items-center rounded-xl bg-brand-light pt-2 font-thai text-[2.75rem] leading-none text-brand"
-        lang="th"
-      >
-        {letter}
-      </span>{' '}
-      {/* The Burmese page names the final as the source does, ငေါအသတ်; both pages give its sound. */}
+    <>
       {lang === 'my' && (
         <>
           <span className="font-burmese text-sm font-bold" lang="my">
@@ -37,9 +35,21 @@ const FinalCard = ({ letter, sound, pronunciation }: FinalSound) => {
       <span className="font-bold text-ink-muted" lang="en">
         {sound}
       </span>
-    </li>
+    </>
   );
 };
+
+const FinalCard = ({ letter, ...name }: FinalSound) => (
+  <li className={`flex flex-col items-center gap-1 px-2 py-3 text-center ${cardClassName}`}>
+    <span
+      className="grid size-16 place-items-center rounded-xl bg-brand-light pt-2 font-thai text-[2.75rem] leading-none text-brand"
+      lang="th"
+    >
+      {letter}
+    </span>{' '}
+    <FinalName {...name} />
+  </li>
+);
 
 const SameSoundCard = ({ final, thaiName, letters }: SameSoundGroup) => {
   const { t } = useTranslation();
@@ -54,8 +64,13 @@ const SameSoundCard = ({ final, thaiName, letters }: SameSoundGroup) => {
         >
           {final}
         </span>
-        <span className="font-thai text-lg font-medium" lang="th">
-          {thaiName}
+        <span className="flex flex-col">
+          <span className="font-thai text-lg font-medium" lang="th">
+            {thaiName}
+          </span>{' '}
+          <span className="flex flex-wrap items-baseline gap-x-2">
+            <FinalName {...(finalByLetter[final] as FinalSound)} />
+          </span>
         </span>
       </span>{' '}
       <ul
@@ -94,8 +109,7 @@ const RuleLine = ({ groups, vowel, final, tone }: FinalToneRule) => {
 };
 
 const FinalSounds = () => {
-  const { lang, t } = useTranslation();
-  const contentText = getContentText(lang);
+  const { t } = useTranslation();
   // The source lists the extra live finals (แม่กน) first, then the dead ones.
   const [extraLive, ...extraDead] = sameSound as [SameSoundGroup, ...SameSoundGroup[]];
 
@@ -114,6 +128,12 @@ const FinalSounds = () => {
                 <span className="font-thai font-medium text-ink-muted" lang="th">
                   {types[type].thaiName}
                 </span>
+                {types[type].mostlyUsed && (
+                  <>
+                    {' '}
+                    <MostlyUsedTag />
+                  </>
+                )}
               </h3>
               <ul
                 className={`mt-2 grid gap-2 ${type === 'live' ? 'grid-cols-3 xs:grid-cols-5' : 'grid-cols-3'}`}
@@ -138,12 +158,7 @@ const FinalSounds = () => {
         <p className="mt-1 text-ink-muted">{t('finalsPage.sameSoundIntro')}</p>
 
         <h3 className={`mt-4 ${subtitleClassName}`}>
-          {t('finalsPage.extraLive')}{' '}
-          {extraLive.mostlyUsed && (
-            <span className="rounded-full bg-brand px-2.5 py-0.5 text-sm font-bold text-on-fill">
-              {t('finalsPage.mostlyUsed')}
-            </span>
-          )}
+          {t('finalsPage.extraLive')} {extraLive.mostlyUsed && <MostlyUsedTag />}
         </h3>
         <div className="mt-2 grid gap-2 md:grid-cols-2">
           <ul className="grid" role="list" aria-label={t('finalsPage.extraLive')}>
@@ -194,7 +209,7 @@ const FinalSounds = () => {
         </h2>
         <p className="mt-1 text-ink-muted">{t('finalsPage.rulesIntro')}</p>
         <div className="mt-4 flex flex-col gap-4">
-          {toneSections.map(({ id, rules, toneMarkNote, words }) => (
+          {toneSections.map(({ id, rules, toneMarkNote }) => (
             <div key={id} className={`px-3 py-3 ${cardClassName}`}>
               <ul className="flex flex-col gap-1" role="list" aria-label={t('finalsPage.rules')}>
                 {rules.map((rule) => (
@@ -202,28 +217,6 @@ const FinalSounds = () => {
                 ))}
               </ul>
               {toneMarkNote && <p className="mt-1 text-sm font-bold text-ink-muted">{t('finalsPage.toneMarkNote')}</p>}
-              <ul
-                className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(min(100%,13rem),1fr))] gap-2"
-                role="list"
-                aria-label={t('finalsPage.words')}
-              >
-                {words.map((word) => (
-                  <li key={word.id} className="flex items-center gap-2 rounded-xl bg-brand-light py-1 pr-1 pl-3">
-                    <span className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2">
-                      <span className="font-thai text-2xl font-medium" lang="th">
-                        {word.thai}
-                      </span>{' '}
-                      <span className={`text-sm ${contentText.font}`} lang={contentText.lang}>
-                        {getMeaning(word, lang)}
-                      </span>
-                    </span>
-                    <AudioButton
-                      label={t('audio.hear', { text: word.thai })}
-                      onPlay={() => void playAudio(assetUrl(word.audio))}
-                    />
-                  </li>
-                ))}
-              </ul>
             </div>
           ))}
         </div>
