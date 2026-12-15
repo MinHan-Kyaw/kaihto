@@ -64,8 +64,22 @@ const MarkPointer = ({ mark }: { mark: FinalExampleMark }) => {
         <path d="M15 3 C 8 3, 6 8, 6 21" strokeLinecap="round" />
         <path d="M2.5 16.5 L 6 22 L 9.5 16.5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      <span className={`-mt-2 text-sm font-bold ${contentText.font}`} lang={contentText.lang}>
-        {lang === 'en' ? mark.pronunciationEn : mark.pronunciation}
+      <span className="-mt-4 flex items-center gap-1 text-sm font-bold">
+        <span className={contentText.font} lang={contentText.lang}>
+          {lang === 'en' ? mark.pronunciationEn : mark.pronunciation}
+        </span>{' '}
+        {/* The mark itself, large, as the owner asked. It sits on a no-break space, which leaves it high above the line,
+            so it is moved down to sit between the brackets. */}
+        <span className="flex items-center">
+          (
+          <span
+            className="mr-2 ml-0.5 inline-block w-[0.65em] translate-y-[0.55em] text-right font-thai text-[2.5rem] leading-none"
+            lang="th"
+          >
+            {`\u00A0${mark.mark}`}
+          </span>
+          )
+        </span>
       </span>
     </span>
   );
@@ -107,7 +121,7 @@ const ExampleRow = ({
 
   return (
     <li
-      className={`col-span-4 grid grid-cols-subgrid items-baseline ${mark ? 'pt-7 pb-0.5' : 'py-0.5'}`}
+      className={`col-span-4 grid grid-cols-subgrid items-baseline ${mark ? 'pt-9 pb-0.5' : 'py-0.5'}`}
       data-unused={unused || undefined}
     >
       <span className="font-thai text-lg" lang="th">

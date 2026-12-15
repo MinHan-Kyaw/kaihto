@@ -271,6 +271,12 @@ describe('Tones', () => {
         ['ก็', 'mai-dtai-khuu'],
         ['ก็', 'mai-dtai-khuu'],
       ]);
+      // Each name is followed by its mark, large, in brackets.
+      expect(pointers.map((pointer) => pointer.parentElement?.textContent?.replace(/\s/g, ''))).toEqual([
+        'mai-han-aa-gaat(ั)',
+        'mai-dtai-khuu(็)',
+        'mai-dtai-khuu(็)',
+      ]);
       expect(rows('เ-ะ e Changes form')[0]).toBe('เกะ + น = เก็น ken ไม้ไต่คู้ mai-dtai-khuu');
     });
 
