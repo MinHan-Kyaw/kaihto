@@ -6,6 +6,7 @@
   "vowels": [
     {
       "vowel": "-ะ",
+      "form": "change",
       "examples": [
         { "final": "น", "result": "กัน", "sound": "kan", "mark": "ั" },
         { "final": "ม", "result": "กัม", "sound": "kam" },
@@ -82,7 +83,7 @@
     },
     {
       "vowel": "เ-ะ",
-      "formChange": true,
+      "form": "change",
       "examples": [
         { "final": "น", "result": "เก็น", "sound": "ken", "mark": "็" },
         { "final": "ม", "result": "เก็ม", "sound": "kem" },
@@ -99,7 +100,7 @@
     },
     {
       "vowel": "แ-ะ",
-      "formChange": true,
+      "form": "change",
       "examples": [
         { "final": "น", "result": "แก็น", "sound": "kaen", "mark": "็" },
         { "final": "ม", "result": "แก็ม", "sound": "kaem" },
@@ -116,6 +117,7 @@
     },
     {
       "vowel": "โ-ะ",
+      "form": "loss",
       "examples": [
         { "final": "น", "result": "กน", "sound": "kon" },
         { "final": "ม", "result": "กม", "sound": "kom" },
@@ -142,6 +144,7 @@
     },
     {
       "vowel": "-ัว",
+      "form": "loss",
       "examples": [
         { "final": "น", "result": "กวน", "sound": "kuuan" },
         { "final": "ม", "result": "กวม", "sound": "kuuam" },
@@ -169,11 +172,12 @@
     },
     {
       "vowel": "เ-อ",
+      "form": "change",
       "examples": [
         { "final": "น", "result": "เกิน", "sound": "koen" },
         { "final": "ม", "result": "เกิม", "sound": "koem" },
         { "final": "ง", "result": "เกิง", "sound": "koeng" },
-        { "final": "ย", "result": "เกย", "sound": "koey", "starred": true }
+        { "final": "ย", "result": "เกย", "sound": "koey", "form": "loss" }
       ]
     }
   ]

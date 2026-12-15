@@ -1,8 +1,9 @@
 import { finalExamples, vowels } from '../../data';
+import { classNames } from '../../helpers/classNames';
 import { getContentText } from '../../helpers/language';
 import { combineVowel, getVowelLabel } from '../../helpers/vowels';
 import { useTranslation } from '../../i18n';
-import type { FinalExample, FinalExampleMark, FinalExampleVowel, Vowel } from '../../types/learning';
+import type { FinalExample, FinalExampleMark, FinalExampleVowel, Vowel, VowelForm } from '../../types/learning';
 
 // Every example puts the vowel on ก, as the owner's table does ("กะ + น = กัน").
 const EXAMPLE_CONSONANT = 'ก';
@@ -31,6 +32,25 @@ const MixedText = ({ text }: { text: string }) => {
       part
     );
   });
+};
+
+const FORM_TAG_CLASS_NAMES: Record<VowelForm, string> = {
+  change: 'bg-brand-light',
+  loss: 'border-2 border-brand-border',
+};
+
+// The owner's ပုံပြောင်း / ပုံပျက် tag: the vowel's form changes, or drops out wholly or partly, before a final.
+const FormTag = ({ form }: { form: VowelForm }) => {
+  const { t } = useTranslation();
+
+  return (
+    <span
+      className={classNames('rounded-full px-2.5 py-0.5 text-sm font-bold text-brand', FORM_TAG_CLASS_NAMES[form])}
+      data-form={form}
+    >
+      {t(`finalExamplesPage.form.${form}`)}
+    </span>
+  );
 };
 
 // An arrow from the mark's name down to the mark, as the owner asked (ั in กัน is မိုက်ဟန်အားကတ်).
@@ -71,7 +91,16 @@ const ResultWord = ({ result, mark }: { result: string; mark?: FinalExampleMark 
   );
 };
 
-const ExampleRow = ({ start, final, result, sound, starred, unused, mark: markCharacter }: FinalExample & { start: string }) => {
+const ExampleRow = ({
+  start,
+  final,
+  result,
+  sound,
+  starred,
+  unused,
+  form,
+  mark: markCharacter,
+}: FinalExample & { start: string }) => {
   const { lang, t } = useTranslation();
   const contentText = getContentText(lang);
   const mark = markCharacter ? markByCharacter[markCharacter] : undefined;
@@ -103,6 +132,12 @@ const ExampleRow = ({ start, final, result, sound, starred, unused, mark: markCh
             </span>
           </>
         )}
+        {form && (
+          <>
+            {' '}
+            <FormTag form={form} />
+          </>
+        )}
         {mark && (
           <>
             {' '}
@@ -117,8 +152,8 @@ const ExampleRow = ({ start, final, result, sound, starred, unused, mark: markCh
   );
 };
 
-const VowelCard = ({ vowel: vowelId, examples, note, noteEn, formChange }: FinalExampleVowel) => {
-  const { lang, t } = useTranslation();
+const VowelCard = ({ vowel: vowelId, examples, note, noteEn, form }: FinalExampleVowel) => {
+  const { lang } = useTranslation();
   const contentText = getContentText(lang);
   const vowel = vowelById[vowelId] as Vowel;
   const start = combineVowel(EXAMPLE_CONSONANT, vowel);
@@ -142,12 +177,10 @@ const VowelCard = ({ vowel: vowelId, examples, note, noteEn, formChange }: Final
         ) : (
           <span lang="en">{vowel.sound}</span>
         )}
-        {formChange && (
+        {form && (
           <>
             {' '}
-            <span className="rounded-full bg-brand-light px-2.5 py-0.5 text-sm font-bold text-brand">
-              {t('finalExamplesPage.formChange')}
-            </span>
+            <FormTag form={form} />
           </>
         )}
       </h3>

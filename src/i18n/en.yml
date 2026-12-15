@@ -184,7 +184,9 @@ finalExamplesPage:
   title: Final sound examples
   intro: Vowels that change form or drop out before a final
   unused: "Doesn't exist"
-  formChange: Changes form
+  form:
+    change: Changes form
+    loss: Drops out
 
 practice:
   title: Practice

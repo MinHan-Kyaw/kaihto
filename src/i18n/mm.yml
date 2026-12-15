@@ -186,7 +186,9 @@ finalExamplesPage:
   title: အသတ်သံ နမူနာများ
   intro: သရ ပုံပြောင်း / ပုံပျက် များ
   unused: မရှိ
-  formChange: ပုံပြောင်း
+  form:
+    change: ပုံပြောင်း
+    loss: ပုံပျက်
 
 practice:
   title: လေ့ကျင့်ရန်

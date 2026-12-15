@@ -138,12 +138,16 @@ export interface FinalSounds {
   toneSections: FinalToneSection[];
 }
 
+// A vowel's form before a final: it changes (ပုံပြောင်း, แปลงรูป) or drops out wholly or partly (ပုံပျက်, ลดรูป).
+export type VowelForm = 'change' | 'loss';
+
 // The owner's examples of a vowel on ก with each live final ("กะ + น = กัน kan"): how the vowel's form changes or drops out.
 export interface FinalExample {
   final: string; // one of the live finals, e.g. "น"
   result: string; // the syllable with its final, e.g. "กัน"
   sound: string; // the owner's romanization, e.g. "kan"
   starred?: boolean; // the owner marks it with an asterisk
+  form?: VowelForm; // the vowel's form only here, e.g. เกอ + ย = เกย drops อ (ပုံပျက်)
   unused?: boolean; // the owner notes that it does not exist (မရှိ)
   mark?: string; // a mark in the result that the owner points to and names, e.g. "ั"
 }
@@ -158,7 +162,7 @@ export interface FinalExampleMark {
 
 export interface FinalExampleVowel {
   vowel: string; // a vowel id from vowels.json, e.g. "-ะ"
-  formChange?: boolean; // the owner tags it ပုံပြောင်း: its form changes before a final (เกะ → เก็น)
+  form?: VowelForm; // how its form differs before a final: ပုံပြောင်း (เกะ → เก็น) or ပုံပျက် (โกะ → กน)
   examples: FinalExample[];
   note?: string; // the owner's note, Burmese with Thai, as given
   noteEn?: string; // the note in English

@@ -67,8 +67,20 @@ describe('final sound examples', () => {
     ]);
   });
 
-  it('tags only เ-ะ and แ-ะ as changing form, as the owner does', () => {
-    expect(finalExamples.vowels.filter(({ formChange }) => formChange).map(({ vowel }) => vowel)).toEqual(['เ-ะ', 'แ-ะ']);
+  it('tags the vowels that change form (ပုံပြောင်း) and those that drop out (ပုံပျက်), as Thai grammar does', () => {
+    const tagged = (form: string) => finalExamples.vowels.filter((vowel) => vowel.form === form).map(({ vowel }) => vowel);
+
+    expect(tagged('change')).toEqual(['-ะ', 'เ-ะ', 'แ-ะ', 'เ-อ']);
+    expect(tagged('loss')).toEqual(['โ-ะ', '-ัว']);
+    // เ-อ changes form (เกิน) but drops its อ before ย (เกย).
+    const lossRows = finalExamples.vowels.flatMap(({ examples }) => examples.filter(({ form }) => form === 'loss'));
+    expect(lossRows.map(({ result }) => result)).toEqual(['เกย']);
+  });
+
+  it('stars only กัว, which does not exist', () => {
+    const starredRows = finalExamples.vowels.flatMap(({ examples }) => examples.filter(({ starred }) => starred));
+
+    expect(starredRows.map(({ result, unused }) => [result, unused])).toEqual([['กัว', true]]);
   });
 
   it('gives the note in English too', () => {
