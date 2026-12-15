@@ -215,7 +215,8 @@ finals as cards (letter, the Burmese name `ငေါအသတ်` on the Burmese
 finals", both tagged "Mostly used"; the letters that sound like a final, grouped under the source's แม่ names with that
 final's name and sound (the extra live finals, แม่กน, also tagged "Mostly used", with the owner's `กิ + น / ร → kin`
 example); the consonants never used as finals; and the source's tone rules (`Gp 1/3 + short/long vowel + live final = Mid
-Tone`), built from each rule's `groups`, `vowel`, `final` and `tone` with UI text. The owner had the rules' example words
+Tone`), built from each rule's `groups`, `vowel`, `final` and `tone` with UI text; on the Burmese page the dead-final rules
+end with the owner's hint at the Burmese tone spelling (`( း မပါအသံ )`). The owner had the rules' example words
 removed (2026-12-08).
 
 The Final examples tab (`src/screens/Tones/FinalExamples.tsx`) shows `finalExamples.json`, the owner's table (not from

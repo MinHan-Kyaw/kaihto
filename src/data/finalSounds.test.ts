@@ -29,6 +29,16 @@ describe('final sounds', () => {
     expect(sameSound.filter(({ mostlyUsed }) => mostlyUsed).map(({ final }) => final)).toEqual(['น']);
   });
 
+  it("gives only the dead-final rules the owner's Burmese hint, by tone", () => {
+    const hints = toneSections.flatMap(({ rules }) => rules.filter(({ burmese }) => burmese));
+
+    expect(hints.map(({ tone, burmese }) => [tone, burmese])).toEqual([
+      ['low', 'း မပါအသံ'],
+      ['high', 'း အသံ'],
+      ['falling', '့ အသံ'],
+    ]);
+  });
+
   it('states the rules without example words', () => {
     toneSections.forEach((section) => expect(Object.keys(section).sort(), section.id).not.toContain('words'));
   });
