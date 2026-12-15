@@ -140,6 +140,8 @@ tonesPage:
   marksCount: tone marks
   finalsTab: Final sounds
   finalsCount: final sounds
+  examplesTab: Final examples
+  examplesCount: vowels
   intro: Thai has five tones. A syllable's tone comes from its consonant class, whether it is live or dead, and its tone mark.
   five: The five tones
   fourMarks: The four tone marks
@@ -177,6 +179,11 @@ finalsPage:
     live: live final
     dead: dead final
   toneMarkNote: With a tone mark, the tone follows the tone mark rule.
+
+finalExamplesPage:
+  title: Final sound examples
+  intro: Vowels that change form or drop out before a final
+  unused: "Doesn't exist"
 
 practice:
   title: Practice

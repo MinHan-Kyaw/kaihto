@@ -138,6 +138,26 @@ export interface FinalSounds {
   toneSections: FinalToneSection[];
 }
 
+// The owner's examples of a vowel on ก with each live final ("กะ + น = กัน kan"): how the vowel's form changes or drops out.
+export interface FinalExample {
+  final: string; // one of the live finals, e.g. "น"
+  result: string; // the syllable with its final, e.g. "กัน"
+  sound: string; // the owner's romanization, e.g. "kan"
+  starred?: boolean; // the owner marks it with an asterisk
+  unused?: boolean; // the owner notes that it does not exist (မရှိ)
+}
+
+export interface FinalExampleVowel {
+  vowel: string; // a vowel id from vowels.json, e.g. "-ะ"
+  examples: FinalExample[];
+  note?: string; // the owner's note, Burmese with Thai, as given
+  noteEn?: string; // the note in English
+}
+
+export interface FinalExamples {
+  vowels: FinalExampleVowel[];
+}
+
 export type VowelGroupId = 'short' | 'long' | 'extra' | 'standalone';
 
 // Names live in the translation files: vowelGroups.<id>.name and vowelGroups.<id>.shortName.

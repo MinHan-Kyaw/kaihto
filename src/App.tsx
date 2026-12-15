@@ -32,6 +32,7 @@ const App = () => {
         <Route path="tones" element={<Tones />} />
         <Route path="tones/marks" element={<Tones tab="marks" />} />
         <Route path="tones/finals" element={<Tones tab="finals" />} />
+        <Route path="tones/examples" element={<Tones tab="examples" />} />
         <Route path="meanings" element={<Meanings />} />
         <Route path="meanings/text" element={<Meanings showText />} />
         <Route path="practice" element={<PracticeCategories />} />
