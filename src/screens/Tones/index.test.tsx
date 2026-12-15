@@ -13,6 +13,7 @@ vi.mock('../../services/audio', () => ({ playAudio: vi.fn(), stopAudio: vi.fn() 
 const renderTones = () => render(<Tones />, { wrapper: MemoryRouter });
 const renderToneMarks = () => render(<Tones tab="marks" />, { wrapper: MemoryRouter });
 const renderFinals = () => render(<Tones tab="finals" />, { wrapper: MemoryRouter });
+const renderExamples = () => render(<Tones tab="examples" />, { wrapper: MemoryRouter });
 
 const getCell = (rowName: RegExp, column: number) =>
   within(screen.getByRole('row', { name: rowName })).getAllByRole('cell')[column] as HTMLElement;
@@ -65,12 +66,13 @@ describe('Tones', () => {
     expect(screen.getByRole('rowheader', { name: /^Long vowels/ })).toHaveTextContent('Long vowels Live syllable คำเป็น');
   });
 
-  it('shows the Tones, Tone marks and Final sounds tabs with their counts, Tones selected', () => {
+  it('shows the Tones, Tone marks, Final sounds and Final examples tabs with their counts, Tones selected', () => {
     renderTones();
 
     expect(screen.getByRole('button', { name: 'Tones 5 tones' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('button', { name: 'Tone marks 4 tone marks' })).toHaveAttribute('aria-pressed', 'false');
     expect(screen.getByRole('button', { name: 'Final sounds 8 final sounds' })).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByRole('button', { name: 'Final examples 19 vowels' })).toHaveAttribute('aria-pressed', 'false');
   });
 
   it('opens the Tone marks tab at its own address, from the top of the page', async () => {
@@ -82,6 +84,7 @@ describe('Tones', () => {
           <Route path="tones" element={<Tones />} />
           <Route path="tones/marks" element={<Tones tab="marks" />} />
           <Route path="tones/finals" element={<Tones tab="finals" />} />
+          <Route path="tones/examples" element={<Tones tab="examples" />} />
         </Routes>
       </MemoryRouter>
     );
@@ -97,6 +100,10 @@ describe('Tones', () => {
 
     expect(screen.getByRole('button', { name: /^Final sounds/ })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('heading', { level: 2, name: 'Final sounds' })).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: /^Final examples/ }));
+
+    expect(screen.getByRole('heading', { level: 2, name: 'Final sound examples' })).toBeInTheDocument();
     vi.unstubAllGlobals();
   });
 
@@ -217,6 +224,36 @@ describe('Tones', () => {
     });
   });
 
+  describe('given the Final examples tab', () => {
+    const rows = (vowelName: string) =>
+      within(screen.getByRole('list', { name: vowelName }))
+        .getAllByRole('listitem')
+        .map((item) => item.textContent);
+
+    it("shows each vowel on ก with its finals, as the owner's table does", () => {
+      renderExamples();
+
+      expect(screen.getByRole('heading', { level: 3, name: '-ะ a' })).toBeInTheDocument();
+      expect(rows('-ะ a')).toEqual([
+        'กะ + น = กัน kan',
+        'กะ + ม = กัม kam',
+        'กะ + ง = กัง kang',
+        'กะ + ย = ไก kay',
+        "กะ + ว = กัว* kaw Doesn't exist",
+      ]);
+      expect(rows('โ-ะ o')).toEqual(['โกะ + น = กน kon', 'โกะ + ม = กม kom', 'โกะ + ง = กง kong']);
+      expect(rows('เ-อ ooe')).toContain('เกอ + ย = เกย* koey');
+      expect(within(screen.getByRole('list', { name: '-ะ a' })).getAllByRole('listitem')[4]).toHaveAttribute('data-unused');
+    });
+
+    it("gives the owner's note in English, marking its Thai", () => {
+      renderExamples();
+
+      expect(screen.getByText(/takes the final/)).toHaveTextContent('When อะ or อา takes the final ย, it sounds like ไ.');
+      expect(screen.getByText('ไ')).toHaveAttribute('lang', 'th');
+    });
+  });
+
   describe('given the page is in Burmese', () => {
     it('names the tones and explains the rules in Burmese, keeping the Thai terms', () => {
       render(inBurmese(<Tones />), { wrapper: MemoryRouter });
@@ -253,6 +290,17 @@ describe('Tones', () => {
       expect(screen.getByText('Gp 1/3 + သရတို/ရှည် + အသတ်ရှင် = အလယ်အသံ')).toBeInTheDocument();
       // Each group of letters with the same sound names its final too.
       ['နောအသတ်', 'ကောအသတ်', 'ဘောအသတ်', 'ဒေါအသတ်'].forEach((name) => expect(screen.getAllByText(name)).toHaveLength(2));
+    });
+
+    it("names the example vowels as the Vowels page does and keeps the owner's note in Burmese", () => {
+      render(inBurmese(<Tones tab="examples" />), { wrapper: MemoryRouter });
+
+      expect(screen.getByRole('button', { name: 'အသတ်သံ နမူနာ 19 သရ' })).toHaveAttribute('aria-pressed', 'true');
+      expect(screen.getByRole('heading', { level: 3, name: '-ะ အ (a)' })).toBeInTheDocument();
+      expect(screen.getByText('အူးရား')).toHaveAttribute('lang', 'my');
+      expect(screen.getByText('မရှိ')).toBeInTheDocument();
+      expect(screen.getByText(/အသတ်သတ်ရင်/)).toHaveAttribute('lang', 'my');
+      expect(screen.getByText(/အသတ်သတ်ရင်/)).toHaveTextContent('อะ နဲ့ อา က ย အသတ်သတ်ရင် ไ အသံဖြစ်');
     });
   });
 });
