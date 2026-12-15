@@ -123,6 +123,8 @@ Each word:
 - `sameSound`: the book's four แม่ groups, the letters that sound like a final (แม่กน: ญ ณ ร ล ฬ). The owner marked the
   extra live finals `mostlyUsed`. With `finals` and `notFinals` (ฉ ฌ ผ ฝ ห อ ฮ), every consonant appears exactly once.
 - `toneSections`: the book's rules (`groups`, `vowel` `any`/`short`/`long`, `final`, `tone`; the wording is UI text).
+  The three dead-final rules carry the owner's `burmese` hint at how Burmese writes the tone, shown in brackets on the
+  Burmese page only: low `း မပါအသံ`, high `း အသံ`, falling `့ အသံ` (2026-12-15).
   Group 1 and group 2 dead finals share one rule, `Gp 1/2`, as the owner wrote it; the book has one per group. The book's
   example words (pages 75–77) are not included: the owner had them removed (2026-12-08).
 

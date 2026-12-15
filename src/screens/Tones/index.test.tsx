@@ -332,6 +332,18 @@ describe('Tones', () => {
       expect(screen.getByRole('heading', { level: 3, name: 'အသတ်သေ สะกดตาย အသုံးများ' })).toBeInTheDocument();
       expect(screen.getByRole('heading', { level: 3, name: 'ထပ်တိုးအသတ်ရှင် ၅ ခု အသုံးများ' })).toBeInTheDocument();
       expect(screen.getByText('Gp 1/3 + သရတို/ရှည် + အသတ်ရှင် = အလယ်အသံ')).toBeInTheDocument();
+      // The dead-final rules end with the owner's hint at how Burmese writes the tone.
+      expect(
+        screen
+          .getAllByRole('list', { name: 'အသတ်ရှင်/သေစည်းမျဉ်းနှင့် ဗျည်း+သရ+အသတ်+Tone Mark ပေါင်းစပ်ပုံ' })
+          .slice(1)
+          .map((list) => within(list).getByRole('listitem').textContent)
+      ).toEqual([
+        'Gp 1/2 + သရတို/ရှည် + အသတ်သေ = အနိမ့်အသံ ( း မပါအသံ )',
+        'Gp 3 + သရတို + အသတ်သေ = အမြင့်အသံ ( း အသံ )',
+        'Gp 3 + သရရှည် + အသတ်သေ = အကျအသံ ( ့ အသံ )',
+      ]);
+      expect(screen.getByText('( း အသံ )')).toHaveAttribute('lang', 'my');
       // Each group of letters with the same sound names its final too.
       ['နောအသတ်', 'ကောအသတ်', 'ဘောအသတ်', 'ဒေါအသတ်'].forEach((name) => expect(screen.getAllByText(name)).toHaveLength(2));
     });
