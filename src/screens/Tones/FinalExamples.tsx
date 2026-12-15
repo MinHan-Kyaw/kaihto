@@ -128,8 +128,8 @@ const VowelCard = ({ vowel: vowelId, examples, note, noteEn, formChange }: Final
   return (
     <li className="rounded-2xl border-2 border-line px-3 py-3 shadow-edge">
       {/* The owner names each vowel as the Vowels page does: Burmese with its sound, or the sound alone in English. */}
-      <h3 id={titleId} className="flex flex-wrap items-baseline gap-x-2 text-lg font-extrabold">
-        <span className="font-thai text-2xl font-medium text-brand" lang="th">
+      <h3 id={titleId} className="flex flex-wrap items-baseline gap-x-2 text-xl font-extrabold">
+        <span className="font-thai text-3xl leading-tight font-medium text-brand" lang="th">
           {getVowelLabel(vowel)}
         </span>{' '}
         {lang === 'my' ? (
@@ -170,10 +170,13 @@ const FinalExamples = () => {
 
   return (
     <section aria-labelledby="final-examples-title">
-      <h2 id="final-examples-title" className="text-[1.375rem] font-extrabold">
-        {t('finalExamplesPage.title')}
-      </h2>
-      <p className="mt-1 text-ink-muted">{t('finalExamplesPage.intro')}</p>
+      {/* The owner's subtitle sits beside the title, as in their table's heading; it wraps under it on narrow screens. */}
+      <div className="flex flex-wrap items-baseline gap-x-3">
+        <h2 id="final-examples-title" className="text-[1.375rem] font-extrabold">
+          {t('finalExamplesPage.title')}
+        </h2>{' '}
+        <p className="text-ink-muted">{t('finalExamplesPage.intro')}</p>
+      </div>
       {/* Short and long vowels side by side, as the owner's table pairs them; one column on phones. */}
       <ul className="mt-4 grid gap-2 md:grid-cols-2" role="list" aria-labelledby="final-examples-title">
         {finalExamples.vowels.map((item) => (
