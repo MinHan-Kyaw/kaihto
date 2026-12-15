@@ -6,7 +6,18 @@ import ButtonLink from '../../components/Button/ButtonLink';
 import ClassTable from '../../components/ClassTable';
 import ClassTabs from '../../components/ClassTabs';
 import ToneContour from '../../components/ToneContour';
-import { consonantClasses, consonants, finalSounds, guide, toneById, toneMarks, tones, vowelGroups, vowels } from '../../data';
+import {
+  consonantClasses,
+  consonants,
+  finalExamples,
+  finalSounds,
+  guide,
+  toneById,
+  toneMarks,
+  tones,
+  vowelGroups,
+  vowels,
+} from '../../data';
 import { assetUrl } from '../../helpers/assetUrl';
 import { getContentText, getPronunciation } from '../../helpers/language';
 import { getMarkedTone } from '../../helpers/tones';
@@ -15,23 +26,31 @@ import { useTranslation } from '../../i18n';
 import { playAudio, stopAudio } from '../../services/audio';
 import type { Consonant, ConsonantClassId, Tone, ToneId, ToneMark, Vowel, VowelGroupId } from '../../types/learning';
 
+import FinalExamples from './FinalExamples';
 import FinalSounds from './FinalSounds';
 
-export type TonesTabId = 'tones' | 'marks' | 'finals';
+export type TonesTabId = 'tones' | 'marks' | 'finals' | 'examples';
 
-const TAB_PATHS: Record<TonesTabId, string> = { tones: '/tones', marks: '/tones/marks', finals: '/tones/finals' };
+const TAB_PATHS: Record<TonesTabId, string> = {
+  tones: '/tones',
+  marks: '/tones/marks',
+  finals: '/tones/finals',
+  examples: '/tones/examples',
+};
 
 // Labels are translation keys.
 const tabs: { id: TonesTabId; label: string }[] = [
   { id: 'tones', label: 'tonesPage.tonesTab' },
   { id: 'marks', label: 'tonesPage.marksTab' },
   { id: 'finals', label: 'tonesPage.finalsTab' },
+  { id: 'examples', label: 'tonesPage.examplesTab' },
 ];
 
 const tabCounts: Record<TonesTabId, number> = {
   tones: tones.length,
   marks: toneMarks.length,
   finals: finalSounds.finals.length,
+  examples: finalExamples.vowels.length,
 };
 
 interface ToneRow {
@@ -287,6 +306,7 @@ const TAB_CONTENT: Record<TonesTabId, () => ReactNode> = {
   tones: () => <FiveTones />,
   marks: () => <FourMarks />,
   finals: () => <FinalSounds />,
+  examples: () => <FinalExamples />,
 };
 
 const Tones = ({ tab: selectedTabId = 'tones' }: TonesProps) => {
@@ -317,6 +337,7 @@ const Tones = ({ tab: selectedTabId = 'tones' }: TonesProps) => {
             tones: t('tonesPage.tonesCount'),
             marks: t('tonesPage.marksCount'),
             finals: t('tonesPage.finalsCount'),
+            examples: t('tonesPage.examplesCount'),
           }}
           onSelect={handleSelectTab}
         />

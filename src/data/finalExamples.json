@@ -1,0 +1,184 @@
+{
+  "marks": [
+    { "mark": "ั", "thaiName": "ไม้หันอากาศ", "pronunciation": "မိုက်ဟန်အားကတ်", "pronunciationEn": "mai-han-aa-gaat" },
+    { "mark": "็", "thaiName": "ไม้ไต่คู้", "pronunciation": "မိုက်တိုင်ခူး", "pronunciationEn": "mai-dtai-khuu" }
+  ],
+  "vowels": [
+    {
+      "vowel": "-ะ",
+      "form": "change",
+      "examples": [
+        { "final": "น", "result": "กัน", "sound": "kan", "mark": "ั" },
+        { "final": "ม", "result": "กัม", "sound": "kam" },
+        { "final": "ง", "result": "กัง", "sound": "kang" },
+        { "final": "ย", "result": "ไก", "sound": "kay" },
+        { "final": "ว", "result": "กัว", "sound": "kaw", "starred": true, "unused": true }
+      ],
+      "note": "อะ နဲ့ อา က ย အသတ်သတ်ရင် ไ အသံဖြစ်",
+      "noteEn": "When อะ or อา takes the final ย, it sounds like ไ."
+    },
+    {
+      "vowel": "-า",
+      "examples": [
+        { "final": "น", "result": "กาน", "sound": "kaan" },
+        { "final": "ม", "result": "กาม", "sound": "kaam" },
+        { "final": "ง", "result": "กาง", "sound": "kaang" },
+        { "final": "ย", "result": "กาย", "sound": "kaay" },
+        { "final": "ว", "result": "กาว", "sound": "kaaw" }
+      ]
+    },
+    {
+      "vowel": "-ิ",
+      "examples": [
+        { "final": "น", "result": "กิน", "sound": "kin" },
+        { "final": "ม", "result": "กิม", "sound": "kim" },
+        { "final": "ง", "result": "กิง", "sound": "king" },
+        { "final": "ว", "result": "กิว", "sound": "kiw" }
+      ]
+    },
+    {
+      "vowel": "-ี",
+      "examples": [
+        { "final": "น", "result": "กีน", "sound": "kiin" },
+        { "final": "ม", "result": "กีม", "sound": "kiim" },
+        { "final": "ง", "result": "กีง", "sound": "kiing" },
+        { "final": "ว", "result": "กีว", "sound": "kiiw" }
+      ]
+    },
+    {
+      "vowel": "-ึ",
+      "examples": [
+        { "final": "น", "result": "กึน", "sound": "keun" },
+        { "final": "ม", "result": "กึม", "sound": "keum" },
+        { "final": "ง", "result": "กึง", "sound": "keung" }
+      ]
+    },
+    {
+      "vowel": "-ือ",
+      "examples": [
+        { "final": "น", "result": "กืน", "sound": "keuun" },
+        { "final": "ม", "result": "กืม", "sound": "keuum" },
+        { "final": "ง", "result": "กืง", "sound": "keuung" }
+      ]
+    },
+    {
+      "vowel": "-ุ",
+      "examples": [
+        { "final": "น", "result": "กุน", "sound": "kun" },
+        { "final": "ม", "result": "กุม", "sound": "kum" },
+        { "final": "ง", "result": "กุง", "sound": "kung" },
+        { "final": "ย", "result": "กุย", "sound": "kuy" },
+        { "final": "ว", "result": "กุว", "sound": "kuw" }
+      ]
+    },
+    {
+      "vowel": "-ู",
+      "examples": [
+        { "final": "น", "result": "กูน", "sound": "kuun" },
+        { "final": "ม", "result": "กูม", "sound": "kuum" },
+        { "final": "ง", "result": "กูง", "sound": "kuung" },
+        { "final": "ย", "result": "กูย", "sound": "kuuy" },
+        { "final": "ว", "result": "กูว", "sound": "kuuw" }
+      ]
+    },
+    {
+      "vowel": "เ-ะ",
+      "form": "change",
+      "examples": [
+        { "final": "น", "result": "เก็น", "sound": "ken", "mark": "็" },
+        { "final": "ม", "result": "เก็ม", "sound": "kem" },
+        { "final": "ง", "result": "เก็ง", "sound": "keng" }
+      ]
+    },
+    {
+      "vowel": "เ-",
+      "examples": [
+        { "final": "น", "result": "เกน", "sound": "keen" },
+        { "final": "ม", "result": "เกม", "sound": "keem" },
+        { "final": "ง", "result": "เกง", "sound": "keeng" }
+      ]
+    },
+    {
+      "vowel": "แ-ะ",
+      "form": "change",
+      "examples": [
+        { "final": "น", "result": "แก็น", "sound": "kaen", "mark": "็" },
+        { "final": "ม", "result": "แก็ม", "sound": "kaem" },
+        { "final": "ง", "result": "แก็ง", "sound": "kaeng" }
+      ]
+    },
+    {
+      "vowel": "แ-",
+      "examples": [
+        { "final": "น", "result": "แกน", "sound": "kaeen" },
+        { "final": "ม", "result": "แกม", "sound": "kaeem" },
+        { "final": "ง", "result": "แกง", "sound": "kaeeng" }
+      ]
+    },
+    {
+      "vowel": "โ-ะ",
+      "form": "loss",
+      "examples": [
+        { "final": "น", "result": "กน", "sound": "kon" },
+        { "final": "ม", "result": "กม", "sound": "kom" },
+        { "final": "ง", "result": "กง", "sound": "kong" }
+      ]
+    },
+    {
+      "vowel": "โ-",
+      "examples": [
+        { "final": "น", "result": "โกน", "sound": "koon" },
+        { "final": "ม", "result": "โกม", "sound": "koom" },
+        { "final": "ง", "result": "โกง", "sound": "koong" }
+      ]
+    },
+    {
+      "vowel": "-อ",
+      "examples": [
+        { "final": "น", "result": "กอน", "sound": "kawn" },
+        { "final": "ม", "result": "กอม", "sound": "kawm" },
+        { "final": "ง", "result": "กอง", "sound": "kawng" },
+        { "final": "ย", "result": "กอย", "sound": "kawy" },
+        { "final": "ว", "result": "กอว", "sound": "kaww" }
+      ]
+    },
+    {
+      "vowel": "-ัว",
+      "form": "loss",
+      "examples": [
+        { "final": "น", "result": "กวน", "sound": "kuuan" },
+        { "final": "ม", "result": "กวม", "sound": "kuuam" },
+        { "final": "ง", "result": "กวง", "sound": "kuuang" },
+        { "final": "ย", "result": "กวย", "sound": "kuuay" }
+      ]
+    },
+    {
+      "vowel": "เ-ีย",
+      "examples": [
+        { "final": "น", "result": "เกียน", "sound": "kiian" },
+        { "final": "ม", "result": "เกียม", "sound": "kiiam" },
+        { "final": "ง", "result": "เกียง", "sound": "kiiang" },
+        { "final": "ว", "result": "เกียว", "sound": "kiiaw" }
+      ]
+    },
+    {
+      "vowel": "เ-ือ",
+      "examples": [
+        { "final": "น", "result": "เกือน", "sound": "keuan" },
+        { "final": "ม", "result": "เกือม", "sound": "keuam" },
+        { "final": "ง", "result": "เกือง", "sound": "keuang" },
+        { "final": "ย", "result": "เกือย", "sound": "keuay" }
+      ]
+    },
+    {
+      "vowel": "เ-อ",
+      "form": "change",
+      "examples": [
+        { "final": "น", "result": "เกิน", "sound": "koen" },
+        { "final": "ม", "result": "เกิม", "sound": "koem" },
+        { "final": "ง", "result": "เกิง", "sound": "koeng" },
+        { "final": "ย", "result": "เกย", "sound": "koey", "form": "loss" }
+      ]
+    }
+  ]
+}

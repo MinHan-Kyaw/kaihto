@@ -114,7 +114,7 @@ export interface SameSoundGroup {
   mostlyUsed?: boolean; // the owner marks the extra live finals as mostly used
 }
 
-// One of the source's rules, e.g. "Gp 1/3 + short/long vowel + live final = Mid Tone". Its words are shown in UI text.
+// One of the source's rules, e.g. "Gp 1/3 + short/long vowel + live final = Mid Tone"; its wording is UI text.
 export interface FinalToneRule {
   groups: number[]; // consonant groups, e.g. [1, 3]
   vowel: 'any' | 'short' | 'long';
@@ -122,30 +122,55 @@ export interface FinalToneRule {
   tone: ToneId;
 }
 
-// A word from the source's chapter 6 lists, shown under the rules it follows.
-export interface FinalWord {
-  id: string; // the Thai word
-  thai: string;
-  meaning: string; // Burmese, from the source
-  meaningEn: string;
-  audio: string; // the Thai word said aloud, e.g. "/audio/finals/an.m4a"
-}
-
 export interface FinalToneSection {
   id: string;
   rules: FinalToneRule[];
   toneMarkNote?: boolean; // also states that a tone mark's own rule applies
-  words: FinalWord[];
 }
 
 export interface FinalSounds {
-  types: Record<SyllableType, { thaiName: string }>;
+  types: Record<SyllableType, { thaiName: string; mostlyUsed?: boolean }>; // the owner marks the eight finals as mostly used
   finals: FinalSound[];
   sameSound: SameSoundGroup[];
   // The owner's example: กิ ending in น or ร sounds the same, "kin".
   sameSoundExample: { start: string; finals: string[]; sound: string };
   notFinals: string[]; // consonants never used as a final in modern Thai
   toneSections: FinalToneSection[];
+}
+
+// A vowel's form before a final: it changes (ပုံပြောင်း, แปลงรูป) or drops out wholly or partly (ပုံပျက်, ลดรูป).
+export type VowelForm = 'change' | 'loss';
+
+// The owner's examples of a vowel on ก with each live final ("กะ + น = กัน kan"): how the vowel's form changes or drops out.
+export interface FinalExample {
+  final: string; // one of the live finals, e.g. "น"
+  result: string; // the syllable with its final, e.g. "กัน"
+  sound: string; // the owner's romanization, e.g. "kan"
+  starred?: boolean; // the owner marks it with an asterisk
+  form?: VowelForm; // the vowel's form only here, e.g. เกอ + ย = เกย drops อ (ပုံပျက်)
+  unused?: boolean; // the owner notes that it does not exist (မရှိ)
+  mark?: string; // a mark in the result that the owner points to and names, e.g. "ั"
+}
+
+// A mark the owner names with an arrow, e.g. ั in กัน.
+export interface FinalExampleMark {
+  mark: string;
+  thaiName: string; // e.g. "ไม้หันอากาศ"
+  pronunciation: string; // the owner's Burmese name, e.g. "မိုက်ဟန်အားကတ်"
+  pronunciationEn: string; // romanized, e.g. "mai-han-aa-gaat"
+}
+
+export interface FinalExampleVowel {
+  vowel: string; // a vowel id from vowels.json, e.g. "-ะ"
+  form?: VowelForm; // how its form differs before a final: ပုံပြောင်း (เกะ → เก็น) or ပုံပျက် (โกะ → กน)
+  examples: FinalExample[];
+  note?: string; // the owner's note, Burmese with Thai, as given
+  noteEn?: string; // the note in English
+}
+
+export interface FinalExamples {
+  marks: FinalExampleMark[];
+  vowels: FinalExampleVowel[];
 }
 
 export type VowelGroupId = 'short' | 'long' | 'extra' | 'standalone';

@@ -142,6 +142,8 @@ tonesPage:
   marksCount: ခု
   finalsTab: အသတ်များ
   finalsCount: ခု
+  examplesTab: အသတ်သံ နမူနာ
+  examplesCount: သရ
   intro: ထိုင်းဘာသာတွင် အသံ ငါးမျိုးရှိသည်။ ဝဏ္ဏတစ်ခု၏ အသံကို ၎င်း၏ ဗျည်းအုပ်စု၊ အရှင် သို့မဟုတ် အသေ ဖြစ်ခြင်းနှင့် အသံအမှတ်တို့က ဆုံးဖြတ်သည်။
   five: အသံ ငါးမျိုး
   fourMarks: အသံအမှတ် လေးခု
@@ -179,7 +181,14 @@ finalsPage:
     live: အသတ်ရှင်
     dead: အသတ်သေ
   toneMarkNote: Tone Mark ပါလာရင် Tone Mark စည်းမျဉ်းအတိုင်း ပြန်ထွက်သည်။
-  words: စကားလုံးများ
+
+finalExamplesPage:
+  title: အသတ်သံ နမူနာများ
+  intro: သရ ပုံပြောင်း / ပုံပျက် များ
+  unused: မရှိ
+  form:
+    change: ပုံပြောင်း
+    loss: ပုံပျက်
 
 practice:
   title: လေ့ကျင့်ရန်
