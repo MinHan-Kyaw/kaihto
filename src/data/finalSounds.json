@@ -1,10 +1,12 @@
 {
   "types": {
     "live": {
-      "thaiName": "สะกดเป็น"
+      "thaiName": "สะกดเป็น",
+      "mostlyUsed": true
     },
     "dead": {
-      "thaiName": "สะกดตาย"
+      "thaiName": "สะกดตาย",
+      "mostlyUsed": true
     }
   },
   "finals": [
@@ -103,79 +105,7 @@
           "tone": "rising"
         }
       ],
-      "toneMarkNote": true,
-      "words": [
-        {
-          "id": "อัน",
-          "thai": "อัน",
-          "meaning": "....ခု",
-          "meaningEn": "piece (classifier)",
-          "audio": "/audio/finals/an.m4a"
-        },
-        {
-          "id": "นาน",
-          "thai": "นาน",
-          "meaning": "ကြာသည်",
-          "meaningEn": "long (time)",
-          "audio": "/audio/finals/nan.m4a"
-        },
-        {
-          "id": "งาน",
-          "thai": "งาน",
-          "meaning": "အလုပ်",
-          "meaningEn": "work",
-          "audio": "/audio/finals/ngan.m4a"
-        },
-        {
-          "id": "ขาว",
-          "thai": "ขาว",
-          "meaning": "အဖြူ",
-          "meaningEn": "white",
-          "audio": "/audio/finals/khao-white.m4a"
-        },
-        {
-          "id": "สวย",
-          "thai": "สวย",
-          "meaning": "လှသည်",
-          "meaningEn": "beautiful",
-          "audio": "/audio/finals/suai.m4a"
-        },
-        {
-          "id": "ฝัน",
-          "thai": "ฝัน",
-          "meaning": "အိမ်မက်",
-          "meaningEn": "dream",
-          "audio": "/audio/finals/fan.m4a"
-        },
-        {
-          "id": "บ้าน",
-          "thai": "บ้าน",
-          "meaning": "အိမ်",
-          "meaningEn": "house",
-          "audio": "/audio/finals/ban.m4a"
-        },
-        {
-          "id": "โรงเรียน",
-          "thai": "โรงเรียน",
-          "meaning": "ကျောင်း",
-          "meaningEn": "school",
-          "audio": "/audio/finals/rongrian.m4a"
-        },
-        {
-          "id": "ข้าว",
-          "thai": "ข้าว",
-          "meaning": "ထမင်း",
-          "meaningEn": "rice",
-          "audio": "/audio/finals/khao-rice.m4a"
-        },
-        {
-          "id": "เสียง",
-          "thai": "เสียง",
-          "meaning": "အသံ",
-          "meaningEn": "sound",
-          "audio": "/audio/finals/siang.m4a"
-        }
-      ]
+      "toneMarkNote": true
     },
     {
       "id": "dead-low",
@@ -185,134 +115,6 @@
           "vowel": "any",
           "final": "dead",
           "tone": "low"
-        }
-      ],
-      "words": [
-        {
-          "id": "จาก",
-          "thai": "จาก",
-          "meaning": "...မှ/က",
-          "meaningEn": "from",
-          "audio": "/audio/finals/jak.m4a"
-        },
-        {
-          "id": "กับ",
-          "thai": "กับ",
-          "meaning": "နှင့်/ဖြင့်",
-          "meaningEn": "with",
-          "audio": "/audio/finals/gap.m4a"
-        },
-        {
-          "id": "เจ็บ",
-          "thai": "เจ็บ",
-          "meaning": "နာကျင်သည်",
-          "meaningEn": "hurt",
-          "audio": "/audio/finals/jep.m4a"
-        },
-        {
-          "id": "ดึก",
-          "thai": "ดึก",
-          "meaning": "ညဉ့်နက်သည်",
-          "meaningEn": "late at night",
-          "audio": "/audio/finals/duek.m4a"
-        },
-        {
-          "id": "ตัด",
-          "thai": "ตัด",
-          "meaning": "ညှပ်သည်",
-          "meaningEn": "cut",
-          "audio": "/audio/finals/dtat.m4a"
-        },
-        {
-          "id": "ปวด",
-          "thai": "ปวด",
-          "meaning": "ကိုက်ခဲသည်",
-          "meaningEn": "ache",
-          "audio": "/audio/finals/bpuat.m4a"
-        },
-        {
-          "id": "ตาก",
-          "thai": "ตาก",
-          "meaning": "လှန်းသည်",
-          "meaningEn": "dry in the sun",
-          "audio": "/audio/finals/dtak.m4a"
-        },
-        {
-          "id": "บอก",
-          "thai": "บอก",
-          "meaning": "ပြောသည်",
-          "meaningEn": "tell",
-          "audio": "/audio/finals/bok.m4a"
-        },
-        {
-          "id": "อีก",
-          "thai": "อีก",
-          "meaning": "နောက်ထပ်",
-          "meaningEn": "more",
-          "audio": "/audio/finals/ik.m4a"
-        },
-        {
-          "id": "ฝาก",
-          "thai": "ฝาก",
-          "meaning": "အပ်နှံသည်",
-          "meaningEn": "deposit",
-          "audio": "/audio/finals/fak.m4a"
-        },
-        {
-          "id": "ฝึก",
-          "thai": "ฝึก",
-          "meaning": "လေ့ကျင့်သည်",
-          "meaningEn": "practise",
-          "audio": "/audio/finals/fuek.m4a"
-        },
-        {
-          "id": "หูด",
-          "thai": "หูด",
-          "meaning": "ကြွက်နို့",
-          "meaningEn": "wart",
-          "audio": "/audio/finals/hut.m4a"
-        },
-        {
-          "id": "หด",
-          "thai": "หด",
-          "meaning": "ကျုံ့/ချုံ့သည်",
-          "meaningEn": "shrink",
-          "audio": "/audio/finals/hot.m4a"
-        },
-        {
-          "id": "ขาก",
-          "thai": "ขาก",
-          "meaning": "ဟက်သည်(ချွဲ)",
-          "meaningEn": "hawk up phlegm",
-          "audio": "/audio/finals/khak.m4a"
-        },
-        {
-          "id": "สอบ",
-          "thai": "สอบ",
-          "meaning": "စာမေးပွဲဖြေသည်",
-          "meaningEn": "take an exam",
-          "audio": "/audio/finals/sop.m4a"
-        },
-        {
-          "id": "ถูก",
-          "thai": "ถูก",
-          "meaning": "ဈေးနှုန်း(သက်သာသည်)",
-          "meaningEn": "cheap",
-          "audio": "/audio/finals/thuk-cheap.m4a"
-        },
-        {
-          "id": "สุก",
-          "thai": "สุก",
-          "meaning": "မှည့်/ကျက်သည်",
-          "meaningEn": "ripe",
-          "audio": "/audio/finals/suk.m4a"
-        },
-        {
-          "id": "ผัก",
-          "thai": "ผัก",
-          "meaning": "ဟင်းသီးဟင်းရွက်",
-          "meaningEn": "vegetable",
-          "audio": "/audio/finals/phak.m4a"
         }
       ]
     },
@@ -325,71 +127,6 @@
           "final": "dead",
           "tone": "high"
         }
-      ],
-      "words": [
-        {
-          "id": "นัก",
-          "thai": "นัก",
-          "meaning": "သမား",
-          "meaningEn": "person who does",
-          "audio": "/audio/finals/nak.m4a"
-        },
-        {
-          "id": "วัด",
-          "thai": "วัด",
-          "meaning": "ဘုန်းကြီးကျောင်း",
-          "meaningEn": "temple",
-          "audio": "/audio/finals/wat.m4a"
-        },
-        {
-          "id": "ยุบ",
-          "thai": "ยุบ",
-          "meaning": "ဖျက်သိမ်းသည်",
-          "meaningEn": "abolish",
-          "audio": "/audio/finals/yup.m4a"
-        },
-        {
-          "id": "นึก",
-          "thai": "นึก",
-          "meaning": "စဉ်းစားသည်",
-          "meaningEn": "think",
-          "audio": "/audio/finals/nuek.m4a"
-        },
-        {
-          "id": "นิด",
-          "thai": "นิด",
-          "meaning": "အနည်းငယ်",
-          "meaningEn": "a little",
-          "audio": "/audio/finals/nit.m4a"
-        },
-        {
-          "id": "รับ",
-          "thai": "รับ",
-          "meaning": "လက်ခံသည်",
-          "meaningEn": "accept",
-          "audio": "/audio/finals/rap.m4a"
-        },
-        {
-          "id": "ทุก",
-          "thai": "ทุก",
-          "meaning": "...တိုင်း",
-          "meaningEn": "every",
-          "audio": "/audio/finals/thuk-every.m4a"
-        },
-        {
-          "id": "ยึด",
-          "thai": "ยึด",
-          "meaning": "သိမ်းပိုက်သည်",
-          "meaningEn": "seize",
-          "audio": "/audio/finals/yuet-seize.m4a"
-        },
-        {
-          "id": "ทุบ",
-          "thai": "ทุบ",
-          "meaning": "(ကျောက်)ထုသည်",
-          "meaningEn": "pound",
-          "audio": "/audio/finals/thup.m4a"
-        }
       ]
     },
     {
@@ -400,71 +137,6 @@
           "vowel": "long",
           "final": "dead",
           "tone": "falling"
-        }
-      ],
-      "words": [
-        {
-          "id": "มาก",
-          "thai": "มาก",
-          "meaning": "အရမ်း",
-          "meaningEn": "very",
-          "audio": "/audio/finals/mak.m4a"
-        },
-        {
-          "id": "ยอด",
-          "thai": "ยอด",
-          "meaning": "ထိပ်/အဖျား",
-          "meaningEn": "top",
-          "audio": "/audio/finals/yot.m4a"
-        },
-        {
-          "id": "คาบ",
-          "thai": "คาบ",
-          "meaning": "ကိုက်ချီသည်",
-          "meaningEn": "carry in the mouth",
-          "audio": "/audio/finals/khap.m4a"
-        },
-        {
-          "id": "ยาก",
-          "thai": "ยาก",
-          "meaning": "ခက်ခဲသည်",
-          "meaningEn": "difficult",
-          "audio": "/audio/finals/yak.m4a"
-        },
-        {
-          "id": "ราด",
-          "thai": "ราด",
-          "meaning": "ဆမ်း/လမ်းခင်းသည်",
-          "meaningEn": "pour over",
-          "audio": "/audio/finals/rat.m4a"
-        },
-        {
-          "id": "แคบ",
-          "thai": "แคบ",
-          "meaning": "ကျဉ်းသည်",
-          "meaningEn": "narrow",
-          "audio": "/audio/finals/khaep.m4a"
-        },
-        {
-          "id": "เค้ก",
-          "thai": "เค้ก",
-          "meaning": "ကိတ်",
-          "meaningEn": "cake",
-          "audio": "/audio/finals/khek.m4a"
-        },
-        {
-          "id": "ยืด",
-          "thai": "ยืด",
-          "meaning": "ဆွဲဆန့်သည်",
-          "meaningEn": "stretch",
-          "audio": "/audio/finals/yuet-stretch.m4a"
-        },
-        {
-          "id": "รีบ",
-          "thai": "รีบ",
-          "meaning": "လောသည်",
-          "meaningEn": "hurry",
-          "audio": "/audio/finals/rip.m4a"
         }
       ]
     }
