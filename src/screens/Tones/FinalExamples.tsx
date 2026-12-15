@@ -2,7 +2,7 @@ import { finalExamples, vowels } from '../../data';
 import { getContentText } from '../../helpers/language';
 import { combineVowel, getVowelLabel } from '../../helpers/vowels';
 import { useTranslation } from '../../i18n';
-import type { FinalExample, FinalExampleVowel, Vowel } from '../../types/learning';
+import type { FinalExample, FinalExampleMark, FinalExampleVowel, Vowel } from '../../types/learning';
 
 // Every example puts the vowel on ก, as the owner's table does ("กะ + น = กัน").
 const EXAMPLE_CONSONANT = 'ก';
@@ -10,6 +10,10 @@ const EXAMPLE_CONSONANT = 'ก';
 const THAI_RUN = /([฀-๿]+)/;
 
 const vowelById = Object.fromEntries(vowels.map((vowel) => [vowel.id, vowel])) as Record<string, Vowel>;
+const markByCharacter = Object.fromEntries(finalExamples.marks.map((mark) => [mark.mark, mark])) as Record<
+  string,
+  FinalExampleMark
+>;
 
 // The owner's note mixes Burmese or English with Thai; each Thai run gets lang="th" and the Thai font.
 const MixedText = ({ text }: { text: string }) => {
@@ -29,18 +33,61 @@ const MixedText = ({ text }: { text: string }) => {
   });
 };
 
-const ExampleRow = ({ start, final, result, sound, starred, unused }: FinalExample & { start: string }) => {
-  const { t } = useTranslation();
+// An arrow from the mark's name down to the mark, as the owner asked (ั in กัน is မိုက်ဟန်အားကတ်).
+const MarkPointer = ({ mark }: { mark: FinalExampleMark }) => {
+  const { lang } = useTranslation();
+  const contentText = getContentText(lang);
 
   return (
-    <li className="col-span-4 grid grid-cols-subgrid items-baseline py-0.5" data-unused={unused || undefined}>
+    <span className="absolute bottom-[80%] left-1/2 flex items-start whitespace-nowrap text-brand" aria-hidden="true">
+      <svg className="-ml-1.5 h-6 w-4 shrink-0" viewBox="0 0 16 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M15 3 C 8 3, 6 8, 6 21" strokeLinecap="round" />
+        <path d="M2.5 16.5 L 6 22 L 9.5 16.5" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      <span className={`-mt-2 text-sm font-bold ${contentText.font}`} lang={contentText.lang}>
+        {lang === 'en' ? mark.pronunciationEn : mark.pronunciation}
+      </span>
+    </span>
+  );
+};
+
+// The result, with the consonant that carries a named mark in its own span so the arrow can point at it.
+const ResultWord = ({ result, mark }: { result: string; mark?: FinalExampleMark }) => {
+  const index = mark ? result.indexOf(mark.mark) : -1;
+
+  if (!mark || index < 1) {
+    return result;
+  }
+
+  return (
+    <>
+      {result.slice(0, index - 1)}
+      <span className="relative">
+        {result.slice(index - 1, index + 1)}
+        <MarkPointer mark={mark} />
+      </span>
+      {result.slice(index + 1)}
+    </>
+  );
+};
+
+const ExampleRow = ({ start, final, result, sound, starred, unused, mark: markCharacter }: FinalExample & { start: string }) => {
+  const { lang, t } = useTranslation();
+  const contentText = getContentText(lang);
+  const mark = markCharacter ? markByCharacter[markCharacter] : undefined;
+
+  return (
+    <li
+      className={`col-span-4 grid grid-cols-subgrid items-baseline ${mark ? 'pt-7 pb-0.5' : 'py-0.5'}`}
+      data-unused={unused || undefined}
+    >
       <span className="font-thai text-lg" lang="th">
         {start} + {final}
       </span>{' '}
       <span className="text-ink-muted">=</span>{' '}
       <span className="whitespace-nowrap">
         <span className={`font-thai text-xl font-medium ${unused ? 'text-ink-muted' : 'text-brand'}`} lang="th">
-          {result}
+          <ResultWord result={result} mark={mark} />
         </span>
         {starred && <span className="font-bold text-ink-muted">*</span>}
       </span>{' '}
@@ -56,13 +103,22 @@ const ExampleRow = ({ start, final, result, sound, starred, unused }: FinalExamp
             </span>
           </>
         )}
+        {mark && (
+          <>
+            {' '}
+            <span className="sr-only">
+              <span lang="th">{mark.thaiName}</span>{' '}
+              <span lang={contentText.lang}>{lang === 'en' ? mark.pronunciationEn : mark.pronunciation}</span>
+            </span>
+          </>
+        )}
       </span>
     </li>
   );
 };
 
-const VowelCard = ({ vowel: vowelId, examples, note, noteEn }: FinalExampleVowel) => {
-  const { lang } = useTranslation();
+const VowelCard = ({ vowel: vowelId, examples, note, noteEn, formChange }: FinalExampleVowel) => {
+  const { lang, t } = useTranslation();
   const contentText = getContentText(lang);
   const vowel = vowelById[vowelId] as Vowel;
   const start = combineVowel(EXAMPLE_CONSONANT, vowel);
@@ -85,6 +141,14 @@ const VowelCard = ({ vowel: vowelId, examples, note, noteEn }: FinalExampleVowel
           </span>
         ) : (
           <span lang="en">{vowel.sound}</span>
+        )}
+        {formChange && (
+          <>
+            {' '}
+            <span className="rounded-full bg-brand-light px-2.5 py-0.5 text-sm font-bold text-brand">
+              {t('finalExamplesPage.formChange')}
+            </span>
+          </>
         )}
       </h3>
       <ul className="mt-2 grid grid-cols-[auto_auto_auto_1fr] gap-x-2" role="list" aria-labelledby={titleId}>

@@ -223,6 +223,10 @@ the book): a card per vowel, short and long side by side as the owner pairs them
 names it (`-ะ`, Burmese `အ (a)` or English `a`), with a row per final: the vowel on ก (`combineVowel`), the final, the
 result and the owner's romanization (`กะ + น = กัน kan`). Rows the owner starred keep the `*`; กัว is tagged "Doesn't
 exist" (`မရှိ`). The owner's note under `-ะ` is shown in Burmese or English, with its Thai marked `lang="th"`.
+In กัน, เก็น and แก็น an arrow points at the mark (ั, ็) with its name (`မိုက်ဟန်အားကတ်`, or `mai-han-aa-gaat` in
+English): the consonant carrying the mark gets its own span for the arrow to anchor to, the arrow is `aria-hidden`, and
+the mark's Thai and Burmese or romanized names follow the row for screen readers. เ-ะ and แ-ะ are tagged "Changes form"
+(`ပုံပြောင်း`).
 
 - `src/helpers/tones.ts`: `getUnmarkedTone(class, 'live' | 'dead')` and `getMarkedTone(class, mark)` hold the tone rules.
   Only open syllables (no final consonant) are modelled.

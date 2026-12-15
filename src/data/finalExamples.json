@@ -1,9 +1,13 @@
 {
+  "marks": [
+    { "mark": "ั", "thaiName": "ไม้หันอากาศ", "pronunciation": "မိုက်ဟန်အားကတ်", "pronunciationEn": "mai-han-aa-gaat" },
+    { "mark": "็", "thaiName": "ไม้ไต่คู้", "pronunciation": "မိုက်တိုင်ခူး", "pronunciationEn": "mai-dtai-khuu" }
+  ],
   "vowels": [
     {
       "vowel": "-ะ",
       "examples": [
-        { "final": "น", "result": "กัน", "sound": "kan" },
+        { "final": "น", "result": "กัน", "sound": "kan", "mark": "ั" },
         { "final": "ม", "result": "กัม", "sound": "kam" },
         { "final": "ง", "result": "กัง", "sound": "kang" },
         { "final": "ย", "result": "ไก", "sound": "kay" },
@@ -78,8 +82,9 @@
     },
     {
       "vowel": "เ-ะ",
+      "formChange": true,
       "examples": [
-        { "final": "น", "result": "เก็น", "sound": "ken" },
+        { "final": "น", "result": "เก็น", "sound": "ken", "mark": "็" },
         { "final": "ม", "result": "เก็ม", "sound": "kem" },
         { "final": "ง", "result": "เก็ง", "sound": "keng" }
       ]
@@ -94,8 +99,9 @@
     },
     {
       "vowel": "แ-ะ",
+      "formChange": true,
       "examples": [
-        { "final": "น", "result": "แก็น", "sound": "kaen" },
+        { "final": "น", "result": "แก็น", "sound": "kaen", "mark": "็" },
         { "final": "ม", "result": "แก็ม", "sound": "kaem" },
         { "final": "ง", "result": "แก็ง", "sound": "kaeng" }
       ]

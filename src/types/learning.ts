@@ -145,16 +145,27 @@ export interface FinalExample {
   sound: string; // the owner's romanization, e.g. "kan"
   starred?: boolean; // the owner marks it with an asterisk
   unused?: boolean; // the owner notes that it does not exist (မရှိ)
+  mark?: string; // a mark in the result that the owner points to and names, e.g. "ั"
+}
+
+// A mark the owner names with an arrow, e.g. ั in กัน.
+export interface FinalExampleMark {
+  mark: string;
+  thaiName: string; // e.g. "ไม้หันอากาศ"
+  pronunciation: string; // the owner's Burmese name, e.g. "မိုက်ဟန်အားကတ်"
+  pronunciationEn: string; // romanized, e.g. "mai-han-aa-gaat"
 }
 
 export interface FinalExampleVowel {
   vowel: string; // a vowel id from vowels.json, e.g. "-ะ"
+  formChange?: boolean; // the owner tags it ပုံပြောင်း: its form changes before a final (เกะ → เก็น)
   examples: FinalExample[];
   note?: string; // the owner's note, Burmese with Thai, as given
   noteEn?: string; // the note in English
 }
 
 export interface FinalExamples {
+  marks: FinalExampleMark[];
   vowels: FinalExampleVowel[];
 }
 

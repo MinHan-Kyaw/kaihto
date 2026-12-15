@@ -49,6 +49,28 @@ describe('final sound examples', () => {
     );
   });
 
+  it('names each mark the owner points to, a mark that is in its result', () => {
+    const pointed = finalExamples.vowels.flatMap(({ examples }) => examples.filter(({ mark }) => mark));
+
+    expect(pointed.map(({ result, mark }) => [result, mark])).toEqual([
+      ['กัน', 'ั'],
+      ['เก็น', '็'],
+      ['แก็น', '็'],
+    ]);
+    pointed.forEach(({ result, mark }) => {
+      expect(finalExamples.marks.map(({ mark: character }) => character)).toContain(mark);
+      expect(result.indexOf(mark as string), result).toBeGreaterThan(0);
+    });
+    expect(finalExamples.marks.map(({ thaiName, pronunciation }) => [thaiName, pronunciation])).toEqual([
+      ['ไม้หันอากาศ', 'မိုက်ဟန်အားကတ်'],
+      ['ไม้ไต่คู้', 'မိုက်တိုင်ခူး'],
+    ]);
+  });
+
+  it('tags only เ-ะ and แ-ะ as changing form, as the owner does', () => {
+    expect(finalExamples.vowels.filter(({ formChange }) => formChange).map(({ vowel }) => vowel)).toEqual(['เ-ะ', 'แ-ะ']);
+  });
+
   it('gives the note in English too', () => {
     finalExamples.vowels.filter(({ note }) => note).forEach(({ vowel, noteEn }) => expect(noteEn, vowel).toBeTruthy());
   });

@@ -225,17 +225,23 @@ describe('Tones', () => {
   });
 
   describe('given the Final examples tab', () => {
+    // The text a screen reader gets: the arrow and its label are hidden, the mark's name follows the row.
     const rows = (vowelName: string) =>
       within(screen.getByRole('list', { name: vowelName }))
         .getAllByRole('listitem')
-        .map((item) => item.textContent);
+        .map((item) => {
+          const copy = item.cloneNode(true) as HTMLElement;
+          copy.querySelectorAll('[aria-hidden="true"]').forEach((hidden) => hidden.remove());
+
+          return copy.textContent;
+        });
 
     it("shows each vowel on ก with its finals, as the owner's table does", () => {
       renderExamples();
 
       expect(screen.getByRole('heading', { level: 3, name: '-ะ a' })).toBeInTheDocument();
       expect(rows('-ะ a')).toEqual([
-        'กะ + น = กัน kan',
+        'กะ + น = กัน kan ไม้หันอากาศ mai-han-aa-gaat',
         'กะ + ม = กัม kam',
         'กะ + ง = กัง kang',
         'กะ + ย = ไก kay',
@@ -251,6 +257,28 @@ describe('Tones', () => {
 
       expect(screen.getByText(/takes the final/)).toHaveTextContent('When อะ or อา takes the final ย, it sounds like ไ.');
       expect(screen.getByText('ไ')).toHaveAttribute('lang', 'th');
+    });
+
+    it('points an arrow at ั in กัน and ็ in เก็น and แก็น, naming each mark', () => {
+      renderExamples();
+
+      const pointers = screen.getAllByText(/^mai-/, { selector: '[aria-hidden="true"] span' });
+
+      expect(pointers.map((pointer) => [pointer.closest('.relative')?.firstChild?.textContent, pointer.textContent])).toEqual([
+        ['กั', 'mai-han-aa-gaat'],
+        ['ก็', 'mai-dtai-khuu'],
+        ['ก็', 'mai-dtai-khuu'],
+      ]);
+      expect(rows('เ-ะ e Changes form')[0]).toBe('เกะ + น = เก็น ken ไม้ไต่คู้ mai-dtai-khuu');
+    });
+
+    it('tags เ-ะ and แ-ะ as changing form', () => {
+      renderExamples();
+
+      expect(screen.getAllByText('Changes form').map((tag) => tag.closest('h3')?.textContent)).toEqual([
+        'เ-ะ e Changes form',
+        'แ-ะ ae Changes form',
+      ]);
     });
   });
 
@@ -301,6 +329,15 @@ describe('Tones', () => {
       expect(screen.getByText('မရှိ')).toBeInTheDocument();
       expect(screen.getByText(/အသတ်သတ်ရင်/)).toHaveAttribute('lang', 'my');
       expect(screen.getByText(/အသတ်သတ်ရင်/)).toHaveTextContent('อะ နဲ့ อา က ย အသတ်သတ်ရင် ไ အသံဖြစ်');
+    });
+
+    it('names the marks the arrows point at as the owner does, and tags the form changes ပုံပြောင်း', () => {
+      render(inBurmese(<Tones tab="examples" />), { wrapper: MemoryRouter });
+
+      expect(screen.getByText('မိုက်ဟန်အားကတ်', { selector: '[aria-hidden="true"] span' })).toHaveAttribute('lang', 'my');
+      expect(screen.getAllByText('မိုက်တိုင်ခူး', { selector: '[aria-hidden="true"] span' })).toHaveLength(2);
+      expect(screen.getByRole('heading', { level: 3, name: 'เ-ะ အေ့ (e) ပုံပြောင်း' })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { level: 3, name: 'แ-ะ အဲ့ (ae) ပုံပြောင်း' })).toBeInTheDocument();
     });
   });
 });
