@@ -221,8 +221,14 @@ removed (2026-12-08).
 The Final examples tab (`src/screens/Tones/FinalExamples.tsx`) shows `finalExamples.json`, the owner's table (not from
 the book): a card per vowel, short and long side by side as the owner pairs them, headed by the vowel as the Vowels page
 names it (`-ะ`, Burmese `အ (a)` or English `a`), with a row per final: the vowel on ก (`combineVowel`), the final, the
-result and the owner's romanization (`กะ + น = กัน kan`). Rows the owner starred keep the `*`; กัว is tagged "Doesn't
+result and the owner's romanization (`กะ + น = กัน kan`). กัว keeps the owner's `*` and is tagged "Doesn't
 exist" (`မရှိ`). The owner's note under `-ะ` is shown in Burmese or English, with its Thai marked `lang="th"`.
+In กัน, เก็น and แก็น an arrow points at the mark (ั, ็) with its name (`မိုက်ဟန်အားကတ်`, or `mai-han-aa-gaat` in
+English): the consonant carrying the mark gets its own span for the arrow to anchor to, the arrow is `aria-hidden`, and
+the mark's Thai and Burmese or romanized names follow the row for screen readers. The name is followed by the mark itself, at 1.25rem, in
+brackets (`( ั )`); it sits on a no-break space and is moved down between the brackets. A `FormTag` marks the vowels whose form changes
+before a final, "Changes form" (`ပုံပြောင်း`: -ะ, เ-ะ, แ-ะ, เ-อ), and those that drop out, "Drops out" (`ပုံပျက်`: โ-ะ,
+-ัว), on their headings, and the row เกอ + ย = เกย, where only that final drops เ-อ's อ.
 
 - `src/helpers/tones.ts`: `getUnmarkedTone(class, 'live' | 'dead')` and `getMarkedTone(class, mark)` hold the tone rules.
   Only open syllables (no final consonant) are modelled.

@@ -225,25 +225,33 @@ describe('Tones', () => {
   });
 
   describe('given the Final examples tab', () => {
+    // The text a screen reader gets: the arrow and its label are hidden, the mark's name follows the row.
     const rows = (vowelName: string) =>
       within(screen.getByRole('list', { name: vowelName }))
         .getAllByRole('listitem')
-        .map((item) => item.textContent);
+        .map((item) => {
+          const copy = item.cloneNode(true) as HTMLElement;
+          copy.querySelectorAll('[aria-hidden="true"]').forEach((hidden) => hidden.remove());
+
+          return copy.textContent;
+        });
 
     it("shows each vowel on ก with its finals, as the owner's table does", () => {
       renderExamples();
 
-      expect(screen.getByRole('heading', { level: 3, name: '-ะ a' })).toBeInTheDocument();
-      expect(rows('-ะ a')).toEqual([
-        'กะ + น = กัน kan',
+      expect(screen.getByRole('heading', { level: 3, name: '-ะ a Changes form' })).toBeInTheDocument();
+      expect(rows('-ะ a Changes form')).toEqual([
+        'กะ + น = กัน kan ไม้หันอากาศ mai-han-aa-gaat',
         'กะ + ม = กัม kam',
         'กะ + ง = กัง kang',
         'กะ + ย = ไก kay',
         "กะ + ว = กัว* kaw Doesn't exist",
       ]);
-      expect(rows('โ-ะ o')).toEqual(['โกะ + น = กน kon', 'โกะ + ม = กม kom', 'โกะ + ง = กง kong']);
-      expect(rows('เ-อ ooe')).toContain('เกอ + ย = เกย* koey');
-      expect(within(screen.getByRole('list', { name: '-ะ a' })).getAllByRole('listitem')[4]).toHaveAttribute('data-unused');
+      expect(rows('โ-ะ o Drops out')).toEqual(['โกะ + น = กน kon', 'โกะ + ม = กม kom', 'โกะ + ง = กง kong']);
+      expect(rows('เ-อ ooe Changes form')).toContain('เกอ + ย = เกย koey Drops out');
+      expect(within(screen.getByRole('list', { name: '-ะ a Changes form' })).getAllByRole('listitem')[4]).toHaveAttribute(
+        'data-unused'
+      );
     });
 
     it("gives the owner's note in English, marking its Thai", () => {
@@ -251,6 +259,42 @@ describe('Tones', () => {
 
       expect(screen.getByText(/takes the final/)).toHaveTextContent('When อะ or อา takes the final ย, it sounds like ไ.');
       expect(screen.getByText('ไ')).toHaveAttribute('lang', 'th');
+    });
+
+    it('points an arrow at ั in กัน and ็ in เก็น and แก็น, naming each mark', () => {
+      renderExamples();
+
+      const pointers = screen.getAllByText(/^mai-/, { selector: '[aria-hidden="true"] span' });
+
+      expect(pointers.map((pointer) => [pointer.closest('.relative')?.firstChild?.textContent, pointer.textContent])).toEqual([
+        ['กั', 'mai-han-aa-gaat'],
+        ['ก็', 'mai-dtai-khuu'],
+        ['ก็', 'mai-dtai-khuu'],
+      ]);
+      // Each name is followed by its mark, large, in brackets.
+      expect(pointers.map((pointer) => pointer.parentElement?.textContent?.replace(/\s/g, ''))).toEqual([
+        'mai-han-aa-gaat(ั)',
+        'mai-dtai-khuu(็)',
+        'mai-dtai-khuu(็)',
+      ]);
+      expect(rows('เ-ะ e Changes form')[0]).toBe('เกะ + น = เก็น ken ไม้ไต่คู้ mai-dtai-khuu');
+    });
+
+    it('tags the vowels that change form and those that drop out, and เกย, where เ-อ drops its อ', () => {
+      renderExamples();
+
+      expect(screen.getAllByText('Changes form').map((tag) => tag.closest('h3')?.textContent)).toEqual([
+        '-ะ a Changes form',
+        'เ-ะ e Changes form',
+        'แ-ะ ae Changes form',
+        'เ-อ ooe Changes form',
+      ]);
+      expect(screen.getAllByText('Drops out').map((tag) => tag.closest('h3, li')?.textContent)).toEqual([
+        'โ-ะ o Drops out',
+        '◌ัว uua Drops out',
+        'เกอ + ย = เกย koey Drops out',
+      ]);
+      expect(screen.getAllByText('Drops out')[0]).toHaveAttribute('data-form', 'loss');
     });
   });
 
@@ -296,11 +340,22 @@ describe('Tones', () => {
       render(inBurmese(<Tones tab="examples" />), { wrapper: MemoryRouter });
 
       expect(screen.getByRole('button', { name: 'အသတ်သံ နမူနာ 19 သရ' })).toHaveAttribute('aria-pressed', 'true');
-      expect(screen.getByRole('heading', { level: 3, name: '-ะ အ (a)' })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { level: 3, name: '-ะ အ (a) ပုံပြောင်း' })).toBeInTheDocument();
       expect(screen.getByText('အူးရား')).toHaveAttribute('lang', 'my');
       expect(screen.getByText('မရှိ')).toBeInTheDocument();
       expect(screen.getByText(/အသတ်သတ်ရင်/)).toHaveAttribute('lang', 'my');
       expect(screen.getByText(/အသတ်သတ်ရင်/)).toHaveTextContent('อะ နဲ့ อา က ย အသတ်သတ်ရင် ไ အသံဖြစ်');
+    });
+
+    it('names the marks the arrows point at as the owner does, and tags the form changes ပုံပြောင်း', () => {
+      render(inBurmese(<Tones tab="examples" />), { wrapper: MemoryRouter });
+
+      expect(screen.getByText('မိုက်ဟန်အားကတ်', { selector: '[aria-hidden="true"] span' })).toHaveAttribute('lang', 'my');
+      expect(screen.getAllByText('မိုက်တိုင်ခူး', { selector: '[aria-hidden="true"] span' })).toHaveLength(2);
+      expect(screen.getByRole('heading', { level: 3, name: 'เ-ะ အေ့ (e) ပုံပြောင်း' })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { level: 3, name: 'แ-ะ အဲ့ (ae) ပုံပြောင်း' })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { level: 3, name: 'โ-ะ အို့ (o) ပုံပျက်' })).toBeInTheDocument();
+      expect(screen.getAllByText('ပုံပျက်')).toHaveLength(3);
     });
   });
 });
