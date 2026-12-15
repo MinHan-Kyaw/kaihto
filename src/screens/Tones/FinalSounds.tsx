@@ -92,8 +92,8 @@ const SameSoundCard = ({ final, thaiName, letters }: SameSoundGroup) => {
   );
 };
 
-const RuleLine = ({ groups, vowel, final, tone }: FinalToneRule) => {
-  const { t } = useTranslation();
+const RuleLine = ({ groups, vowel, final, tone, burmese }: FinalToneRule) => {
+  const { lang, t } = useTranslation();
 
   return (
     <li className="flex flex-wrap items-center gap-x-2 font-bold" data-tone={tone}>
@@ -103,6 +103,15 @@ const RuleLine = ({ groups, vowel, final, tone }: FinalToneRule) => {
         final: t(`finalsPage.final.${final}`),
         tone: t(`tones.${tone}.name`),
       })}
+      {/* The owner's hint at how Burmese writes the tone (း, ့), which only helps Burmese readers. */}
+      {burmese && lang === 'my' && (
+        <>
+          {' '}
+          <span className="font-burmese" lang="my">
+            ( {burmese} )
+          </span>
+        </>
+      )}
       <ToneContour pitch={toneById[tone].pitch} size="small" />
     </li>
   );

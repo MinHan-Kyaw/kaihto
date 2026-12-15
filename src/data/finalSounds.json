@@ -114,7 +114,8 @@
           "groups": [1, 2],
           "vowel": "any",
           "final": "dead",
-          "tone": "low"
+          "tone": "low",
+          "burmese": "း မပါအသံ"
         }
       ]
     },
@@ -125,7 +126,8 @@
           "groups": [3],
           "vowel": "short",
           "final": "dead",
-          "tone": "high"
+          "tone": "high",
+          "burmese": "း အသံ"
         }
       ]
     },
@@ -136,7 +138,8 @@
           "groups": [3],
           "vowel": "long",
           "final": "dead",
-          "tone": "falling"
+          "tone": "falling",
+          "burmese": "့ အသံ"
         }
       ]
     }

@@ -120,6 +120,7 @@ export interface FinalToneRule {
   vowel: 'any' | 'short' | 'long';
   final: SyllableType;
   tone: ToneId;
+  burmese?: string; // the owner's hint at the Burmese spelling of the tone, e.g. "း မပါအသံ"; Burmese page only
 }
 
 export interface FinalToneSection {
