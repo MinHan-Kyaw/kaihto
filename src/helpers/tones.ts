@@ -1,6 +1,6 @@
 import type { ConsonantClassId, SyllableType, ToneId } from '../types/learning';
 
-// A dead syllable here has a short vowel; a long one, which only a dead final makes dead, differs for low class (below).
+// For syllables with no tone mark. getUnmarkedTone adds the one exception, a low class dead syllable with a long vowel.
 const UNMARKED_TONES: Record<SyllableType, Record<ConsonantClassId, ToneId>> = {
   live: { middle: 'mid', high: 'rising', low: 'mid' },
   dead: { middle: 'low', high: 'low', low: 'high' },
