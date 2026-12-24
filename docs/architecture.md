@@ -254,9 +254,7 @@ grandfather) add the English meaning (`กา-kettle`). The screen draws each wo
 picture, Thai word, meaning and audio button; the Text tab uses the compact size without picture or audio, with the Thai shrinking
 to fit long words (a word can't wrap). The Text tab shows each syllable's tone in the card's top right corner: `findWordTones`
 (`src/helpers/syllables.ts`) takes off each syllable's tone mark, finds its consonant (or cluster), vowel and final, and gives
-its tone with `getMarkedTone` or, unmarked, `getUnmarkedTone`, drawn with a small `ToneContour`. It knows how vowels are written
-before a final (กัน, เป็น, เดิน, ช่วย), takes live and dead finals from `finalSounds.json`, and passes the class of a high or
-middle class consonant said on its own to a following ง ญ น ม ย ร ล ว (ส|นุก is low, low). Thai keeps empty space above letters for marks, so the word is lifted by what its
+its tone with `getMarkedTone` or, unmarked, `getUnmarkedTone`, drawn with a small `ToneContour`. Thai keeps empty space above letters for marks, so the word is lifted by what its
 tallest character leaves empty (`getThaiInkHeight` in `src/helpers/thaiInk.ts`, measured for Sarabun): its top sits 4px
 below the curves, the same as the curves below the card's edge. `syllables` is stored because some words split more
 than one way (`เลอะเทอะ` is `เลอะ|เทอะ`, not `เล|อะ|เทอะ`). The words are not part of any practice yet.
@@ -340,7 +338,7 @@ The colour tokens have a light and a dark set. `src/index.css` redefines them un
 components use the same classes in both; brand, selected and error are lighter in dark mode so they stay readable as
 text, and `on-fill` (text and knobs on those fills) turns near-black to match.
 
-- **First paint:** a small script in `index.html` sets `data-theme` on `<html>` before the app loads: the saved choice,
+- **First paint:** a small script, `public/theme.js`, sets `data-theme` on `<html>` before the app loads: the saved choice,
   else the device setting (`prefers-color-scheme`). The page never flashes the wrong theme.
 - **Switch:** `ThemeSwitch` in the header (a moon in light mode, a sun in dark; `aria-pressed` when dark). `App` holds the
   theme and passes it to `Layout`.

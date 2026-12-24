@@ -15,12 +15,6 @@ describe('getUnmarkedTone', () => {
       expect(getUnmarkedTone('high', 'dead')).toBe('low');
       expect(getUnmarkedTone('low', 'dead')).toBe('high');
     });
-
-    it('is falling for low class with a long vowel, and stays low for the others', () => {
-      expect(getUnmarkedTone('low', 'dead', 'long')).toBe('falling');
-      expect(getUnmarkedTone('middle', 'dead', 'long')).toBe('low');
-      expect(getUnmarkedTone('high', 'dead', 'long')).toBe('low');
-    });
   });
 });
 
