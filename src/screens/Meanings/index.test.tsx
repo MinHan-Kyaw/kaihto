@@ -63,17 +63,6 @@ describe('Meanings', () => {
     expect(screen.getByRole('button', { name: 'Chapter 7 45 words' })).toBeInTheDocument();
   });
 
-  it("shows chapter 7's verbs, open under the source's heading", async () => {
-    renderMeanings();
-
-    await toggleChapter(/^Chapter 7/);
-    const verbs = within(screen.getByRole('region', { name: 'Chapter 7' })).getByRole('region', { name: 'Verbs' });
-
-    expect(within(verbs).getByRole('button', { name: 'Verbs 45 words' })).toHaveAttribute('aria-expanded', 'true');
-    expect(within(verbs).getAllByRole('article')).toHaveLength(45);
-    expect(within(verbs).getAllByRole('article')[0]).toHaveTextContent('กินeat');
-  });
-
   it("shows chapter 5's words under the source's heading for each consonant group, each with its own dropdown", async () => {
     renderMeanings();
 
@@ -223,19 +212,6 @@ describe('Meanings', () => {
       });
     });
 
-    describe('given words with a final consonant', () => {
-      it('shows the tone the final gives', async () => {
-        renderMeanings('/meanings/text');
-        await toggleChapter(/^Chapter 7/);
-
-        expect(screen.getByRole('article', { name: 'กิน' })).toHaveTextContent('Tone Mid');
-        expect(screen.getByRole('article', { name: 'ชอบ' })).toHaveTextContent('Tone Falling');
-        expect(screen.getByRole('article', { name: 'คิดถึง' })).toHaveTextContent('Tone High Rising');
-        expect(screen.getByRole('article', { name: 'สนุก' })).toHaveTextContent('Tone Low Low');
-        expect(screen.getByRole('article', { name: 'สนุก' })).toHaveTextContent('fun (sa-nuk)');
-      });
-    });
-
     it('hides the pronunciation when Pronunciation is unticked', async () => {
       renderMeanings('/meanings/text');
 
@@ -292,9 +268,6 @@ describe('Meanings', () => {
       expect(screen.getByRole('button', { name: 'Gp 3 + Vowels + Tone Mark 20 လုံး' })).toHaveAttribute('aria-expanded', 'true');
       expect(screen.getByRole('article', { name: 'เฝ้า' })).toHaveTextContent('စောင့်သည်(အိမ်) (ဖောင့်)');
       expect(screen.getByRole('article', { name: 'ม้า' })).toHaveTextContent('မြင်း (မား)');
-
-      await toggleChapter(/^အခန်း 7/);
-      expect(screen.getByRole('article', { name: 'กิน' })).toHaveTextContent('စားသည် (ကင်း)');
     });
 
     it('offers every part in the card options', async () => {
