@@ -94,6 +94,9 @@ them for a week and then refresh them in the background; a replaced file can tak
 visitors unless it gets a new file name. Without the file, Cloudflare serves everything with `max-age=0`, which makes
 browsers re-check every picture on every visit.
 
+**Security headers:** `public/_headers` also sets a content security policy that allows only the site's own files, so inline
+`<script>`s and files from other sites are blocked; put scripts in `src/` or `public/` instead.
+
 **Link previews:** `index.html` has Open Graph and Twitter card tags so shared links show a title, description and
 `public/og-image.png` (1200×630). Social apps require absolute URLs, so `og:url`, `og:image` and `twitter:image` point
 to `https://kaihto.pages.dev`. Update them when a custom domain is added.

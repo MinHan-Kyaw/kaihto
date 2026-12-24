@@ -40,7 +40,7 @@
   --drop-shadow-picture: 0 0 0 transparent;
 }
 
-/* Dark mode: the same tokens with dark values, so components need no dark: classes. index.html sets data-theme on <html>
+/* Dark mode: the same tokens with dark values, so components need no dark: classes. public/theme.js sets data-theme on <html>
    before the first paint, from the saved choice or the device setting. Brand, selected and error get lighter so they
    stay readable as text on the dark surface; text on those fills (on-fill) turns dark to match. */
 :root[data-theme='dark'] {

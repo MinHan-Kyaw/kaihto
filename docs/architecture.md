@@ -340,7 +340,7 @@ The colour tokens have a light and a dark set. `src/index.css` redefines them un
 components use the same classes in both; brand, selected and error are lighter in dark mode so they stay readable as
 text, and `on-fill` (text and knobs on those fills) turns near-black to match.
 
-- **First paint:** a small script in `index.html` sets `data-theme` on `<html>` before the app loads: the saved choice,
+- **First paint:** a small script, `public/theme.js`, sets `data-theme` on `<html>` before the app loads: the saved choice,
   else the device setting (`prefers-color-scheme`). The page never flashes the wrong theme.
 - **Switch:** `ThemeSwitch` in the header (a moon in light mode, a sun in dark; `aria-pressed` when dark). `App` holds the
   theme and passes it to `Layout`.
