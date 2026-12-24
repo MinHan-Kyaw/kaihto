@@ -5,10 +5,10 @@ import CardPartsMenu from '../../components/CardPartsMenu';
 import ClassTabs from '../../components/ClassTabs';
 import CollapsibleSection from '../../components/CollapsibleSection';
 import WordCard from '../../components/WordCard';
-import { consonants, meaningChapters, meanings, toneById, vowels } from '../../data';
+import { consonants, finalSounds, meaningChapters, meanings, toneById, vowels } from '../../data';
 import { assetUrl } from '../../helpers/assetUrl';
 import { getPronunciation } from '../../helpers/language';
-import { findSyllableTone } from '../../helpers/vowels';
+import { findWordTones } from '../../helpers/syllables';
 import { useTranslation } from '../../i18n';
 import { playAudio, stopAudio } from '../../services/audio';
 import type { MeaningWord } from '../../types/learning';
@@ -34,12 +34,12 @@ const CARD_PARTS = [
 
 type CardPart = (typeof CARD_PARTS)[number]['id'];
 
-// Each syllable's tone, from its consonant's class and its vowel's length or tone mark.
-const getWordTones = (word: MeaningWord) =>
-  word.syllables.flatMap((syllable) => {
-    const tone = findSyllableTone(syllable, consonants, vowels);
+// Each syllable's tone, from its consonant's class, its vowel's length and its final, or its tone mark.
+const getWordTones = ({ syllables }: MeaningWord) =>
+  findWordTones(syllables, { consonants, vowels, finalSounds }).flatMap((tone, index) => {
+    const syllable = syllables[index];
 
-    return tone ? [{ syllable, tone: toneById[tone] }] : [];
+    return tone && syllable ? [{ syllable, tone: toneById[tone] }] : [];
   });
 
 const wordTones = new Map(meanings.map((word) => [word.id, getWordTones(word)]));
