@@ -50,7 +50,7 @@ language they start in. The paths below are relative to that basename.
 | `/tones/marks`                                 | The Tone marks tab (the source's chapter 4): the four marks on กา, which says it in all five tones, then the source's tone rules for each group                                                                                                                                                                                                                                           |
 | `/tones/finals`                                | The Final sounds tab (the source's chapter 6): the five live and three dead finals, the letters that sound like them, the consonants never used as finals, then the tone rules for syllables with a final                                                                                                                                                                                 |
 | `/tones/examples`                              | The Final examples tab (the owner's table): each short and long vowel on ก with the live finals (`กะ + น = กัน kan`), showing where the vowel changes form or drops out                                                                                                                                                                                                                    |
-| `/meanings`                                    | The Meanings words under a heading per source chapter (Chapter 3: 60 words; Chapter 5: 60 words in a dropdown per consonant group, e.g. "Gp 2 + Vowels + Tone Mark") (Pictures tab): picture, Thai word, meaning and a button that plays the word, in the source's order                                                                                                                  |
+| `/meanings`                                    | The Meanings words under a heading per source chapter (Chapter 3: 60 words; Chapter 5: 60 words in a dropdown per consonant group, e.g. "Gp 2 + Vowels + Tone Mark"; Chapter 7: 45 verbs) (Pictures tab): picture, Thai word, meaning and a button that plays the word, in the source's order                                                                                             |
 | `/meanings/text`                               | The Text tab: the same words as compact cards with the Thai word, its meaning followed by its pronunciation in brackets (`mountain (phuu-khao)`, `တောင်တန်း (ဖူးခေါင်)`), and each syllable's tone as a small pitch curve in the top right corner (its name for screen readers only); a three-dot Card options menu hides the Thai, tone, meaning or pronunciation, at least one stays ticked |
 | `/practice`                                    | Practice categories: Consonants or Vowels                                                                                                                                                                                                                                                                                                                                                 |
 | `/practice/consonants`                         | Picture quiz                                                                                                                                                                                                                                                                                                                                                                              |
@@ -232,15 +232,15 @@ before a final, "Changes form" (`ပုံပြောင်း`: -ะ, เ-ะ,
 -ัว), on their headings, and the row เกอ + ย = เกย, where only that final drops เ-อ's อ.
 
 - `src/helpers/tones.ts`: `getUnmarkedTone(class, 'live' | 'dead')` and `getMarkedTone(class, mark)` hold the tone rules.
-  Only open syllables (no final consonant) are modelled.
+  `getUnmarkedTone` also takes the vowel's length, which matters for a low class dead syllable: รัก high, ชอบ falling.
 - `src/helpers/vowels.ts`: short vowels make dead syllables, long and extra vowels live ones (`getSyllable`,
   `getSyllableTone`). `src/data/vowels.test.ts` checks each vowel group's written tone rule against these.
 
 ## Meanings
 
 Data: `meanings.json`, the words grouped by source chapter (`MeaningChapter`: `chapter`, `sections`), so far the 60 words of
-chapter 3 (one untitled section) and the 60 of chapter 5 (one section of 20 per consonant group, each with the source's
-heading as `title`, e.g. `Gp 2 + Vowels + Tone Mark`), each in the source's order (`MeaningWord`: `id`, `thai`, `syllables`, Burmese `meaning`, `meaningEn`, `image`, `audio`).
+chapter 3 (one untitled section), the 60 of chapter 5 (one section of 20 per consonant group, each with the source's
+heading as `title`, e.g. `Gp 2 + Vowels + Tone Mark`) and the 45 of chapter 7 (one section, `Verbs`), each in the source's order (`MeaningWord`: `id`, `thai`, `syllables`, Burmese `meaning`, `meaningEn`, `image`, `audio`).
 `src/data` exports the chapters as `meaningChapters` and all their words, in chapter and section order, as `meanings`. A
 titled section is a `CollapsibleSection` of its own inside the chapter (`level={3}`): an `h3` button with its title
 (`lang="en"`, the source's English) and word count that shows or hides its words, in the same layout on both tabs, named
@@ -252,9 +252,11 @@ which chapters are open, so they stay open or closed when switching tabs, and a 
 options sit beside the tabs, as they apply to every chapter. The id is the Thai word; the two pairs spelt alike (กา kettle / crow, ตา eye /
 grandfather) add the English meaning (`กา-kettle`). The screen draws each word with `WordCard`: the default size has the
 picture, Thai word, meaning and audio button; the Text tab uses the compact size without picture or audio, with the Thai shrinking
-to fit long words (a word can't wrap). The Text tab shows each syllable's tone in the card's top right corner: the words are open syllables
-with at most one tone mark, so `findSyllableTone` (`src/helpers/vowels.ts`) takes off the mark, finds the syllable's
-consonant and vowel with `findSyllable`, and gives its tone with `getMarkedTone` or, unmarked, `getSyllableTone`, drawn with a small `ToneContour`. Thai keeps empty space above letters for marks, so the word is lifted by what its
+to fit long words (a word can't wrap). The Text tab shows each syllable's tone in the card's top right corner: `findWordTones`
+(`src/helpers/syllables.ts`) takes off each syllable's tone mark, finds its consonant (or cluster), vowel and final, and gives
+its tone with `getMarkedTone` or, unmarked, `getUnmarkedTone`, drawn with a small `ToneContour`. It knows how vowels are written
+before a final (กัน, เป็น, เดิน, ช่วย), takes live and dead finals from `finalSounds.json`, and passes the class of a high or
+middle class consonant said on its own to a following ง ญ น ม ย ร ล ว (ส|นุก is low, low). Thai keeps empty space above letters for marks, so the word is lifted by what its
 tallest character leaves empty (`getThaiInkHeight` in `src/helpers/thaiInk.ts`, measured for Sarabun): its top sits 4px
 below the curves, the same as the curves below the card's edge. `syllables` is stored because some words split more
 than one way (`เลอะเทอะ` is `เลอะ|เทอะ`, not `เล|อะ|เทอะ`). The words are not part of any practice yet.

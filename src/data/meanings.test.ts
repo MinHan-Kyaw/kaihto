@@ -1,9 +1,9 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { findSyllableTone } from '../helpers/vowels';
+import { findWordTones } from '../helpers/syllables';
 
-import { consonantClasses, consonants, meaningChapters, meanings, vowels } from '.';
+import { consonantClasses, consonants, finalSounds, meaningChapters, meanings, vowels } from '.';
 
 const chapterWords = (number: number) =>
   meaningChapters.find(({ chapter }) => chapter === number)?.sections.flatMap(({ words }) => words) ?? [];
@@ -31,6 +31,12 @@ describe('meanings', () => {
       ['Gp 2 + Vowels + Tone Mark', 20],
       ['Gp 3 + Vowels + Tone Mark', 20],
     ]);
+  });
+
+  it("contains the source chapter 7's 45 verbs under the source's heading", () => {
+    const sections = meaningChapters.find(({ chapter }) => chapter === 7)?.sections ?? [];
+
+    expect(sections.map(({ title, words }) => [title, words.length])).toEqual([['Verbs', 45]]);
   });
 
   it("starts every word in a group's section with a consonant of that group", () => {
@@ -78,10 +84,10 @@ describe('meanings', () => {
     });
   });
 
-  it('splits every word into open syllables, each one consonant, vowel and at most one tone mark, so its tone follows from the rules', () => {
+  it('splits every word into syllables that each spell one tone: one initial, one vowel, at most one mark and one final', () => {
     meanings.forEach((word) => {
       expect(word.syllables.join(''), word.id).toBe(word.thai);
-      word.syllables.forEach((syllable) => expect(findSyllableTone(syllable, consonants, vowels), syllable).toBeDefined());
+      expect(findWordTones(word.syllables, { consonants, vowels, finalSounds }), word.id).not.toContain(undefined);
     });
   });
 
@@ -91,6 +97,7 @@ describe('meanings', () => {
       expect(word.meaning, word.id).not.toMatch(INVISIBLE_CHARACTERS);
       expect(word.meaning, word.id).not.toMatch(VISUAL_ORDER_VOWEL_SIGN_E);
       expect(word.meaning, word.id).not.toContain('\u1040');
+      expect(word.meaning, word.id).not.toContain('\u1025\u103A'); // the vowel ဥ typed for the letter ဉ, as in စဉ်းစား
     });
   });
 

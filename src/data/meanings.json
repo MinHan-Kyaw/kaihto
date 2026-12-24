@@ -1347,5 +1347,510 @@
         ]
       }
     ]
+  },
+  {
+    "chapter": 7,
+    "sections": [
+      {
+        "title": "Verbs",
+        "words": [
+          {
+            "id": "กิน",
+            "thai": "กิน",
+            "syllables": ["กิน"],
+            "meaning": "စားသည်",
+            "pronunciation": "ကင်း",
+            "meaningEn": "eat",
+            "pronunciationEn": "gin",
+            "image": "/images/meanings/kin.svg",
+            "audio": "/audio/meanings/kin.m4a"
+          },
+          {
+            "id": "อิ่ม",
+            "thai": "อิ่ม",
+            "syllables": ["อิ่ม"],
+            "meaning": "ဝသည်",
+            "pronunciation": "အင်",
+            "meaningEn": "full from eating",
+            "pronunciationEn": "im",
+            "image": "/images/meanings/im.svg",
+            "audio": "/audio/meanings/im.m4a"
+          },
+          {
+            "id": "นอน",
+            "thai": "นอน",
+            "syllables": ["นอน"],
+            "meaning": "အိပ်သည်",
+            "pronunciation": "နောန်း",
+            "meaningEn": "sleep",
+            "pronunciationEn": "norn",
+            "image": "/images/meanings/non.svg",
+            "audio": "/audio/meanings/non.m4a"
+          },
+          {
+            "id": "ผอม",
+            "thai": "ผอม",
+            "syllables": ["ผอม"],
+            "meaning": "ပိန်သည်",
+            "pronunciation": "ဖောမ်",
+            "meaningEn": "thin",
+            "pronunciationEn": "phorm",
+            "image": "/images/meanings/phom.svg",
+            "audio": "/audio/meanings/phom.m4a"
+          },
+          {
+            "id": "สอน",
+            "thai": "สอน",
+            "syllables": ["สอน"],
+            "meaning": "သင်ကြားသည်",
+            "pronunciation": "ဆောန်",
+            "meaningEn": "teach",
+            "pronunciationEn": "sorn",
+            "image": "/images/meanings/son.svg",
+            "audio": "/audio/meanings/son.m4a"
+          },
+          {
+            "id": "ดื่ม",
+            "thai": "ดื่ม",
+            "syllables": ["ดื่ม"],
+            "meaning": "သောက်သည်",
+            "pronunciation": "ဒွမ်",
+            "meaningEn": "drink",
+            "pronunciationEn": "duem",
+            "image": "/images/meanings/duem.svg",
+            "audio": "/audio/meanings/duem.m4a"
+          },
+          {
+            "id": "ตื่น",
+            "thai": "ตื่น",
+            "syllables": ["ตื่น"],
+            "meaning": "နိုးသည်",
+            "pronunciation": "သွန်",
+            "meaningEn": "wake up",
+            "pronunciationEn": "dtuen",
+            "image": "/images/meanings/tuen.svg",
+            "audio": "/audio/meanings/tuen.m4a"
+          },
+          {
+            "id": "อ่าน",
+            "thai": "อ่าน",
+            "syllables": ["อ่าน"],
+            "meaning": "ဖတ်သည်",
+            "pronunciation": "အန်",
+            "meaningEn": "read",
+            "pronunciationEn": "aan",
+            "image": "/images/meanings/an.svg",
+            "audio": "/audio/meanings/an.m4a"
+          },
+          {
+            "id": "เรียน",
+            "thai": "เรียน",
+            "syllables": ["เรียน"],
+            "meaning": "လေ့လာသည်",
+            "pronunciation": "ရီးရန်း",
+            "meaningEn": "study",
+            "pronunciationEn": "rian",
+            "image": "/images/meanings/rian.svg",
+            "audio": "/audio/meanings/rian.m4a"
+          },
+          {
+            "id": "เขียน",
+            "thai": "เขียน",
+            "syllables": ["เขียน"],
+            "meaning": "ရေးသည်",
+            "pronunciation": "ခီရန်",
+            "meaningEn": "write",
+            "pronunciationEn": "khian",
+            "image": "/images/meanings/khian.svg",
+            "audio": "/audio/meanings/khian.m4a"
+          },
+          {
+            "id": "ฟัง",
+            "thai": "ฟัง",
+            "syllables": ["ฟัง"],
+            "meaning": "နားထောင်သည်",
+            "pronunciation": "ဖန်း",
+            "meaningEn": "listen",
+            "pronunciationEn": "fang",
+            "image": "/images/meanings/fang.svg",
+            "audio": "/audio/meanings/fang.m4a"
+          },
+          {
+            "id": "นั่ง",
+            "thai": "นั่ง",
+            "syllables": ["นั่ง"],
+            "meaning": "ထိုင်သည်",
+            "pronunciation": "နန့်",
+            "meaningEn": "sit",
+            "pronunciationEn": "nang",
+            "image": "/images/meanings/nang.svg",
+            "audio": "/audio/meanings/nang.m4a"
+          },
+          {
+            "id": "เดิน",
+            "thai": "เดิน",
+            "syllables": ["เดิน"],
+            "meaning": "လမ်းလျှောက်သည်",
+            "pronunciation": "ဒွန်း",
+            "meaningEn": "walk",
+            "pronunciationEn": "dern",
+            "image": "/images/meanings/doen.svg",
+            "audio": "/audio/meanings/doen.m4a"
+          },
+          {
+            "id": "วิ่ง",
+            "thai": "วิ่ง",
+            "syllables": ["วิ่ง"],
+            "meaning": "ပြေးသည်",
+            "pronunciation": "ဝင့်",
+            "meaningEn": "run",
+            "pronunciationEn": "wing",
+            "image": "/images/meanings/wing.svg",
+            "audio": "/audio/meanings/wing.m4a"
+          },
+          {
+            "id": "หิว",
+            "thai": "หิว",
+            "syllables": ["หิว"],
+            "meaning": "ဗိုက်ဆာသည်",
+            "pronunciation": "ဟီဝ်",
+            "meaningEn": "hungry",
+            "pronunciationEn": "hiw",
+            "image": "/images/meanings/hio.svg",
+            "audio": "/audio/meanings/hio.m4a"
+          },
+          {
+            "id": "เล่น",
+            "thai": "เล่น",
+            "syllables": ["เล่น"],
+            "meaning": "ကစားသည်",
+            "pronunciation": "လင့်",
+            "meaningEn": "play",
+            "pronunciationEn": "len",
+            "image": "/images/meanings/len.svg",
+            "audio": "/audio/meanings/len.m4a"
+          },
+          {
+            "id": "ว่าง",
+            "thai": "ว่าง",
+            "syllables": ["ว่าง"],
+            "meaning": "အား/လစ်လပ်သည်",
+            "pronunciation": "ဝန့်",
+            "meaningEn": "free",
+            "pronunciationEn": "waang",
+            "image": "/images/meanings/wang.svg",
+            "audio": "/audio/meanings/wang.m4a"
+          },
+          {
+            "id": "ยืน",
+            "thai": "ยืน",
+            "syllables": ["ยืน"],
+            "meaning": "မတ်တပ်ရပ်သည်",
+            "pronunciation": "ယွန်း",
+            "meaningEn": "stand",
+            "pronunciationEn": "yuen",
+            "image": "/images/meanings/yuen.svg",
+            "audio": "/audio/meanings/yuen.m4a"
+          },
+          {
+            "id": "ยืม",
+            "thai": "ยืม",
+            "syllables": ["ยืม"],
+            "meaning": "ချေးဌားသည်",
+            "pronunciation": "ယွမ်း",
+            "meaningEn": "borrow",
+            "pronunciationEn": "yuem",
+            "image": "/images/meanings/yuem.svg",
+            "audio": "/audio/meanings/yuem.m4a"
+          },
+          {
+            "id": "ยิ้ม",
+            "thai": "ยิ้ม",
+            "syllables": ["ยิ้ม"],
+            "meaning": "ပြုံးသည်",
+            "pronunciation": "ယင်း",
+            "meaningEn": "smile",
+            "pronunciationEn": "yim",
+            "image": "/images/meanings/yim.svg",
+            "audio": "/audio/meanings/yim.m4a"
+          },
+          {
+            "id": "ชอบ",
+            "thai": "ชอบ",
+            "syllables": ["ชอบ"],
+            "meaning": "ကြိုက်သည်",
+            "pronunciation": "ချောပ်",
+            "meaningEn": "like",
+            "pronunciationEn": "chorp",
+            "image": "/images/meanings/chop.svg",
+            "audio": "/audio/meanings/chop.m4a"
+          },
+          {
+            "id": "รัก",
+            "thai": "รัก",
+            "syllables": ["รัก"],
+            "meaning": "ချစ်သည်",
+            "pronunciation": "ရက်",
+            "meaningEn": "love",
+            "pronunciationEn": "rak",
+            "image": "/images/meanings/rak.svg",
+            "audio": "/audio/meanings/rak.m4a"
+          },
+          {
+            "id": "เกลียด",
+            "thai": "เกลียด",
+            "syllables": ["เกลียด"],
+            "meaning": "မုန်းသည်",
+            "pronunciation": "ကလီရတ်",
+            "meaningEn": "hate",
+            "pronunciationEn": "gliat",
+            "image": "/images/meanings/kliat.svg",
+            "audio": "/audio/meanings/kliat.m4a"
+          },
+          {
+            "id": "คิด",
+            "thai": "คิด",
+            "syllables": ["คิด"],
+            "meaning": "စဉ်းစားသည်",
+            "pronunciation": "ခစ်",
+            "meaningEn": "think",
+            "pronunciationEn": "khit",
+            "image": "/images/meanings/khit.svg",
+            "audio": "/audio/meanings/khit.m4a"
+          },
+          {
+            "id": "คิดถึง",
+            "thai": "คิดถึง",
+            "syllables": ["คิด", "ถึง"],
+            "meaning": "လွမ်းသည်",
+            "pronunciation": "ခစ်ထွန်",
+            "meaningEn": "miss",
+            "pronunciationEn": "khit-thueng",
+            "image": "/images/meanings/khitthueng.svg",
+            "audio": "/audio/meanings/khitthueng.m4a"
+          },
+          {
+            "id": "เปิด",
+            "thai": "เปิด",
+            "syllables": ["เปิด"],
+            "meaning": "ဖွင့်သည်",
+            "pronunciation": "ပွတ်",
+            "meaningEn": "open",
+            "pronunciationEn": "bpert",
+            "image": "/images/meanings/poet.svg",
+            "audio": "/audio/meanings/poet.m4a"
+          },
+          {
+            "id": "ปิด",
+            "thai": "ปิด",
+            "syllables": ["ปิด"],
+            "meaning": "ပိတ်သည်",
+            "pronunciation": "ပစ်",
+            "meaningEn": "close",
+            "pronunciationEn": "bpit",
+            "image": "/images/meanings/pit.svg",
+            "audio": "/audio/meanings/pit.m4a"
+          },
+          {
+            "id": "เป็น",
+            "thai": "เป็น",
+            "syllables": ["เป็น"],
+            "meaning": "ဖြစ်သည်",
+            "pronunciation": "ပင်း",
+            "meaningEn": "be",
+            "pronunciationEn": "bpen",
+            "image": "/images/meanings/pen.svg",
+            "audio": "/audio/meanings/pen.m4a"
+          },
+          {
+            "id": "เห็น",
+            "thai": "เห็น",
+            "syllables": ["เห็น"],
+            "meaning": "မြင်သည်",
+            "pronunciation": "ဟင်",
+            "meaningEn": "see",
+            "pronunciationEn": "hen",
+            "image": "/images/meanings/hen.svg",
+            "audio": "/audio/meanings/hen.m4a"
+          },
+          {
+            "id": "เต็ม",
+            "thai": "เต็ม",
+            "syllables": ["เต็ม"],
+            "meaning": "ပြည့်သည်",
+            "pronunciation": "သင်း",
+            "meaningEn": "full",
+            "pronunciationEn": "dtem",
+            "image": "/images/meanings/tem.svg",
+            "audio": "/audio/meanings/tem.m4a"
+          },
+          {
+            "id": "เก็บ",
+            "thai": "เก็บ",
+            "syllables": ["เก็บ"],
+            "meaning": "သိမ်းသည်",
+            "pronunciation": "ကေ့",
+            "meaningEn": "put away",
+            "pronunciationEn": "gep",
+            "image": "/images/meanings/kep.svg",
+            "audio": "/audio/meanings/kep.m4a"
+          },
+          {
+            "id": "ขาย",
+            "thai": "ขาย",
+            "syllables": ["ขาย"],
+            "meaning": "ရောင်းသည်",
+            "pronunciation": "ခိုင်",
+            "meaningEn": "sell",
+            "pronunciationEn": "khaai",
+            "image": "/images/meanings/khai-sell.svg",
+            "audio": "/audio/meanings/khai-sell.m4a"
+          },
+          {
+            "id": "หาย",
+            "thai": "หาย",
+            "syllables": ["หาย"],
+            "meaning": "ပျောက်သည်",
+            "pronunciation": "ဟိုင်",
+            "meaningEn": "disappear",
+            "pronunciationEn": "haai",
+            "image": "/images/meanings/hai-lost.svg",
+            "audio": "/audio/meanings/hai-lost.m4a"
+          },
+          {
+            "id": "สาย",
+            "thai": "สาย",
+            "syllables": ["สาย"],
+            "meaning": "နောက်ကျသည်",
+            "pronunciation": "ဆိုင်",
+            "meaningEn": "late",
+            "pronunciationEn": "saai",
+            "image": "/images/meanings/sai-late.svg",
+            "audio": "/audio/meanings/sai-late.m4a"
+          },
+          {
+            "id": "ตก",
+            "thai": "ตก",
+            "syllables": ["ตก"],
+            "meaning": "ကျသည်",
+            "pronunciation": "သုတ်",
+            "meaningEn": "fall",
+            "pronunciationEn": "dtok",
+            "image": "/images/meanings/tok.svg",
+            "audio": "/audio/meanings/tok.m4a"
+          },
+          {
+            "id": "เริ่ม",
+            "thai": "เริ่ม",
+            "syllables": ["เริ่ม"],
+            "meaning": "စသည်",
+            "pronunciation": "ရွမ့်",
+            "meaningEn": "start",
+            "pronunciationEn": "rerm",
+            "image": "/images/meanings/roem.svg",
+            "audio": "/audio/meanings/roem.m4a"
+          },
+          {
+            "id": "จบ",
+            "thai": "จบ",
+            "syllables": ["จบ"],
+            "meaning": "ပြီးသည်",
+            "pronunciation": "ကျုပ်",
+            "meaningEn": "finish",
+            "pronunciationEn": "jop",
+            "image": "/images/meanings/chop-finish.svg",
+            "audio": "/audio/meanings/chop-finish.m4a"
+          },
+          {
+            "id": "สนุก",
+            "thai": "สนุก",
+            "syllables": ["ส", "นุก"],
+            "meaning": "ပျော်သည်",
+            "pronunciation": "ဆနွတ်",
+            "meaningEn": "fun",
+            "pronunciationEn": "sa-nuk",
+            "image": "/images/meanings/sanuk.svg",
+            "audio": "/audio/meanings/sanuk.m4a"
+          },
+          {
+            "id": "ร้องไห้",
+            "thai": "ร้องไห้",
+            "syllables": ["ร้อง", "ไห้"],
+            "meaning": "ငိုသည်",
+            "pronunciation": "ရောင်းဟိုင့်",
+            "meaningEn": "cry",
+            "pronunciationEn": "rorng-hai",
+            "image": "/images/meanings/ronghai.svg",
+            "audio": "/audio/meanings/ronghai.m4a"
+          },
+          {
+            "id": "ช่วย",
+            "thai": "ช่วย",
+            "syllables": ["ช่วย"],
+            "meaning": "ကူညီသည်",
+            "pronunciation": "ချုဝိုင့်",
+            "meaningEn": "help",
+            "pronunciationEn": "chuai",
+            "image": "/images/meanings/chuai.svg",
+            "audio": "/audio/meanings/chuai.m4a"
+          },
+          {
+            "id": "ง่วง",
+            "thai": "ง่วง",
+            "syllables": ["ง่วง"],
+            "meaning": "ငိုက်သည်",
+            "pronunciation": "ငုဝန့်",
+            "meaningEn": "sleepy",
+            "pronunciationEn": "nguang",
+            "image": "/images/meanings/nguang.svg",
+            "audio": "/audio/meanings/nguang.m4a"
+          },
+          {
+            "id": "ทำงาน",
+            "thai": "ทำงาน",
+            "syllables": ["ทำ", "งาน"],
+            "meaning": "အလုပ်လုပ်သည်",
+            "pronunciation": "ထမ်းငန်း",
+            "meaningEn": "work",
+            "pronunciationEn": "tham-ngaan",
+            "image": "/images/meanings/thamngan.svg",
+            "audio": "/audio/meanings/thamngan.m4a"
+          },
+          {
+            "id": "สั่ง",
+            "thai": "สั่ง",
+            "syllables": ["สั่ง"],
+            "meaning": "မှာသည်",
+            "pronunciation": "ဆန်",
+            "meaningEn": "order",
+            "pronunciationEn": "sang",
+            "image": "/images/meanings/sang.svg",
+            "audio": "/audio/meanings/sang.m4a"
+          },
+          {
+            "id": "ส่ง",
+            "thai": "ส่ง",
+            "syllables": ["ส่ง"],
+            "meaning": "ပို့သည်",
+            "pronunciation": "ဆုံ",
+            "meaningEn": "send",
+            "pronunciationEn": "song",
+            "image": "/images/meanings/song.svg",
+            "audio": "/audio/meanings/song.m4a"
+          },
+          {
+            "id": "ยิน",
+            "thai": "ยิน",
+            "syllables": ["ยิน"],
+            "meaning": "ကြားသည်",
+            "pronunciation": "ယင်း",
+            "meaningEn": "hear",
+            "pronunciationEn": "yin",
+            "image": "/images/meanings/yin.svg",
+            "audio": "/audio/meanings/yin.m4a"
+          }
+        ]
+      }
+    ]
   }
 ]
