@@ -5,9 +5,6 @@ import { findWordTones } from '../helpers/syllables';
 
 import { consonantClasses, consonants, finalSounds, meaningChapters, meanings, vowels } from '.';
 
-const chapterWords = (number: number) =>
-  meaningChapters.find(({ chapter }) => chapter === number)?.sections.flatMap(({ words }) => words) ?? [];
-
 const THAI_TEXT = /^[\u0E00-\u0E7F]+$/;
 const MYANMAR_SCRIPT = /^[\u1000-\u109F/]+$/;
 // The source's meanings also use brackets (စီးသည်(ခွ)) and dots for a gap (မ...ဘူး).
@@ -19,24 +16,17 @@ const ENGLISH_MEANING = /^[a-z][a-z ]*$/;
 const publicFileExists = (path: string) => existsSync(join(process.cwd(), 'public', path));
 
 describe('meanings', () => {
-  it('contains the 60 words of the source chapter 3', () => {
-    expect(chapterWords(3)).toHaveLength(60);
-  });
-
-  it("contains the source chapter 5's 20 words for each consonant group, under the source's headings", () => {
-    const sections = meaningChapters.find(({ chapter }) => chapter === 5)?.sections ?? [];
-
-    expect(sections.map(({ title, words }) => [title, words.length])).toEqual([
-      ['Gp 1 + Vowels + Tone Mark', 20],
-      ['Gp 2 + Vowels + Tone Mark', 20],
-      ['Gp 3 + Vowels + Tone Mark', 20],
+  it("contains each source chapter's words under the source's headings", () => {
+    const counts = meaningChapters.map(({ chapter, sections }) => [
+      chapter,
+      ...sections.map(({ title, words }) => [title, words.length]),
     ]);
-  });
 
-  it("contains the source chapter 7's 45 verbs under the source's heading", () => {
-    const sections = meaningChapters.find(({ chapter }) => chapter === 7)?.sections ?? [];
-
-    expect(sections.map(({ title, words }) => [title, words.length])).toEqual([['Verbs', 45]]);
+    expect(counts).toEqual([
+      [3, [undefined, 60]],
+      [5, ['Gp 1 + Vowels + Tone Mark', 20], ['Gp 2 + Vowels + Tone Mark', 20], ['Gp 3 + Vowels + Tone Mark', 20]],
+      [7, ['Verbs', 45]],
+    ]);
   });
 
   it("starts every word in a group's section with a consonant of that group", () => {
@@ -97,7 +87,7 @@ describe('meanings', () => {
       expect(word.meaning, word.id).not.toMatch(INVISIBLE_CHARACTERS);
       expect(word.meaning, word.id).not.toMatch(VISUAL_ORDER_VOWEL_SIGN_E);
       expect(word.meaning, word.id).not.toContain('\u1040');
-      expect(word.meaning, word.id).not.toContain('\u1025\u103A'); // the vowel ဥ typed for the letter ဉ, as in စဉ်းစား
+      expect(word.meaning, word.id).not.toContain('\u1025\u103A'); // ဥ typed for ဉ
     });
   });
 
