@@ -37,7 +37,7 @@ src/
 ├── components/   Reusable, presentational UI. One folder per component: index.tsx, index.test.tsx
 ├── screens/      Page-level composition (Home, Consonants, Vowels, Tones, Meanings, PracticeCategories, Practice, VowelPractice). Screens own state and wire services.
 ├── data/         Learning content JSON + typed loader (index.ts) + data validation test
-├── helpers/      Pure functions (randomizeArray, practice engine, vocabulary, tones, vowels, language, thaiInk, assetUrl)
+├── helpers/      Pure functions (randomizeArray, practice engine, vocabulary, tones, vowels, syllables, language, thaiInk, assetUrl)
 ├── i18n/         UI text: en.yml, mm.yml (Burmese), t() and the language context
 ├── constants/    Shared constants (practice question/option counts)
 ├── services/     Side-effect wrappers (audio playback, feedback sounds, speech recognition, Thai speech synthesis, picture preloading, light/dark theme)
@@ -107,7 +107,7 @@ public/
   `<consonant>อ <word>` ("กอ ไก่"), matching the Burmese pronunciation — even though the screen shows only `ไก่`.
 - Meanings words (`src/data/meanings.json`) are grouped by source chapter, then by the source's pages
   (`{ "chapter": 5, "sections": [{ "title": "Gp 2 + Vowels + Tone Mark", "words": [...] }] }`); each chapter shows under its
-  own heading and a titled section in a dropdown under its title. Keep each chapter's words in its own entry. They have the Thai word as id; words spelt alike add the
+  own heading and a titled section (chapter 7: `Verbs`) in a dropdown under its title. Keep each chapter's words in its own entry. They have the Thai word as id; words spelt alike add the
   English meaning (`กา-kettle`, `กา-crow`). Their audio says just the word, `public/audio/meanings/<slug>.m4a`. The Text
   tab shows the meaning with its pronunciation in brackets, `mountain (phuu-khao)` in English and `တောင်တန်း (ဖူးခေါင်)`
   in Burmese.

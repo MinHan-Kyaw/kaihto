@@ -39,7 +39,7 @@ export interface Consonant {
 export interface MeaningWord {
   id: string; // the Thai word, e.g. "หู"
   thai: string;
-  syllables: string[]; // the word split into open syllables, e.g. ["ภู", "เขา"]; each one's tone follows from its spelling
+  syllables: string[]; // the word's syllables, e.g. ["ภู", "เขา"], ["ส", "นุก"]; their tones follow from the spelling
   meaning: string; // Burmese, from the source
   meaningEn: string;
   pronunciationEn: string; // romanized, one part per syllable, e.g. "phuu-khao"
@@ -51,10 +51,10 @@ export interface MeaningWord {
 // The meanings words of one source chapter, shown under its own heading on the meanings screen.
 export interface MeaningChapter {
   chapter: number; // the source's chapter number, e.g. 3
-  sections: MeaningSection[]; // one untitled section, or one per page of the source with its heading
+  sections: MeaningSection[]; // one untitled section, or one per heading of the source
 }
 
-// A page of a chapter's words, e.g. chapter 5's words for one consonant group.
+// A chapter's words under one of the source's headings, e.g. chapter 5's words for one consonant group.
 export interface MeaningSection {
   title?: string; // the source's English heading, e.g. "Gp 2 + Vowels + Tone Mark"; the section's dropdown heading
   words: MeaningWord[];
