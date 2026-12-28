@@ -42,7 +42,7 @@ describe('final sound examples', () => {
   it('writes every result on ก in Thai and every sound in lower-case Latin letters', () => {
     finalExamples.vowels.forEach(({ examples }) =>
       examples.forEach(({ result, sound }) => {
-        expect(result).toMatch(/^[฀-๿]*ก[฀-๿]*$/);
+        expect(result).toMatch(/^[\u0E00-\u0E7F]*ก[\u0E00-\u0E7F]*$/);
         expect(result.normalize('NFC')).toBe(result);
         expect(sound).toMatch(/^k[a-z]+$/);
       })
