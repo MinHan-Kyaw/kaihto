@@ -189,7 +189,7 @@ const Practice = () => {
   };
 
   return (
-    <div className="mx-auto flex max-w-[42rem] flex-col">
+    <div className="mx-auto flex max-w-2xl flex-col">
       <h1 className="sr-only">{t('practice.title')}</h1>
       <BackLink to="/practice">{t('practice.title')}</BackLink>
       <div className="mb-4 flex items-center gap-3">

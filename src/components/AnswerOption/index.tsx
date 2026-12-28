@@ -30,7 +30,7 @@ const AnswerOption = ({ children, selected, result = null, disabled = false, com
     <button
       type="button"
       className={classNames(
-        'relative flex min-h-[4.75rem] w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-2xl border-2 py-2 text-ink transition-[background-color,border-color,transform] duration-150 disabled:cursor-default',
+        'relative flex min-h-19 w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-2xl border-2 py-2 text-ink transition-[background-color,border-color,transform] duration-150 disabled:cursor-default',
         compact ? 'px-3' : 'px-12',
         STATUS_CLASS_NAMES[status],
         disabled && !result && 'opacity-60'

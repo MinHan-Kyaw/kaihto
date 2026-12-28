@@ -51,7 +51,7 @@ const SIZE_CLASS_NAMES: Record<
     word: 'text-lg',
     meaning: 'text-sm',
     pronunciation: 'block text-xs',
-    content: 'leading-[1.5]',
+    content: 'leading-normal',
     audio: 'mt-1',
   },
 };
