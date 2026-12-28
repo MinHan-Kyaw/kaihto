@@ -47,6 +47,23 @@ const RESTRICTED_SYNTAX = [
   },
 ];
 
+// A component written beside another one moves to its own folder once it is used in two places or keeps state.
+const componentFolder = {
+  create: (context) => ({
+    'Program > VariableDeclaration > VariableDeclarator[id.name=/^[A-Z][A-Za-z]*[a-z]/][init.type="ArrowFunctionExpression"]': (
+      node
+    ) => {
+      const references = context.sourceCode.getDeclaredVariables(node)[0].references.map(({ identifier }) => identifier);
+      const uses = references.filter(({ type }) => type === 'JSXIdentifier');
+      const isDefaultExport = references.some(({ parent }) => parent.type === 'ExportDefaultDeclaration');
+
+      if (!isDefaultExport && (uses.length > 1 || /\buse(State|Reducer|Effect)\b/.test(context.sourceCode.getText(node.init)))) {
+        context.report({ node: node.id, message: 'Move this component to its own folder in src/components, with a test.' });
+      }
+    },
+  }),
+};
+
 export default defineConfig(
   globalIgnores(['dist', 'coverage', 'node_modules']),
   {
@@ -115,6 +132,14 @@ export default defineConfig(
           message: 'Name constants in SCREAMING_SNAKE_CASE.',
         },
       ],
+    },
+  },
+  {
+    files: ['src/{components,screens}/**/*.tsx'],
+    ignores: ['**/*.test.tsx'],
+    plugins: { local: { rules: { 'component-folder': componentFolder } } },
+    rules: {
+      'local/component-folder': 'error',
     },
   },
   {

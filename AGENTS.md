@@ -79,6 +79,8 @@ public/
 
 - Components are presentational: they receive data and callbacks via props and never import `src/data` or services.
   They may read the language with `useTranslation()`.
+- A component used in more than one place, or with logic of its own, gets its own folder and test. A small part used once
+  may stay in the file of the component or screen that uses it.
 - Screens compose components, read data from `src/data`, hold state, and call services.
 - Every text node in Thai gets `lang="th"`. `<html lang>` is set to the page language (`my` or `en`), so UI text needs no
   `lang`. Learning content that switches language takes `lang` and the Myanmar font from `getContentText(lang)`

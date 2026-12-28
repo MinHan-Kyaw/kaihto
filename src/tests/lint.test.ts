@@ -98,6 +98,12 @@ describe('lint rules', { timeout: 30_000 }, () => {
       'export const Name = () => {\n  const content = getContentText(lang);\n\n  return <span lang={content.lang} />;\n};',
       'export const Name = () => {\n  const contentText = getContentText(lang);\n\n  return <span lang={contentText.lang} />;\n};',
     ],
+    [
+      'local/component-folder',
+      'src/screens/Tones/FinalSounds.tsx',
+      'const Tag = () => <b />;\nconst Tags = () => (\n  <p>\n    <Tag />\n    <Tag />\n  </p>\n);\n\nexport default Tags;',
+      "import MostlyUsedTag from '../../components/MostlyUsedTag';\n\nconst Tags = () => (\n  <p>\n    <MostlyUsedTag />\n    <MostlyUsedTag />\n  </p>\n);\n\nexport default Tags;",
+    ],
   ])('%s reports the old form and accepts the new one', async (ruleId, filePath, bad, good) => {
     expect(await getRuleIds(bad, filePath)).toEqual([ruleId]);
     expect(await getRuleIds(good, filePath)).toEqual([]);
