@@ -69,6 +69,13 @@ export default defineConfig(
     },
   },
   {
+    // Components are left out: they always return JSX.
+    files: ['src/**/*.ts', 'src/tests/**/*.tsx'],
+    rules: {
+      '@typescript-eslint/explicit-module-boundary-types': 'error',
+    },
+  },
+  {
     files: ['src/**/*.test.{ts,tsx}', 'src/tests/**/*.{ts,tsx}'],
     extends: [vitest.configs.recommended],
     rules: {
