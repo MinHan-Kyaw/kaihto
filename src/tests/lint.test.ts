@@ -1,7 +1,8 @@
 // @vitest-environment node
 import { ESLint } from 'eslint';
 
-const eslint = new ESLint();
+// Formatting is Prettier's own check, and loading it here would only slow these tests down.
+const eslint = new ESLint({ overrideConfig: { rules: { 'prettier/prettier': 'off' } } });
 
 const getRuleIds = async (code: string, filePath: string) => {
   const [result] = await eslint.lintText(`${code}\n`, { filePath });
@@ -10,7 +11,8 @@ const getRuleIds = async (code: string, filePath: string) => {
 };
 
 // One row per project rule: code that broke it, and the form that replaced it.
-describe('lint rules', () => {
+// ESLint loads its plugins on first use, which can take longer than Vitest's 5 seconds on a busy machine.
+describe('lint rules', { timeout: 30_000 }, () => {
   it.each([
     [
       'vitest/valid-title',
