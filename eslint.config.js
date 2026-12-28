@@ -62,10 +62,21 @@ export default defineConfig(
           selector: "JSXAttribute[name.name='className'] TemplateLiteral",
           message: 'Join class names with the classNames helper.',
         },
+        {
+          selector: 'ConditionalExpression > MemberExpression[property.name=/^(meaning|pronunciation)En$/]',
+          message: 'Choose the language with getMeaning or getPronunciation from src/helpers/language.ts.',
+        },
       ],
       'react/jsx-boolean-value': ['error', 'never'],
       'react/self-closing-comp': 'error',
       'react/no-array-index-key': 'error',
+    },
+  },
+  {
+    // Holds the helpers the rule above points to.
+    files: ['src/helpers/language.ts'],
+    rules: {
+      'no-restricted-syntax': 'off',
     },
   },
   {

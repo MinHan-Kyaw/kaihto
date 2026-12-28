@@ -38,6 +38,12 @@ describe('lint rules', { timeout: 30_000 }, () => {
       'export const getFont = (lang: string) => lang;',
       'export const getFont = (lang: string): string => lang;',
     ],
+    [
+      'no-restricted-syntax',
+      'src/screens/Tones/FinalExamples.tsx',
+      "export const getName = (mark: Mark, lang: string) => (lang === 'en' ? mark.pronunciationEn : mark.pronunciation);",
+      'export const getName = (mark: Mark, lang: Language) => getPronunciation(mark, lang);',
+    ],
   ])('%s reports the old form and accepts the new one', async (ruleId, filePath, bad, good) => {
     expect(await getRuleIds(bad, filePath)).toEqual([ruleId]);
     expect(await getRuleIds(good, filePath)).toEqual([]);
