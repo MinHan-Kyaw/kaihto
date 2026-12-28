@@ -10,8 +10,8 @@ const EXAMPLE_CONSONANT = 'ก';
 
 const THAI_RUN = /([฀-๿]+)/;
 
-const vowelById = Object.fromEntries(vowels.map((vowel) => [vowel.id, vowel])) as Record<string, Vowel>;
-const markByCharacter = Object.fromEntries(finalExamples.marks.map((mark) => [mark.mark, mark])) as Record<
+const VOWEL_BY_ID = Object.fromEntries(vowels.map((vowel) => [vowel.id, vowel])) as Record<string, Vowel>;
+const MARK_BY_CHARACTER = Object.fromEntries(finalExamples.marks.map((mark) => [mark.mark, mark])) as Record<
   string,
   FinalExampleMark
 >;
@@ -117,7 +117,7 @@ const ExampleRow = ({
 }: FinalExample & { start: string }) => {
   const { lang, t } = useTranslation();
   const contentText = getContentText(lang);
-  const mark = markCharacter ? markByCharacter[markCharacter] : undefined;
+  const mark = markCharacter ? MARK_BY_CHARACTER[markCharacter] : undefined;
 
   return (
     <li
@@ -168,7 +168,7 @@ const ExampleRow = ({
 const VowelCard = ({ vowel: vowelId, examples, note, noteEn, form }: FinalExampleVowel) => {
   const { lang } = useTranslation();
   const contentText = getContentText(lang);
-  const vowel = vowelById[vowelId] as Vowel;
+  const vowel = VOWEL_BY_ID[vowelId] as Vowel;
   const start = combineVowel(EXAMPLE_CONSONANT, vowel);
   const titleId = `final-examples-${vowel.sound}`;
   const noteText = lang === 'en' ? noteEn : note;

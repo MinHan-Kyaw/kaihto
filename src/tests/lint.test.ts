@@ -50,6 +50,12 @@ describe('lint rules', { timeout: 30_000 }, () => {
       'export const first = (names: Array<string | null>): string | null | undefined => names[0];',
       'export const first = (names: (string | null)[]): string | null | undefined => names[0];',
     ],
+    [
+      'no-restricted-syntax',
+      'src/screens/Tones/FinalSounds.tsx',
+      "const cardClassName = 'border-2';\n\nexport const Card = () => <li className={cardClassName} />;",
+      "const CARD_CLASS_NAME = 'border-2';\n\nexport const Card = () => <li className={CARD_CLASS_NAME} />;",
+    ],
   ])('%s reports the old form and accepts the new one', async (ruleId, filePath, bad, good) => {
     expect(await getRuleIds(bad, filePath)).toEqual([ruleId]);
     expect(await getRuleIds(good, filePath)).toEqual([]);

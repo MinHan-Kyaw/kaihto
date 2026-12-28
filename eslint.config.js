@@ -10,6 +10,17 @@ import { reactRefresh } from 'eslint-plugin-react-refresh';
 import globals from 'globals';
 import { configs as typescriptConfigs } from 'typescript-eslint';
 
+const RESTRICTED_SYNTAX = [
+  {
+    selector: "JSXAttribute[name.name='className'] TemplateLiteral",
+    message: 'Join class names with the classNames helper.',
+  },
+  {
+    selector: 'ConditionalExpression > MemberExpression[property.name=/^(meaning|pronunciation)En$/]',
+    message: 'Choose the language with getMeaning or getPronunciation from src/helpers/language.ts.',
+  },
+];
+
 export default defineConfig(
   globalIgnores(['dist', 'coverage', 'node_modules']),
   {
@@ -57,20 +68,27 @@ export default defineConfig(
       ],
       // Safari/VoiceOver drops list semantics from lists styled with `list-style: none` unless role="list" is explicit.
       'jsx-a11y/no-redundant-roles': ['error', { ul: ['list'] }],
-      'no-restricted-syntax': [
-        'error',
-        {
-          selector: "JSXAttribute[name.name='className'] TemplateLiteral",
-          message: 'Join class names with the classNames helper.',
-        },
-        {
-          selector: 'ConditionalExpression > MemberExpression[property.name=/^(meaning|pronunciation)En$/]',
-          message: 'Choose the language with getMeaning or getPronunciation from src/helpers/language.ts.',
-        },
-      ],
+      'no-restricted-syntax': ['error', ...RESTRICTED_SYNTAX],
       'react/jsx-boolean-value': ['error', 'never'],
       'react/self-closing-comp': 'error',
       'react/no-array-index-key': 'error',
+    },
+  },
+  {
+    files: ['src/{components,constants,helpers,screens}/**/*.{ts,tsx}'],
+    ignores: ['**/*.test.{ts,tsx}'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        ...RESTRICTED_SYNTAX,
+        {
+          selector: [
+            "Program > VariableDeclaration[kind='const'] > VariableDeclarator[init.type!='ArrowFunctionExpression'] > Identifier.id[name=/^[a-z]/]",
+            "Program > VariableDeclaration[kind='const'] > VariableDeclarator > ObjectPattern > Property[shorthand=false] > Identifier.value[name=/^[a-z]/]",
+          ].join(', '),
+          message: 'Name constants in SCREAMING_SNAKE_CASE.',
+        },
+      ],
     },
   },
   {

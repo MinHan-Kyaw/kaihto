@@ -8,11 +8,11 @@ const { types, finals, sameSound, sameSoundExample, notFinals, toneSections } = 
 
 const SYLLABLE_TYPES: SyllableType[] = ['live', 'dead'];
 
-const sectionTitleClassName = 'text-[1.375rem] font-extrabold';
-const subtitleClassName = 'flex flex-wrap items-baseline gap-x-2 text-lg font-extrabold';
-const cardClassName = 'rounded-2xl border-2 border-line shadow-edge';
+const SECTION_TITLE_CLASS_NAME = 'text-[1.375rem] font-extrabold';
+const SUBTITLE_CLASS_NAME = 'flex flex-wrap items-baseline gap-x-2 text-lg font-extrabold';
+const CARD_CLASS_NAME = 'rounded-2xl border-2 border-line shadow-edge';
 
-const finalByLetter = Object.fromEntries(finals.map((final) => [final.letter, final])) as Record<string, FinalSound>;
+const FINAL_BY_LETTER = Object.fromEntries(finals.map((final) => [final.letter, final])) as Record<string, FinalSound>;
 
 const MostlyUsedTag = () => {
   const { t } = useTranslation();
@@ -41,7 +41,7 @@ const FinalName = ({ sound, pronunciation }: Pick<FinalSound, 'sound' | 'pronunc
 };
 
 const FinalCard = ({ letter, ...name }: FinalSound) => (
-  <li className={classNames('flex flex-col items-center gap-1 px-2 py-3 text-center', cardClassName)}>
+  <li className={classNames('flex flex-col items-center gap-1 px-2 py-3 text-center', CARD_CLASS_NAME)}>
     <span
       className="grid size-16 place-items-center rounded-xl bg-brand-light pt-2 font-thai text-[2.75rem] leading-none text-brand"
       lang="th"
@@ -56,7 +56,7 @@ const SameSoundCard = ({ final, thaiName, letters }: SameSoundGroup) => {
   const { t } = useTranslation();
 
   return (
-    <li className={classNames('flex flex-col gap-2 px-3 py-3', cardClassName)}>
+    <li className={classNames('flex flex-col gap-2 px-3 py-3', CARD_CLASS_NAME)}>
       <span className="flex items-center gap-3">
         <span
           className="grid size-14 shrink-0 place-items-center rounded-full bg-brand pt-1.5 font-thai text-[2.25rem] leading-none text-on-fill"
@@ -70,7 +70,7 @@ const SameSoundCard = ({ final, thaiName, letters }: SameSoundGroup) => {
             {thaiName}
           </span>{' '}
           <span className="flex flex-wrap items-baseline gap-x-2">
-            <FinalName {...(finalByLetter[final] as FinalSound)} />
+            <FinalName {...(FINAL_BY_LETTER[final] as FinalSound)} />
           </span>
         </span>
       </span>{' '}
@@ -126,14 +126,14 @@ const FinalSounds = () => {
   return (
     <>
       <section aria-labelledby="finals-title">
-        <h2 id="finals-title" className={sectionTitleClassName}>
+        <h2 id="finals-title" className={SECTION_TITLE_CLASS_NAME}>
           {t('finalsPage.title')}
         </h2>
         <p className="mt-1 text-ink-muted">{t('finalsPage.intro')}</p>
         <div className="mt-4 grid gap-4 md:grid-cols-[5fr_3fr]">
           {SYLLABLE_TYPES.map((type) => (
             <div key={type}>
-              <h3 id={`finals-${type}`} className={subtitleClassName}>
+              <h3 id={`finals-${type}`} className={SUBTITLE_CLASS_NAME}>
                 {t(`finalsPage.${type}`)}{' '}
                 <span className="font-thai font-medium text-ink-muted" lang="th">
                   {types[type].thaiName}
@@ -162,12 +162,12 @@ const FinalSounds = () => {
       </section>
 
       <section aria-labelledby="same-sound-title">
-        <h2 id="same-sound-title" className={sectionTitleClassName}>
+        <h2 id="same-sound-title" className={SECTION_TITLE_CLASS_NAME}>
           {t('finalsPage.sameSound')}
         </h2>
         <p className="mt-1 text-ink-muted">{t('finalsPage.sameSoundIntro')}</p>
 
-        <h3 className={classNames('mt-4', subtitleClassName)}>
+        <h3 className={classNames('mt-4', SUBTITLE_CLASS_NAME)}>
           {t('finalsPage.extraLive')} {extraLive.mostlyUsed && <MostlyUsedTag />}
         </h3>
         <div className="mt-2 grid gap-2 md:grid-cols-2">
@@ -175,7 +175,7 @@ const FinalSounds = () => {
             <SameSoundCard {...extraLive} />
           </ul>
           {/* The owner's example: กิ ending in น or ร says "kin" either way. */}
-          <div className={classNames('flex flex-col justify-center gap-1 px-3 py-3', cardClassName)}>
+          <div className={classNames('flex flex-col justify-center gap-1 px-3 py-3', CARD_CLASS_NAME)}>
             {sameSoundExample.finals.map((final) => (
               <p key={final} className="flex items-center gap-2 text-lg">
                 <span className="font-thai font-medium" lang="th">
@@ -191,14 +191,14 @@ const FinalSounds = () => {
           </div>
         </div>
 
-        <h3 className={classNames('mt-6', subtitleClassName)}>{t('finalsPage.extraDead')}</h3>
+        <h3 className={classNames('mt-6', SUBTITLE_CLASS_NAME)}>{t('finalsPage.extraDead')}</h3>
         <ul className="mt-2 grid gap-2 md:grid-cols-3" role="list" aria-label={t('finalsPage.extraDead')}>
           {extraDead.map((group) => (
             <SameSoundCard key={group.final} {...group} />
           ))}
         </ul>
 
-        <h3 className={classNames('mt-6', subtitleClassName)}>{t('finalsPage.notFinals')}</h3>
+        <h3 className={classNames('mt-6', SUBTITLE_CLASS_NAME)}>{t('finalsPage.notFinals')}</h3>
         <p className="mt-1 text-ink-muted">{t('finalsPage.notFinalsNote')}</p>
         <ul className="mt-2 flex flex-wrap gap-1.5" role="list" aria-label={t('finalsPage.notFinals')}>
           {notFinals.map((letter) => (
@@ -214,13 +214,13 @@ const FinalSounds = () => {
       </section>
 
       <section aria-labelledby="final-rules-title">
-        <h2 id="final-rules-title" className={sectionTitleClassName}>
+        <h2 id="final-rules-title" className={SECTION_TITLE_CLASS_NAME}>
           {t('finalsPage.rules')}
         </h2>
         <p className="mt-1 text-ink-muted">{t('finalsPage.rulesIntro')}</p>
         <div className="mt-4 flex flex-col gap-4">
           {toneSections.map(({ id, rules, toneMarkNote }) => (
-            <div key={id} className={classNames('px-3 py-3', cardClassName)}>
+            <div key={id} className={classNames('px-3 py-3', CARD_CLASS_NAME)}>
               <ul className="flex flex-col gap-1" role="list" aria-label={t('finalsPage.rules')}>
                 {rules.map((rule) => (
                   <RuleLine key={`${rule.groups.join()}-${rule.final}-${rule.vowel}`} {...rule} />
