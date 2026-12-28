@@ -74,6 +74,12 @@ describe('lint rules', { timeout: 30_000 }, () => {
       "it('is primary', () => expect(button).toHaveClass('bg-brand'));",
       "it('is primary', () => expect(button).toHaveAttribute('data-variant', 'primary'));",
     ],
+    [
+      'vitest/prefer-called-times',
+      'src/components/CollapsibleSection/index.test.tsx',
+      "it('calls onToggle', () => expect(onToggle).toHaveBeenCalledOnce());",
+      "it('calls onToggle', () => expect(onToggle).toHaveBeenCalledTimes(1));",
+    ],
   ])('%s reports the old form and accepts the new one', async (ruleId, filePath, bad, good) => {
     expect(await getRuleIds(bad, filePath)).toEqual([ruleId]);
     expect(await getRuleIds(good, filePath)).toEqual([]);

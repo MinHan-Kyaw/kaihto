@@ -122,6 +122,7 @@ export default defineConfig(
     files: ['src/**/*.test.{ts,tsx}', 'src/tests/**/*.{ts,tsx}'],
     extends: [vitest.configs.recommended],
     rules: {
+      'vitest/prefer-called-times': 'error',
       'vitest/valid-expect': ['error', { maxArgs: 2 }],
       'vitest/valid-title': [
         'error',
