@@ -65,6 +65,10 @@ export default defineConfig(
     extends: [vitest.configs.recommended],
     rules: {
       'vitest/valid-expect': ['error', { maxArgs: 2 }],
+      'vitest/valid-title': [
+        'error',
+        { mustNotMatch: { it: ['\\b(when|if|while|unless)\\b', "Put the condition in a describe('given …') block"] } },
+      ],
     },
     languageOptions: {
       globals: { ...vitest.environments.env.globals },

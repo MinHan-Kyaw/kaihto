@@ -42,7 +42,7 @@ src/
 ├── constants/    Shared constants (practice question/option counts)
 ├── services/     Side-effect wrappers (audio playback, feedback sounds, speech recognition, Thai speech synthesis, picture preloading, light/dark theme)
 ├── types/        Shared TypeScript types for learning data
-└── tests/        Test setup and shared fixtures
+└── tests/        Test setup, shared fixtures and the test for the project lint rules
 public/
 ├── images/words/ Vocabulary pictures (.svg, Fluent Emoji flat style); images/meanings/ for the Meanings page
 └── audio/words/  Thai audio (.m4a); audio/meanings/ for the Meanings page

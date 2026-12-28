@@ -13,8 +13,8 @@ describe('Toggle', () => {
     expect(toggle).toHaveAccessibleDescription('Type and speak answers');
   });
 
-  describe('given it is off', () => {
-    it('asks to turn on when pressed', async () => {
+  describe('given it is off and pressed', () => {
+    it('asks to turn on', async () => {
       const onChange = vi.fn();
       render(<Toggle label="Advanced" checked={false} onChange={onChange} />);
 
@@ -24,8 +24,8 @@ describe('Toggle', () => {
     });
   });
 
-  describe('given it is on', () => {
-    it('asks to turn off when toggled with the keyboard', async () => {
+  describe('given it is on and toggled with the keyboard', () => {
+    it('asks to turn off', async () => {
       const onChange = vi.fn();
       render(<Toggle label="Advanced" checked onChange={onChange} />);
 

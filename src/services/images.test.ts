@@ -22,7 +22,7 @@ describe('images service', () => {
   });
 
   describe('given the page has loaded', () => {
-    it('fetches every picture once the browser is idle', () => {
+    it('waits for the browser to be idle, then fetches every picture', () => {
       preloadImages(['/images/words/kai.svg', '/images/words/khai.svg']);
 
       expect(FakeImage.instances).toHaveLength(0);

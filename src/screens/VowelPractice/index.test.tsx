@@ -87,12 +87,14 @@ describe('VowelPractice', () => {
       expect(playFeedbackSound).toHaveBeenCalledWith('correct');
     });
 
-    it('reveals the correct sound when answered wrongly', async () => {
-      renderVowelPractice();
+    describe('given it is answered wrongly', () => {
+      it('reveals the correct sound', async () => {
+        renderVowelPractice();
 
-      await answer(/\( aa \)/);
+        await answer(/\( aa \)/);
 
-      expect(screen.getByRole('status')).toHaveTextContent('Incorrect. The answer is ( a ).');
+        expect(screen.getByRole('status')).toHaveTextContent('Incorrect. The answer is ( a ).');
+      });
     });
   });
 
@@ -159,7 +161,7 @@ describe('VowelPractice', () => {
   });
 
   describe('given pronunciation', () => {
-    it('plays the recorded vowel only after a sound question is answered', async () => {
+    it('waits for the answer to a sound question, then plays the recorded vowel', async () => {
       renderVowelPractice();
 
       await userEvent.click(screen.getByRole('button', { name: SHORT_A }));
@@ -170,7 +172,7 @@ describe('VowelPractice', () => {
       expect(speakThai).not.toHaveBeenCalled();
     });
 
-    it('speaks a tone question only after it is answered', async () => {
+    it('waits for the answer to a tone question, then speaks it', async () => {
       renderVowelPractice();
       await answer(SHORT_A);
       await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
@@ -183,27 +185,31 @@ describe('VowelPractice', () => {
       await waitFor(() => expect(speakThai).toHaveBeenCalledWith('ขา'));
     });
 
-    it('replays the vowel after a sound question', async () => {
-      renderVowelPractice();
-      await answer(SHORT_A);
-      await waitFor(() => expect(playAudio).toHaveBeenCalled());
-      vi.mocked(playAudio).mockClear();
+    describe('given a sound question is answered', () => {
+      it('replays the vowel', async () => {
+        renderVowelPractice();
+        await answer(SHORT_A);
+        await waitFor(() => expect(playAudio).toHaveBeenCalled());
+        vi.mocked(playAudio).mockClear();
 
-      await userEvent.click(screen.getByRole('button', { name: 'Hear -ะ' }));
+        await userEvent.click(screen.getByRole('button', { name: 'Hear -ะ' }));
 
-      expect(playAudio).toHaveBeenCalledWith('/audio/vowels/a.m4a');
+        expect(playAudio).toHaveBeenCalledWith('/audio/vowels/a.m4a');
+      });
     });
 
-    it('replays the syllable after a tone question', async () => {
-      renderVowelPractice();
-      await answer(SHORT_A);
-      await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
-      await answer(/Mid Tone/);
-      vi.mocked(speakThai).mockClear();
+    describe('given a tone question is answered', () => {
+      it('replays the syllable', async () => {
+        renderVowelPractice();
+        await answer(SHORT_A);
+        await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
+        await answer(/Mid Tone/);
+        vi.mocked(speakThai).mockClear();
 
-      await userEvent.click(screen.getByRole('button', { name: 'Hear ขา' }));
+        await userEvent.click(screen.getByRole('button', { name: 'Hear ขา' }));
 
-      expect(speakThai).toHaveBeenCalledWith('ขา');
+        expect(speakThai).toHaveBeenCalledWith('ขา');
+      });
     });
   });
 

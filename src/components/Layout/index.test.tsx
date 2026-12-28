@@ -57,13 +57,15 @@ describe('Layout', () => {
   });
 
   describe('given the phone menu is open', () => {
-    it('closes when a page is chosen', async () => {
-      renderLayout('/');
-      await userEvent.click(screen.getByRole('button', { name: 'Menu' }));
+    describe('given a page is chosen', () => {
+      it('closes', async () => {
+        renderLayout('/');
+        await userEvent.click(screen.getByRole('button', { name: 'Menu' }));
 
-      await userEvent.click(screen.getByRole('link', { name: 'Vowels' }));
+        await userEvent.click(screen.getByRole('link', { name: 'Vowels' }));
 
-      expect(screen.getByRole('button', { name: 'Menu' })).toHaveAttribute('aria-expanded', 'false');
+        expect(screen.getByRole('button', { name: 'Menu' })).toHaveAttribute('aria-expanded', 'false');
+      });
     });
 
     it('closes on Escape and returns focus to the menu button', async () => {
