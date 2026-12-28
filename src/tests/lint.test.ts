@@ -20,6 +20,12 @@ describe('lint rules', { timeout: 30_000 }, () => {
       "it('calls onClick when clicked', () => expect(1).toBe(1));",
       "describe('given it is clicked', () => {\n  it('calls onClick', () => expect(1).toBe(1));\n});",
     ],
+    [
+      'import-x/consistent-type-specifier-style',
+      'src/components/Button/index.tsx',
+      "import { getButtonClassName, type ButtonVariant } from './className';\n\nexport const variant: ButtonVariant = 'primary';\nexport const name = getButtonClassName(variant);",
+      "import { getButtonClassName } from './className';\nimport type { ButtonVariant } from './className';\n\nexport const variant: ButtonVariant = 'primary';\nexport const name = getButtonClassName(variant);",
+    ],
   ])('%s reports the old form and accepts the new one', async (ruleId, filePath, bad, good) => {
     expect(await getRuleIds(bad, filePath)).toEqual([ruleId]);
     expect(await getRuleIds(good, filePath)).toEqual([]);

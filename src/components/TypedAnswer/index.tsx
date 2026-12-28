@@ -1,10 +1,12 @@
-import { useId, type FormEvent } from 'react';
+import { useId } from 'react';
+import type { FormEvent } from 'react';
 
 import { classNames } from '../../helpers/classNames';
 import { getLetterWithWord } from '../../helpers/vocabulary';
 import { useTranslation } from '../../i18n';
 import type { VocabularyItem } from '../../types/learning';
-import ResultIcon, { type AnswerResult } from '../ResultIcon';
+import ResultIcon from '../ResultIcon';
+import type { AnswerResult } from '../ResultIcon';
 
 interface TypedAnswerProps {
   value: string;

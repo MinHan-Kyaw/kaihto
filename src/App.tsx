@@ -10,7 +10,8 @@ import PracticeCategories from './screens/PracticeCategories';
 import Tones from './screens/Tones';
 import VowelPractice from './screens/VowelPractice';
 import Vowels from './screens/Vowels';
-import { getTheme, setTheme, type Theme } from './services/theme';
+import { getTheme, setTheme } from './services/theme';
+import type { Theme } from './services/theme';
 
 const App = () => {
   const [theme, setThemeState] = useState<Theme>(getTheme);

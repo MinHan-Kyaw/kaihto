@@ -1,7 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
-import PracticeSettings, { type QuestionCount, type QuestionTypeOption } from '.';
+import PracticeSettings from '.';
+import type { QuestionCount, QuestionTypeOption } from '.';
 
 const QUESTION_TYPES: QuestionTypeOption[] = [
   { mode: 'speak', label: 'Audio', checked: true },

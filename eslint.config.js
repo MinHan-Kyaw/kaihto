@@ -40,6 +40,7 @@ export default defineConfig(
       curly: 'error',
       eqeqeq: ['error', 'always', { null: 'ignore' }],
       'max-len': ['error', { code: 130, ignoreUrls: true, ignoreStrings: true, ignoreTemplateLiterals: true }],
+      'import-x/consistent-type-specifier-style': ['error', 'prefer-top-level'],
       'import-x/order': [
         'error',
         {
