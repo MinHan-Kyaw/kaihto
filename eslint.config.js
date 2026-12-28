@@ -33,6 +33,7 @@ export default defineConfig(
       react: { version: 'detect' },
     },
     rules: {
+      '@typescript-eslint/array-type': 'error',
       '@typescript-eslint/no-shadow': 'error',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
       '@typescript-eslint/no-use-before-define': 'error',

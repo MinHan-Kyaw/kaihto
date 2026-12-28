@@ -44,6 +44,12 @@ describe('lint rules', { timeout: 30_000 }, () => {
       "export const getName = (mark: Mark, lang: string) => (lang === 'en' ? mark.pronunciationEn : mark.pronunciation);",
       'export const getName = (mark: Mark, lang: Language) => getPronunciation(mark, lang);',
     ],
+    [
+      '@typescript-eslint/array-type',
+      'src/helpers/classNames.ts',
+      'export const first = (names: Array<string | null>): string | null | undefined => names[0];',
+      'export const first = (names: (string | null)[]): string | null | undefined => names[0];',
+    ],
   ])('%s reports the old form and accepts the new one', async (ruleId, filePath, bad, good) => {
     expect(await getRuleIds(bad, filePath)).toEqual([ruleId]);
     expect(await getRuleIds(good, filePath)).toEqual([]);

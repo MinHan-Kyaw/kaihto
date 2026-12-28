@@ -1,1 +1,1 @@
-export const classNames = (...names: Array<string | false | null | undefined>): string => names.filter(Boolean).join(' ');
+export const classNames = (...names: (string | false | null | undefined)[]): string => names.filter(Boolean).join(' ');
