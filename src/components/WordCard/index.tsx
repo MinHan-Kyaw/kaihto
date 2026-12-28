@@ -62,7 +62,7 @@ const WordCard = ({
   tones,
 }: WordCardProps) => {
   const { lang, t } = useTranslation();
-  const content = getContentText(lang);
+  const contentText = getContentText(lang);
   const headingId = `word-${word.id}`;
   const sizeClassNames = SIZE_CLASS_NAMES[size];
   const pronunciation = showPronunciation ? getPronunciation(word, lang) : undefined;
@@ -83,7 +83,7 @@ const WordCard = ({
           className={classNames('aspect-square object-contain drop-shadow-picture', sizeClassNames.picture)}
           src={assetUrl(word.image)}
           alt={getMeaning(word, lang)}
-          lang={content.lang}
+          lang={contentText.lang}
         />
       )}
       <h2
@@ -109,13 +109,16 @@ const WordCard = ({
       {(showMeaning || pronunciation) && (
         <p className={classNames('leading-[1.6]', sizeClassNames.meaning)}>
           {showMeaning && (
-            <span className={classNames('font-bold text-brand', content.font)} lang={content.lang}>
+            <span className={classNames('font-bold text-brand', contentText.font)} lang={contentText.lang}>
               {getMeaning(word, lang)}
             </span>
           )}
           {showMeaning && pronunciation && ' '}
           {pronunciation && (
-            <span className={classNames('whitespace-nowrap text-ink-muted', content.font)} lang={content.pronunciationLang}>
+            <span
+              className={classNames('whitespace-nowrap text-ink-muted', contentText.font)}
+              lang={contentText.pronunciationLang}
+            >
               ({pronunciation})
             </span>
           )}
