@@ -23,6 +23,11 @@ const RESTRICTED_SYNTAX = [
     selector: "JSXOpeningElement[name.name='ul']:not(:has(> JSXAttribute[name.name=/^(role|aria-hidden)$/]))",
     message: 'Add role="list", so Safari/VoiceOver announces the list.',
   },
+  {
+    selector:
+      "JSXElement:not(:has(> JSXOpeningElement:has(JSXAttribute[name.name='lang'] MemberExpression[property.name='pronunciationLang']))) > JSXExpressionContainer > CallExpression[callee.name='getPronunciation']",
+    message: 'Set lang to the pronunciationLang of getContentText: romanized Thai is th-Latn.',
+  },
 ];
 
 export default defineConfig(

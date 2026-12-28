@@ -121,7 +121,7 @@ const ConsonantCard = ({
                 )}
                 {showMeaning && showPronunciation && ' '}
                 {showPronunciation && (
-                  <span className={classNames('text-ink-muted', sizeClassNames.pronunciation)}>
+                  <span className={classNames('text-ink-muted', sizeClassNames.pronunciation)} lang={content.pronunciationLang}>
                     ({getPronunciation(word, lang)})
                   </span>
                 )}

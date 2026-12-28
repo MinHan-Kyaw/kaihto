@@ -182,7 +182,7 @@ const FinalSounds = () => {
                   {sameSoundExample.start} + {final}
                 </span>
                 <span aria-hidden="true">→</span>
-                <span className="font-bold" lang="en">
+                <span className="font-bold" lang="th-Latn">
                   {sameSoundExample.sound}
                 </span>
               </p>

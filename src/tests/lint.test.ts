@@ -62,6 +62,12 @@ describe('lint rules', { timeout: 30_000 }, () => {
       'export const Classes = () => <ul className="grid" />;',
       'export const Classes = () => <ul className="grid" role="list" />;',
     ],
+    [
+      'no-restricted-syntax',
+      'src/screens/Tones/FinalExamples.tsx',
+      'export const Name = () => <span lang={contentText.lang}>{getPronunciation(mark, lang)}</span>;',
+      'export const Name = () => <span lang={contentText.pronunciationLang}>{getPronunciation(mark, lang)}</span>;',
+    ],
   ])('%s reports the old form and accepts the new one', async (ruleId, filePath, bad, good) => {
     expect(await getRuleIds(bad, filePath)).toEqual([ruleId]);
     expect(await getRuleIds(good, filePath)).toEqual([]);

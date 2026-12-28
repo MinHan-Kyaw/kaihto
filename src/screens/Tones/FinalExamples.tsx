@@ -65,7 +65,7 @@ const MarkPointer = ({ mark }: { mark: FinalExampleMark }) => {
         <path d="M2.5 16.5 L 6 22 L 9.5 16.5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
       <span className="-mt-2.5 flex items-center gap-1 text-sm font-bold">
-        <span className={contentText.font} lang={contentText.lang}>
+        <span className={contentText.font} lang={contentText.pronunciationLang}>
           {getPronunciation(mark, lang)}
         </span>{' '}
         {/* The mark itself, large, as the owner asked. It sits on a no-break space, which leaves it high above the line,
@@ -135,7 +135,7 @@ const ExampleRow = ({
         {starred && <span className="font-bold text-ink-muted">*</span>}
       </span>{' '}
       <span className="flex flex-wrap items-baseline gap-x-2">
-        <span className="font-bold text-ink-muted" lang="en">
+        <span className="font-bold text-ink-muted" lang="th-Latn">
           {sound}
         </span>
         {unused && (
@@ -156,7 +156,8 @@ const ExampleRow = ({
           <>
             {' '}
             <span className="sr-only">
-              <span lang="th">{mark.thaiName}</span> <span lang={contentText.lang}>{getPronunciation(mark, lang)}</span>
+              <span lang="th">{mark.thaiName}</span>{' '}
+              <span lang={contentText.pronunciationLang}>{getPronunciation(mark, lang)}</span>
             </span>
           </>
         )}
