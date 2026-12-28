@@ -68,6 +68,12 @@ describe('lint rules', { timeout: 30_000 }, () => {
       'export const Name = () => <span lang={contentText.lang}>{getPronunciation(mark, lang)}</span>;',
       'export const Name = () => <span lang={contentText.pronunciationLang}>{getPronunciation(mark, lang)}</span>;',
     ],
+    [
+      'no-restricted-syntax',
+      'src/components/Button/index.test.tsx',
+      "it('is primary', () => expect(button).toHaveClass('bg-brand'));",
+      "it('is primary', () => expect(button).toHaveAttribute('data-variant', 'primary'));",
+    ],
   ])('%s reports the old form and accepts the new one', async (ruleId, filePath, bad, good) => {
     expect(await getRuleIds(bad, filePath)).toEqual([ruleId]);
     expect(await getRuleIds(good, filePath)).toEqual([]);
