@@ -19,6 +19,10 @@ const RESTRICTED_SYNTAX = [
     selector: 'ConditionalExpression > MemberExpression[property.name=/^(meaning|pronunciation)En$/]',
     message: 'Choose the language with getMeaning or getPronunciation from src/helpers/language.ts.',
   },
+  {
+    selector: "JSXOpeningElement[name.name='ul']:not(:has(> JSXAttribute[name.name=/^(role|aria-hidden)$/]))",
+    message: 'Add role="list", so Safari/VoiceOver announces the list.',
+  },
 ];
 
 export default defineConfig(
