@@ -81,18 +81,20 @@ describe('PracticeSettings', () => {
       expect(onQuestionCountChange.mock.calls).toEqual([[25]]);
     });
 
-    it('keeps it within 5 to 30 when leaving the field', async () => {
-      const { onQuestionCountChange } = renderSettings();
-      await openMenu();
-      const input = screen.getByRole('spinbutton', { name: 'Questions' });
+    describe('given it is out of range', () => {
+      it('keeps it within 5 to 30', async () => {
+        const { onQuestionCountChange } = renderSettings();
+        await openMenu();
+        const input = screen.getByRole('spinbutton', { name: 'Questions' });
 
-      await userEvent.clear(input);
-      await userEvent.type(input, '3');
-      await userEvent.tab();
-      await userEvent.clear(input);
-      await userEvent.type(input, '99{Enter}');
+        await userEvent.clear(input);
+        await userEvent.type(input, '3');
+        await userEvent.tab();
+        await userEvent.clear(input);
+        await userEvent.type(input, '99{Enter}');
 
-      expect(onQuestionCountChange.mock.calls).toEqual([[5], [30]]);
+        expect(onQuestionCountChange.mock.calls).toEqual([[5], [30]]);
+      });
     });
 
     describe('given the field is left empty', () => {

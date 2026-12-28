@@ -20,17 +20,19 @@ describe('AnswerOption', () => {
     expect(screen.getByRole('button', { name: 'ไก่ ကောကိုင်' })).toBeInTheDocument();
   });
 
-  it('calls onSelect when chosen with the mouse', async () => {
-    const onSelect = vi.fn();
-    render(
-      <AnswerOption selected={false} onSelect={onSelect}>
-        {option('ไก่', 'ကောကိုင်')}
-      </AnswerOption>
-    );
+  describe('given it is chosen with the mouse', () => {
+    it('calls onSelect', async () => {
+      const onSelect = vi.fn();
+      render(
+        <AnswerOption selected={false} onSelect={onSelect}>
+          {option('ไก่', 'ကောကိုင်')}
+        </AnswerOption>
+      );
 
-    await userEvent.click(screen.getByRole('button'));
+      await userEvent.click(screen.getByRole('button'));
 
-    expect(onSelect).toHaveBeenCalledTimes(1);
+      expect(onSelect).toHaveBeenCalledTimes(1);
+    });
   });
 
   it('can be chosen with the keyboard', async () => {

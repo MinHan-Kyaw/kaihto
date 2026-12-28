@@ -14,13 +14,15 @@ describe('Button', () => {
     expect(screen.getByRole('button', { name: 'Next' })).toHaveAttribute('type', 'button');
   });
 
-  it('calls onClick when clicked', async () => {
-    const onClick = vi.fn();
-    render(<Button onClick={onClick}>Next</Button>);
+  describe('given it is clicked', () => {
+    it('calls onClick', async () => {
+      const onClick = vi.fn();
+      render(<Button onClick={onClick}>Next</Button>);
 
-    await userEvent.click(screen.getByRole('button', { name: 'Next' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Next' }));
 
-    expect(onClick).toHaveBeenCalledTimes(1);
+      expect(onClick).toHaveBeenCalledTimes(1);
+    });
   });
 
   it('applies the variant class', () => {

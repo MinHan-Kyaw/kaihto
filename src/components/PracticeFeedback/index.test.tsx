@@ -13,18 +13,20 @@ describe('PracticeFeedback', () => {
       expect(screen.getByRole('status')).toBeEmptyDOMElement();
     });
 
-    it('disables the action while no answer is selected', () => {
-      render(
-        <PracticeFeedback
-          result={null}
-          correctAnswer={<span lang="th">ก (ไก่)</span>}
-          actionLabel="Next"
-          actionDisabled
-          onAction={vi.fn()}
-        />
-      );
+    describe('given no answer is selected', () => {
+      it('disables the action', () => {
+        render(
+          <PracticeFeedback
+            result={null}
+            correctAnswer={<span lang="th">ก (ไก่)</span>}
+            actionLabel="Next"
+            actionDisabled
+            onAction={vi.fn()}
+          />
+        );
 
-      expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled();
+        expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled();
+      });
     });
   });
 
@@ -60,19 +62,21 @@ describe('PracticeFeedback', () => {
     });
   });
 
-  it('calls onAction when the action button is pressed', async () => {
-    const onAction = vi.fn();
-    render(
-      <PracticeFeedback
-        result="correct"
-        correctAnswer={<span lang="th">ก (ไก่)</span>}
-        actionLabel="Continue"
-        onAction={onAction}
-      />
-    );
+  describe('given the action button is pressed', () => {
+    it('calls onAction', async () => {
+      const onAction = vi.fn();
+      render(
+        <PracticeFeedback
+          result="correct"
+          correctAnswer={<span lang="th">ก (ไก่)</span>}
+          actionLabel="Continue"
+          onAction={onAction}
+        />
+      );
 
-    await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
 
-    expect(onAction).toHaveBeenCalledTimes(1);
+      expect(onAction).toHaveBeenCalledTimes(1);
+    });
   });
 });

@@ -26,12 +26,14 @@ const renderSpokenAnswer = (
 };
 
 describe('SpokenAnswer', () => {
-  it('starts listening when the microphone is pressed', async () => {
-    const { onListen } = renderSpokenAnswer();
+  describe('given the microphone is pressed', () => {
+    it('starts listening', async () => {
+      const { onListen } = renderSpokenAnswer();
 
-    await userEvent.click(screen.getByRole('button', { name: 'Speak your answer' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Speak your answer' }));
 
-    expect(onListen).toHaveBeenCalledTimes(1);
+      expect(onListen).toHaveBeenCalledTimes(1);
+    });
   });
 
   it('lets the learner skip speaking', async () => {

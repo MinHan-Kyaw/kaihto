@@ -125,8 +125,8 @@ describe('Practice', () => {
     });
   });
 
-  describe('given the selected answer is correct', () => {
-    it('shows positive feedback with a chime after pressing Next', async () => {
+  describe('given a correct answer is submitted', () => {
+    it('shows positive feedback with a chime', async () => {
       renderPractice();
 
       await answerQuestion(getCorrectOption());
@@ -138,8 +138,8 @@ describe('Practice', () => {
     });
   });
 
-  describe('given the selected answer is incorrect', () => {
-    it('shows the correct answer with a low tone after pressing Next', async () => {
+  describe('given an incorrect answer is submitted', () => {
+    it('shows the correct answer with a low tone', async () => {
       renderPractice();
       const correctWord = getLetterWithWord(getCorrectAnswer());
 
@@ -151,34 +151,38 @@ describe('Practice', () => {
     });
   });
 
-  it('moves to the next question after feedback', async () => {
-    renderPractice();
-    const firstPicture = screen.getByRole('img').getAttribute('alt');
+  describe('given the learner continues from the feedback', () => {
+    it('moves to the next question', async () => {
+      renderPractice();
+      const firstPicture = screen.getByRole('img').getAttribute('alt');
 
-    await answerQuestion(getCorrectOption());
-    await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
+      await answerQuestion(getCorrectOption());
+      await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
 
-    expect(screen.getByRole('img').getAttribute('alt')).not.toBe(firstPicture);
-    expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled();
-    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+      expect(screen.getByRole('img').getAttribute('alt')).not.toBe(firstPicture);
+      expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled();
+      expect(screen.getByRole('status')).toBeEmptyDOMElement();
+    });
   });
 
-  it('reaches the summary with the score after the last question and can restart', async () => {
-    renderPractice();
+  describe('given the last question is answered', () => {
+    it('reaches the summary with the score and can restart', async () => {
+      renderPractice();
 
-    for (let index = 0; index < QUESTION_COUNT; index += 1) {
-      await answerQuestion(index % 2 === 0 ? getCorrectOption() : getIncorrectOption());
-      const isLast = index === QUESTION_COUNT - 1;
-      await userEvent.click(screen.getByRole('button', { name: isLast ? 'See results' : 'Continue' }));
-    }
+      for (let index = 0; index < QUESTION_COUNT; index += 1) {
+        await answerQuestion(index % 2 === 0 ? getCorrectOption() : getIncorrectOption());
+        const isLast = index === QUESTION_COUNT - 1;
+        await userEvent.click(screen.getByRole('button', { name: isLast ? 'See results' : 'Continue' }));
+      }
 
-    expect(screen.getByRole('heading', { name: 'Practice complete!' })).toBeInTheDocument();
-    expect(screen.getByText(`${QUESTION_COUNT / 2} / ${QUESTION_COUNT}`)).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: 'Practice complete!' })).toBeInTheDocument();
+      expect(screen.getByText(`${QUESTION_COUNT / 2} / ${QUESTION_COUNT}`)).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole('button', { name: 'Practice again' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Practice again' }));
 
-    expect(screen.getByRole('heading', { name: 'Which word is this?' })).toBeInTheDocument();
-    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '0');
+      expect(screen.getByRole('heading', { name: 'Which word is this?' })).toBeInTheDocument();
+      expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '0');
+    });
   });
 
   describe('given the number of questions is changed', () => {
@@ -259,8 +263,8 @@ describe('Practice', () => {
       });
     });
 
-    describe('given a wrong answer is typed', () => {
-      it('shows the correct answer after pressing Next', async () => {
+    describe('given a wrong answer is typed and submitted', () => {
+      it('shows the correct answer', async () => {
         renderPractice();
         await turnOnAdvanced();
         const correctWord = getLetterWithWord(getCorrectAnswer());
@@ -338,19 +342,21 @@ describe('Practice', () => {
       vi.mocked(isSpeechRecognitionSupported).mockReturnValue(false);
     });
 
-    it('asks the learner to say the word once advanced practice is on', async () => {
-      renderPractice();
+    describe('given advanced practice is on', () => {
+      it('asks the learner to say the word', async () => {
+        renderPractice();
 
-      await turnOnAdvanced();
-      await openSettings();
+        await turnOnAdvanced();
+        await openSettings();
 
-      expect(screen.getByRole('checkbox', { name: 'Audio' })).toBeEnabled();
-      expect(screen.getByRole('heading', { name: 'Say this word' })).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled();
+        expect(screen.getByRole('checkbox', { name: 'Audio' })).toBeEnabled();
+        expect(screen.getByRole('heading', { name: 'Say this word' })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled();
+      });
     });
 
-    describe('given the learner says the word', () => {
-      it('shows what was heard and scores it after pressing Next', async () => {
+    describe('given the learner says the word and presses Next', () => {
+      it('shows what was heard and scores it', async () => {
         renderPractice();
         await turnOnAdvanced();
         const { thai } = getCorrectAnswer();

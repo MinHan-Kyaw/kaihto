@@ -128,10 +128,12 @@ describe('vowels', () => {
     vowels.forEach((vowel) => expect(vowel.sound, vowel.id).toMatch(/^[a-z]+$/));
   });
 
-  it('gives every vowel a Burmese pronunciation unless it is pending', () => {
-    vowels
-      .filter((vowel) => !PENDING_BURMESE_PRONUNCIATION.includes(vowel.id))
-      .forEach((vowel) => expect(vowel.pronunciation, vowel.id).toMatch(MYANMAR_SCRIPT));
+  describe('given the Burmese pronunciation is not pending', () => {
+    it('gives every vowel one in Burmese script', () => {
+      vowels
+        .filter((vowel) => !PENDING_BURMESE_PRONUNCIATION.includes(vowel.id))
+        .forEach((vowel) => expect(vowel.pronunciation, vowel.id).toMatch(MYANMAR_SCRIPT));
+    });
   });
 
   it('keeps the pending Burmese pronunciation list up to date', () => {
