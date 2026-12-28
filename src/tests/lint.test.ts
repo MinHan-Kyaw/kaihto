@@ -26,6 +26,12 @@ describe('lint rules', { timeout: 30_000 }, () => {
       "import { getButtonClassName, type ButtonVariant } from './className';\n\nexport const variant: ButtonVariant = 'primary';\nexport const name = getButtonClassName(variant);",
       "import { getButtonClassName } from './className';\nimport type { ButtonVariant } from './className';\n\nexport const variant: ButtonVariant = 'primary';\nexport const name = getButtonClassName(variant);",
     ],
+    [
+      'no-restricted-syntax',
+      'src/screens/Tones/FinalSounds.tsx',
+      'export const Card = ({ className }: { className: string }) => <li className={`px-3 ${className}`} />;',
+      "import { classNames } from '../../helpers/classNames';\n\nexport const Card = ({ className }: { className: string }) => <li className={classNames('px-3', className)} />;",
+    ],
   ])('%s reports the old form and accepts the new one', async (ruleId, filePath, bad, good) => {
     expect(await getRuleIds(bad, filePath)).toEqual([ruleId]);
     expect(await getRuleIds(good, filePath)).toEqual([]);
