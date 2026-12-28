@@ -33,7 +33,7 @@ const FinalName = ({ sound, pronunciation }: Pick<FinalSound, 'sound' | 'pronunc
           </span>{' '}
         </>
       )}
-      <span className="font-bold text-ink-muted" lang="en">
+      <span className="font-bold text-ink-muted" lang="th-Latn">
         {sound}
       </span>
     </>

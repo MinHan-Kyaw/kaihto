@@ -77,7 +77,7 @@ const VowelTable = ({ vowels, consonantClasses, tones, labelledBy, onPlayAudio }
               <span className="block font-thai text-2xl font-medium" lang="th">
                 {combineVowel(exampleConsonant, vowel)}
               </span>{' '}
-              <span className="text-sm font-bold text-ink-muted">
+              <span className="text-sm font-bold text-ink-muted" lang="th-Latn">
                 {exampleSound}
                 {vowel.sound}
               </span>

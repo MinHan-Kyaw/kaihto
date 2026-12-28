@@ -86,6 +86,12 @@ describe('lint rules', { timeout: 30_000 }, () => {
       'export const MARKS = /[่-๋]/;',
       'export const MARKS = /[\\u0E48-\\u0E4B]/;',
     ],
+    [
+      'no-restricted-syntax',
+      'src/components/VowelCard/index.tsx',
+      'export const Sound = () => <span lang="en">{vowel.sound}</span>;',
+      'export const Sound = () => <span lang="th-Latn">{vowel.sound}</span>;',
+    ],
   ])('%s reports the old form and accepts the new one', async (ruleId, filePath, bad, good) => {
     expect(await getRuleIds(bad, filePath)).toEqual([ruleId]);
     expect(await getRuleIds(good, filePath)).toEqual([]);

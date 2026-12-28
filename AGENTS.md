@@ -95,7 +95,8 @@ public/
 - Learning content lives in `src/data/*.json`. **Never hardcode learning content in components.**
 - Languages: English is the default; Burmese pages live under `/my`. In English, words show `meaningEn` and
   `pronunciationEn` (a romanized letter name, `gor gai`) instead of the Burmese `meaning` and `pronunciation`, and vowels
-  show only their English `sound`. Every word needs both English fields (`src/data/consonants.test.ts` checks).
+  show only their English `sound`, marked `lang="th-Latn"` like every romanized Thai text. Every word needs
+  both English fields (`src/data/consonants.test.ts` checks).
 - Consonant IDs are the character (`"ก"`); word IDs are `"<consonant>-<word>"` (`"ก-ไก่"`). IDs are stable: they are
   React keys and practice-engine references. Don't rename them.
 - Consonant cards show the letter (`ก`) and the word (`ไก่`) on separate rows; practice answers and feedback show the letter

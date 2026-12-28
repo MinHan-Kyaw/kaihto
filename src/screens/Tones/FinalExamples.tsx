@@ -186,10 +186,10 @@ const VowelCard = ({ vowel: vowelId, examples, note, noteEn, form }: FinalExampl
             <span className="font-burmese" lang="my">
               {vowel.pronunciation}
             </span>{' '}
-            <span lang="en">({vowel.sound})</span>
+            <span lang="th-Latn">({vowel.sound})</span>
           </span>
         ) : (
-          <span lang="en">{vowel.sound}</span>
+          <span lang="th-Latn">{vowel.sound}</span>
         )}
         {form && (
           <>

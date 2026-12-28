@@ -38,7 +38,11 @@ const VowelCard = ({ vowel, size = 'default', showVowel = true, showSound = true
       >
         {getVowelLabel(vowel)}
       </h3>{' '}
-      {showSound && <span className={classNames('font-bold text-ink-muted', sizeClassNames.text)}>{vowel.sound}</span>}{' '}
+      {showSound && (
+        <span className={classNames('font-bold text-ink-muted', sizeClassNames.text)} lang="th-Latn">
+          {vowel.sound}
+        </span>
+      )}{' '}
       {/* The pronunciation is Burmese script, so English readers get the English sound only. */}
       {showPronunciation && lang === 'my' && (
         <span className={classNames('font-burmese text-brand', sizeClassNames.text)} lang="my">
