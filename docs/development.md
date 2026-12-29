@@ -44,7 +44,7 @@ Project conventions, enforced by `eslint.config.js`, `.prettierrc.json` and `.st
 - `clearMocks` and `unstubGlobals` are enabled, so mocks reset between tests.
 - Components expose visual state as `data-*` attributes (`data-variant`, `data-status`); assert on those, not on
   utility classes (`sr-only` and `font-burmese` are the only exceptions).
-- Shared fixtures live in `src/tests/fixtures.ts`.
+- Shared fixtures live in `src/tests/fixtures.tsx`.
 - Coverage: `npm run test:coverage` (V8).
 
 ## Type checking
