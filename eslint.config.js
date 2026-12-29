@@ -28,6 +28,10 @@ const RESTRICTED_SYNTAX = [
       "JSXElement:not(:has(> JSXOpeningElement:has(JSXAttribute[name.name='lang'] MemberExpression[property.name='pronunciationLang']))) > JSXExpressionContainer > CallExpression[callee.name='getPronunciation']",
     message: 'Set lang to the pronunciationLang of getContentText: romanized Thai is th-Latn.',
   },
+  {
+    selector: "CallExpression[callee.property.name='toHaveClass'] > .arguments:not([value=/^(sr-only|font-burmese)$/])",
+    message: 'Assert on a data-* attribute; only sr-only and font-burmese may be asserted as classes.',
+  },
 ];
 
 export default defineConfig(

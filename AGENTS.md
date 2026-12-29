@@ -67,7 +67,8 @@ public/
   `bg-green-600` generate nothing. Add a token to `@theme` instead of hardcoding a colour.
 - Keep class lists readable: Prettier sorts them (`prettier-plugin-tailwindcss`). For conditional classes use the
   `classNames` helper and map states to class strings (see `AnswerOption`), and expose state for tests with `data-*`
-  attributes rather than asserting on utility classes.
+  attributes rather than asserting on utility classes. Only `sr-only` and `font-burmese` may be asserted with
+  `toHaveClass`: they say who gets the text and in which script.
 - Use `sr-only` for screen-reader-only text.
 - **Never hard-code UI text.** Every label, prompt, heading and `aria-label` comes from `t('key')`
   (`const { lang, t } = useTranslation()` from `src/i18n`). Add the key to **both** `src/i18n/en.yml` and
