@@ -74,12 +74,14 @@ describe('CollapsibleSection', () => {
     expect(screen.getByRole('button', { name: /^Chapter 5/ })).toHaveAttribute('aria-controls', content?.id);
   });
 
-  it('calls onToggle when the heading button is pressed', async () => {
-    const onToggle = vi.fn();
-    renderSection({ onToggle });
+  describe('given the heading button is pressed', () => {
+    it('calls onToggle', async () => {
+      const onToggle = vi.fn();
+      renderSection({ onToggle });
 
-    await userEvent.click(screen.getByRole('button', { name: /^Chapter 5/ }));
+      await userEvent.click(screen.getByRole('button', { name: /^Chapter 5/ }));
 
-    expect(onToggle).toHaveBeenCalledOnce();
+      expect(onToggle).toHaveBeenCalledTimes(1);
+    });
   });
 });

@@ -151,14 +151,16 @@ describe('Vowels', () => {
       expect(screen.queryByRole('button', { name: /Play Thai audio/ })).not.toBeInTheDocument();
     });
 
-    it('goes back to a group when its tab is chosen', async () => {
-      vi.stubGlobal('scrollTo', vi.fn());
-      renderVowels('/vowels/all');
+    describe('given a group tab is chosen', () => {
+      it('goes back to that group', async () => {
+        vi.stubGlobal('scrollTo', vi.fn());
+        renderVowels('/vowels/all');
 
-      await userEvent.click(screen.getByRole('button', { name: /^Short/ }));
+        await userEvent.click(screen.getByRole('button', { name: /^Short/ }));
 
-      expect(screen.getByRole('heading', { name: 'Short vowels' })).toBeInTheDocument();
-      expect(rowCount()).toBe(12);
+        expect(screen.getByRole('heading', { name: 'Short vowels' })).toBeInTheDocument();
+        expect(rowCount()).toBe(12);
+      });
     });
 
     it('hides the parts that are unticked, keeping at least one', async () => {

@@ -1,4 +1,5 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect } from 'react';
+import type { ReactNode } from 'react';
 import { useNavigate } from 'react-router';
 
 import AudioButton from '../../components/AudioButton';
@@ -19,6 +20,7 @@ import {
   vowels,
 } from '../../data';
 import { assetUrl } from '../../helpers/assetUrl';
+import { classNames } from '../../helpers/classNames';
 import { getContentText, getPronunciation } from '../../helpers/language';
 import { getMarkedTone } from '../../helpers/tones';
 import { findSyllable, getSyllable, getSyllableTone } from '../../helpers/vowels';
@@ -39,14 +41,14 @@ const TAB_PATHS: Record<TonesTabId, string> = {
 };
 
 // Labels are translation keys.
-const tabs: { id: TonesTabId; label: string }[] = [
+const TABS: { id: TonesTabId; label: string }[] = [
   { id: 'tones', label: 'tonesPage.tonesTab' },
   { id: 'marks', label: 'tonesPage.marksTab' },
   { id: 'finals', label: 'tonesPage.finalsTab' },
   { id: 'examples', label: 'tonesPage.examplesTab' },
 ];
 
-const tabCounts: Record<TonesTabId, number> = {
+const TAB_COUNTS: Record<TonesTabId, number> = {
   tones: tones.length,
   marks: toneMarks.length,
   finals: finalSounds.finals.length,
@@ -73,7 +75,7 @@ interface MarkedSyllable {
 
 // The source's chart: กา with no mark and with each of the four marks. Its consonant is middle class, which takes all
 // four marks, so the five syllables have the five tones.
-const { consonant: exampleConsonant, vowel: exampleVowel } = findSyllable(
+const { consonant: EXAMPLE_CONSONANT, vowel: EXAMPLE_VOWEL } = findSyllable(
   guide.toneMarks.unmarked.example,
   consonants,
   vowels
@@ -82,18 +84,18 @@ const { consonant: exampleConsonant, vowel: exampleVowel } = findSyllable(
   vowel: Vowel;
 };
 
-const markedSyllables: MarkedSyllable[] = [
+const MARKED_SYLLABLES: MarkedSyllable[] = [
   {
     id: 'none',
     ...guide.toneMarks.unmarked,
-    tone: toneById[getSyllableTone(exampleConsonant, exampleVowel)],
+    tone: toneById[getSyllableTone(EXAMPLE_CONSONANT, EXAMPLE_VOWEL)],
   },
   ...toneMarks.map((mark) => ({
     id: mark.mark,
     mark,
     example: mark.example,
     audio: mark.audio,
-    tone: toneById[getMarkedTone(exampleConsonant.class, mark.mark) as ToneId],
+    tone: toneById[getMarkedTone(EXAMPLE_CONSONANT.class, mark.mark) as ToneId],
   })),
 ];
 
@@ -220,7 +222,7 @@ const FourMarks = () => {
         <p className="mt-1 text-ink-muted">{t('tonesPage.fourMarksIntro')}</p>
         {/* A row per syllable on phones and tablets; the source's five columns, stacked, on wide screens. */}
         <ul className="mt-4 grid gap-2 lg:grid-cols-5" role="list" aria-label={t('tonesPage.markedSyllables')}>
-          {markedSyllables.map(({ id, mark, example, audio, tone }) => (
+          {MARKED_SYLLABLES.map(({ id, mark, example, audio, tone }) => (
             <li
               key={id}
               className="flex items-center gap-3 rounded-2xl border-2 border-line px-3 py-2 shadow-edge lg:flex-col lg:gap-2 lg:py-4 lg:text-center"
@@ -240,7 +242,7 @@ const FourMarks = () => {
                     <span className="font-thai font-medium" lang="th">
                       {mark.thaiName}
                     </span>{' '}
-                    <span className={`text-sm text-ink-muted ${contentText.font}`} lang={contentText.lang}>
+                    <span className={classNames('text-sm text-ink-muted', contentText.font)} lang={contentText.pronunciationLang}>
                       {getPronunciation(mark, lang)}
                     </span>
                   </>
@@ -329,8 +331,8 @@ const Tones = ({ tab: selectedTabId = 'tones' }: TonesProps) => {
 
       <div className="sticky top-header z-5 -mx-4 -mt-2 bg-surface px-4 py-2">
         <ClassTabs
-          items={tabs.map(({ id, label }) => ({ id, label: t(label) }))}
-          counts={tabCounts}
+          items={TABS.map(({ id, label }) => ({ id, label: t(label) }))}
+          counts={TAB_COUNTS}
           selectedId={selectedTabId}
           label={t('tonesPage.tabs')}
           countLabel={{

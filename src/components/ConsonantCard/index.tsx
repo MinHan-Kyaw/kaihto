@@ -51,7 +51,7 @@ const SIZE_CLASS_NAMES: Record<
     word: 'text-lg',
     meaning: 'text-sm',
     pronunciation: 'block text-xs',
-    content: 'leading-[1.5]',
+    content: 'leading-normal',
     audio: 'mt-1',
   },
 };
@@ -67,7 +67,7 @@ const ConsonantCard = ({
   showPronunciation = true,
 }: ConsonantCardProps) => {
   const { lang, t } = useTranslation();
-  const content = getContentText(lang);
+  const contentText = getContentText(lang);
   const headingId = `consonant-${consonant.id}`;
   const sizeClassNames = SIZE_CLASS_NAMES[size];
 
@@ -96,7 +96,7 @@ const ConsonantCard = ({
                   className={classNames('aspect-square object-contain drop-shadow-picture', sizeClassNames.picture)}
                   src={assetUrl(word.image)}
                   alt={getMeaning(word, lang)}
-                  lang={content.lang}
+                  lang={contentText.lang}
                 />
               ) : (
                 <div
@@ -115,13 +115,16 @@ const ConsonantCard = ({
               </p>
             )}
             {(showMeaning || showPronunciation) && (
-              <p className={classNames(content.font, sizeClassNames.content)} lang={content.lang}>
+              <p className={classNames(contentText.font, sizeClassNames.content)} lang={contentText.lang}>
                 {showMeaning && (
                   <span className={classNames('font-bold text-brand', sizeClassNames.meaning)}>{getMeaning(word, lang)}</span>
                 )}
                 {showMeaning && showPronunciation && ' '}
                 {showPronunciation && (
-                  <span className={classNames('text-ink-muted', sizeClassNames.pronunciation)}>
+                  <span
+                    className={classNames('text-ink-muted', sizeClassNames.pronunciation)}
+                    lang={contentText.pronunciationLang}
+                  >
                     ({getPronunciation(word, lang)})
                   </span>
                 )}

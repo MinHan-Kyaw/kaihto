@@ -61,7 +61,7 @@ describe('audio service', () => {
   });
 
   describe('given nothing is playing', () => {
-    it('does nothing when stopped', () => {
+    it('ignores a stop', () => {
       expect(() => stopAudio()).not.toThrow();
     });
   });

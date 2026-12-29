@@ -121,14 +121,16 @@ describe('Consonants', () => {
       expect(screen.queryByRole('button', { name: /Play Thai audio/ })).not.toBeInTheDocument();
     });
 
-    it('goes back to a class when its tab is chosen', async () => {
-      vi.stubGlobal('scrollTo', vi.fn());
-      renderConsonants('/consonants/all');
+    describe('given a class tab is chosen', () => {
+      it('goes back to that class', async () => {
+        vi.stubGlobal('scrollTo', vi.fn());
+        renderConsonants('/consonants/all');
 
-      await userEvent.click(screen.getByRole('button', { name: /^Middle/ }));
+        await userEvent.click(screen.getByRole('button', { name: /^Middle/ }));
 
-      expect(screen.getByRole('heading', { level: 2, name: 'Middle Class' })).toBeInTheDocument();
-      expect(getCards()).toHaveLength(9);
+        expect(screen.getByRole('heading', { level: 2, name: 'Middle Class' })).toBeInTheDocument();
+        expect(getCards()).toHaveLength(9);
+      });
     });
 
     it('hides the parts that are unticked, keeping at least one', async () => {

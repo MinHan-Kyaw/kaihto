@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactElement, ReactNode } from 'react';
 
 import { LanguageContext } from '../i18n';
 import type { AnswerMode, PracticeQuestion, VocabularyItem } from '../types/learning';
@@ -62,4 +62,4 @@ export const buildQuestion = (answerIndex = 0, mode: AnswerMode = 'select'): Pra
 };
 
 // Renders in Burmese, the app's default; without it components read English (see src/i18n).
-export const inBurmese = (ui: ReactNode) => <LanguageContext value="my">{ui}</LanguageContext>;
+export const inBurmese = (ui: ReactNode): ReactElement => <LanguageContext value="my">{ui}</LanguageContext>;

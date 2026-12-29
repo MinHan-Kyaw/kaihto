@@ -1,6 +1,7 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import { defineConfig, type Plugin } from 'vitest/config';
+import { defineConfig } from 'vitest/config';
+import type { Plugin } from 'vitest/config';
 import { parse } from 'yaml';
 
 // Turns translation files (src/i18n/*.yml) into JSON modules at build time, so the app ships no YAML parser.

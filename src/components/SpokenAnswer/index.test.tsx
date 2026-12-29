@@ -3,7 +3,8 @@ import userEvent from '@testing-library/user-event';
 
 import { buildVocabularyItem } from '../../tests/fixtures';
 
-import SpokenAnswer, { type SpeechStatus } from '.';
+import SpokenAnswer from '.';
+import type { SpeechStatus } from '.';
 
 const renderSpokenAnswer = (
   overrides: Partial<{ transcript: string; status: SpeechStatus; answered: boolean; result: 'correct' | 'incorrect' | null }> = {}
@@ -26,12 +27,14 @@ const renderSpokenAnswer = (
 };
 
 describe('SpokenAnswer', () => {
-  it('starts listening when the microphone is pressed', async () => {
-    const { onListen } = renderSpokenAnswer();
+  describe('given the microphone is pressed', () => {
+    it('starts listening', async () => {
+      const { onListen } = renderSpokenAnswer();
 
-    await userEvent.click(screen.getByRole('button', { name: 'Speak your answer' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Speak your answer' }));
 
-    expect(onListen).toHaveBeenCalledTimes(1);
+      expect(onListen).toHaveBeenCalledTimes(1);
+    });
   });
 
   it('lets the learner skip speaking', async () => {

@@ -18,7 +18,7 @@ describe('getPronunciation', () => {
 
 describe('getContentText', () => {
   it('marks Burmese content with its language and the Myanmar font', () => {
-    expect(getContentText('my')).toEqual({ lang: 'my', font: 'font-burmese' });
-    expect(getContentText('en')).toEqual({ lang: 'en', font: '' });
+    expect(getContentText('my')).toEqual({ lang: 'my', pronunciationLang: 'my', font: 'font-burmese' });
+    expect(getContentText('en')).toEqual({ lang: 'en', pronunciationLang: 'th-Latn', font: '' });
   });
 });

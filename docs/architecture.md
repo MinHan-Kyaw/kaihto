@@ -317,9 +317,10 @@ The app reads English or Burmese; English is the default, and the learner can sw
   UI text, keyed by their data id (`classes.middle.name`).
 - **Learning content** stays in `src/data`. In English, word cards and practice show `meaningEn` and `pronunciationEn`
   instead of the Burmese `meaning` and `pronunciation` (`getMeaning` / `getPronunciation` in `src/helpers/language.ts`),
-  and vowels show only their English `sound` (the Burmese pronunciation and its Card options entry are left out).
+  and vowels show only their English `sound`, marked `th-Latn` (the Burmese pronunciation and its Card options entry are left out).
 - **`lang` and fonts:** `<html lang>` is `my` or `en`, so UI text needs no `lang` of its own. Content that may be either
-  language takes `lang` and the Myanmar font from `getContentText(lang)`; Thai text keeps `lang="th"`.
+  language takes `lang` and the Myanmar font from `getContentText(lang)`. A pronunciation takes its `pronunciationLang`,
+  since in English it is romanized Thai (`th-Latn`). Thai text keeps `lang="th"`.
 - **Switch:** the header links to the same page in the other language (`EN` / `မြန်မာ`). It is a plain link, so
   switching reloads the app; that resets practice, as refreshing already does.
 - **Tests:** without a `LanguageContext` provider, components read English, so most tests need no wrapper; wrap with

@@ -42,7 +42,7 @@ src/
 ├── constants/    Shared constants (practice question/option counts)
 ├── services/     Side-effect wrappers (audio playback, feedback sounds, speech recognition, Thai speech synthesis, picture preloading, light/dark theme)
 ├── types/        Shared TypeScript types for learning data
-└── tests/        Test setup and shared fixtures
+└── tests/        Test setup, shared fixtures and the test for the project lint rules
 public/
 ├── images/words/ Vocabulary pictures (.svg, Fluent Emoji flat style); images/meanings/ for the Meanings page
 └── audio/words/  Thai audio (.m4a); audio/meanings/ for the Meanings page
@@ -67,7 +67,8 @@ public/
   `bg-green-600` generate nothing. Add a token to `@theme` instead of hardcoding a colour.
 - Keep class lists readable: Prettier sorts them (`prettier-plugin-tailwindcss`). For conditional classes use the
   `classNames` helper and map states to class strings (see `AnswerOption`), and expose state for tests with `data-*`
-  attributes rather than asserting on utility classes.
+  attributes rather than asserting on utility classes. Only `sr-only` and `font-burmese` may be asserted with
+  `toHaveClass`: they say who gets the text and in which script.
 - Use `sr-only` for screen-reader-only text.
 - **Never hard-code UI text.** Every label, prompt, heading and `aria-label` comes from `t('key')`
   (`const { lang, t } = useTranslation()` from `src/i18n`). Add the key to **both** `src/i18n/en.yml` and
@@ -78,10 +79,13 @@ public/
 
 - Components are presentational: they receive data and callbacks via props and never import `src/data` or services.
   They may read the language with `useTranslation()`.
+- A component used in more than one place, or with logic of its own, gets its own folder and test. A small part used once
+  may stay in the file of the component or screen that uses it.
 - Screens compose components, read data from `src/data`, hold state, and call services.
 - Every text node in Thai gets `lang="th"`. `<html lang>` is set to the page language (`my` or `en`), so UI text needs no
   `lang`. Learning content that switches language takes `lang` and the Myanmar font from `getContentText(lang)`
-  (`src/helpers/language.ts`); Burmese content that is always Burmese gets `lang="my"` and `font-burmese`.
+  (`src/helpers/language.ts`), and a pronunciation takes its `pronunciationLang`: romanized Thai is `th-Latn`, not `en`.
+  Burmese content that is always Burmese gets `lang="my"` and `font-burmese`.
 - Thai text uses `font-thai` (Sarabun, a looped font chosen because its letters, including ฃ and ฅ, match the macOS
   Thonburi style) at `font-normal`/`font-medium`. Heavier weights fill in the loops that learners rely on to tell letters
   apart (e.g. ด/ค). Its Latin subset is loaded too, so dashes and brackets inside Thai text match. Sarabun has no dotted
@@ -93,7 +97,8 @@ public/
 - Learning content lives in `src/data/*.json`. **Never hardcode learning content in components.**
 - Languages: English is the default; Burmese pages live under `/my`. In English, words show `meaningEn` and
   `pronunciationEn` (a romanized letter name, `gor gai`) instead of the Burmese `meaning` and `pronunciation`, and vowels
-  show only their English `sound`. Every word needs both English fields (`src/data/consonants.test.ts` checks).
+  show only their English `sound`, marked `lang="th-Latn"` like every romanized Thai text. Every word needs
+  both English fields (`src/data/consonants.test.ts` checks).
 - Consonant IDs are the character (`"ก"`); word IDs are `"<consonant>-<word>"` (`"ก-ไก่"`). IDs are stable: they are
   React keys and practice-engine references. Don't rename them.
 - Consonant cards show the letter (`ก`) and the word (`ไก่`) on separate rows; practice answers and feedback show the letter

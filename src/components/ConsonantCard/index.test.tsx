@@ -49,14 +49,16 @@ describe('ConsonantCard', () => {
     });
   });
 
-  it('plays the word audio when the audio button is pressed', async () => {
-    const onPlayAudio = vi.fn();
-    const consonant = buildConsonant();
-    render(<ConsonantCard consonant={consonant} onPlayAudio={onPlayAudio} />);
+  describe('given the audio button is pressed', () => {
+    it('plays the word audio', async () => {
+      const onPlayAudio = vi.fn();
+      const consonant = buildConsonant();
+      render(<ConsonantCard consonant={consonant} onPlayAudio={onPlayAudio} />);
 
-    await userEvent.click(screen.getByRole('button', { name: 'Play Thai audio for ไก่' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Play Thai audio for ไก่' }));
 
-    expect(onPlayAudio).toHaveBeenCalledWith(consonant.words[0]);
+      expect(onPlayAudio).toHaveBeenCalledWith(consonant.words[0]);
+    });
   });
 
   it('uses the default size', () => {

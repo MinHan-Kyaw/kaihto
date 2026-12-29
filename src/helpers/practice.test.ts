@@ -11,8 +11,8 @@ import {
   isAnswerCorrect,
   isPracticeComplete,
   practiceReducer,
-  type PracticeState,
 } from './practice';
+import type { PracticeState } from './practice';
 
 const buildLargeVocabulary = (size: number): VocabularyItem[] =>
   Array.from({ length: size }, (_, index) =>

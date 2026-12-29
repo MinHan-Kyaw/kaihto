@@ -43,7 +43,7 @@ Project conventions, enforced by `eslint.config.js`, `.prettierrc.json` and `.st
 - Vitest + jsdom + React Testing Library; `@testing-library/jest-dom` matchers are loaded in `src/tests/setup.ts`.
 - `clearMocks` and `unstubGlobals` are enabled, so mocks reset between tests.
 - Components expose visual state as `data-*` attributes (`data-variant`, `data-status`); assert on those, not on
-  utility classes.
+  utility classes (`sr-only` and `font-burmese` are the only exceptions).
 - Shared fixtures live in `src/tests/fixtures.ts`.
 - Coverage: `npm run test:coverage` (V8).
 

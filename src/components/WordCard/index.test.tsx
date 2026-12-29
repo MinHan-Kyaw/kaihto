@@ -29,13 +29,15 @@ describe('WordCard', () => {
     expect(screen.getByRole('article')).toHaveAttribute('data-size', 'default');
   });
 
-  it('plays the word audio when the audio button is pressed', async () => {
-    const onPlayAudio = vi.fn();
-    render(<WordCard word={word} onPlayAudio={onPlayAudio} />);
+  describe('given the audio button is pressed', () => {
+    it('plays the word audio', async () => {
+      const onPlayAudio = vi.fn();
+      render(<WordCard word={word} onPlayAudio={onPlayAudio} />);
 
-    await userEvent.click(screen.getByRole('button', { name: 'Play Thai audio for หู' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Play Thai audio for หู' }));
 
-    expect(onPlayAudio).toHaveBeenCalledWith(word);
+      expect(onPlayAudio).toHaveBeenCalledWith(word);
+    });
   });
 
   it('leaves out the pronunciation by default', () => {

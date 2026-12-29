@@ -33,21 +33,23 @@ const openGroups2And3 = async () => {
 };
 
 describe('Meanings', () => {
-  it('shows every word with its picture, meaning and audio in the source order once all chapters are open', async () => {
-    renderMeanings();
+  describe('given all chapters are open', () => {
+    it('shows every word with its picture, meaning and audio in the source order', async () => {
+      renderMeanings();
 
-    await toggleChapter(/^Chapter 5/);
-    await openGroups2And3();
-    await toggleChapter(/^Chapter 7/);
-    const cards = screen.getAllByRole('article');
+      await toggleChapter(/^Chapter 5/);
+      await openGroups2And3();
+      await toggleChapter(/^Chapter 7/);
+      const cards = screen.getAllByRole('article');
 
-    expect(cards.map((card) => card.getAttribute('aria-labelledby'))).toEqual(meanings.map((word) => `word-${word.id}`));
-    expect(screen.getByRole('button', { name: /^Pictures/ })).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getAllByRole('img')).toHaveLength(meanings.length);
-    expect(screen.getAllByRole('button', { name: /^Play Thai audio/ })).toHaveLength(meanings.length);
-    expect(cards[0]).toHaveTextContent('kettle');
-    expect(cards[0]).not.toHaveTextContent('(gaa)');
-    expect(within(cards[0] as HTMLElement).getByRole('img', { name: 'kettle' })).toBeInTheDocument();
+      expect(cards.map((card) => card.getAttribute('aria-labelledby'))).toEqual(meanings.map((word) => `word-${word.id}`));
+      expect(screen.getByRole('button', { name: /^Pictures/ })).toHaveAttribute('aria-pressed', 'true');
+      expect(screen.getAllByRole('img')).toHaveLength(meanings.length);
+      expect(screen.getAllByRole('button', { name: /^Play Thai audio/ })).toHaveLength(meanings.length);
+      expect(cards[0]).toHaveTextContent('kettle');
+      expect(cards[0]).not.toHaveTextContent('(gaa)');
+      expect(within(cards[0] as HTMLElement).getByRole('img', { name: 'kettle' })).toBeInTheDocument();
+    });
   });
 
   it('shows the words under their chapter headings', () => {
@@ -91,7 +93,7 @@ describe('Meanings', () => {
   });
 
   describe('given the consonant groups of chapter 5', () => {
-    it('opens and closes each group on its own, and keeps them when switching tabs', async () => {
+    it('opens and closes each group on its own, and keeps them across tabs', async () => {
       vi.stubGlobal('scrollTo', vi.fn());
       renderMeanings();
 
@@ -136,7 +138,7 @@ describe('Meanings', () => {
       expect(screen.getAllByRole('article')).toHaveLength(20);
     });
 
-    it('keeps each chapter open or closed when switching tabs', async () => {
+    it('keeps each chapter open or closed across tabs', async () => {
       vi.stubGlobal('scrollTo', vi.fn());
       renderMeanings();
 
@@ -212,22 +214,26 @@ describe('Meanings', () => {
       });
     });
 
-    it('hides the pronunciation when Pronunciation is unticked', async () => {
-      renderMeanings('/meanings/text');
+    describe('given Pronunciation is unticked', () => {
+      it('hides the pronunciation', async () => {
+        renderMeanings('/meanings/text');
 
-      await userEvent.click(screen.getByRole('button', { name: 'Card options' }));
-      await userEvent.click(screen.getByRole('checkbox', { name: 'Pronunciation' }));
+        await userEvent.click(screen.getByRole('button', { name: 'Card options' }));
+        await userEvent.click(screen.getByRole('checkbox', { name: 'Pronunciation' }));
 
-      expect(screen.getByRole('article', { name: 'มือ' })).not.toHaveTextContent('(mue)');
+        expect(screen.getByRole('article', { name: 'มือ' })).not.toHaveTextContent('(mue)');
+      });
     });
 
-    it('hides the tones when Tone is unticked', async () => {
-      renderMeanings('/meanings/text');
+    describe('given Tone is unticked', () => {
+      it('hides the tones', async () => {
+        renderMeanings('/meanings/text');
 
-      await userEvent.click(screen.getByRole('button', { name: 'Card options' }));
-      await userEvent.click(screen.getByRole('checkbox', { name: 'Tone' }));
+        await userEvent.click(screen.getByRole('button', { name: 'Card options' }));
+        await userEvent.click(screen.getByRole('checkbox', { name: 'Tone' }));
 
-      expect(screen.getByRole('article', { name: 'ภูเขา' })).not.toHaveTextContent('Rising');
+        expect(screen.getByRole('article', { name: 'ภูเขา' })).not.toHaveTextContent('Rising');
+      });
     });
 
     it('hides the parts that are unticked, keeping at least one', async () => {
