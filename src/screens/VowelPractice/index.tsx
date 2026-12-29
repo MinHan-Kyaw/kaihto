@@ -144,7 +144,7 @@ const VowelPractice = () => {
   });
 
   return (
-    <div className="mx-auto flex max-w-[42rem] flex-col">
+    <div className="mx-auto flex max-w-2xl flex-col">
       <h1 className="sr-only">{t('vowelPractice.title')}</h1>
       <BackLink to="/practice">{t('practice.title')}</BackLink>
       <CheckboxChips

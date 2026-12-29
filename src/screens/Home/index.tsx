@@ -14,7 +14,7 @@ const Home = () => {
   const { t } = useTranslation();
 
   return (
-    <section className="mx-auto mt-6 flex max-w-[30rem] flex-col items-center gap-6 text-center" aria-labelledby="home-title">
+    <section className="mx-auto mt-6 flex max-w-120 flex-col items-center gap-6 text-center" aria-labelledby="home-title">
       <ul className="flex gap-3" aria-hidden="true">
         {HERO_LETTERS.map(({ letter, tilt }) => (
           <li
