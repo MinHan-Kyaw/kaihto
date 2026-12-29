@@ -56,6 +56,12 @@ describe('lint rules', { timeout: 30_000 }, () => {
       "const cardClassName = 'border-2';\n\nexport const Card = () => <li className={cardClassName} />;",
       "const CARD_CLASS_NAME = 'border-2';\n\nexport const Card = () => <li className={CARD_CLASS_NAME} />;",
     ],
+    [
+      'no-restricted-syntax',
+      'src/screens/Home/index.tsx',
+      'export const Classes = () => <ul className="grid" />;',
+      'export const Classes = () => <ul className="grid" role="list" />;',
+    ],
   ])('%s reports the old form and accepts the new one', async (ruleId, filePath, bad, good) => {
     expect(await getRuleIds(bad, filePath)).toEqual([ruleId]);
     expect(await getRuleIds(good, filePath)).toEqual([]);
