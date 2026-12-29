@@ -8,7 +8,7 @@ import type { FinalExample, FinalExampleMark, FinalExampleVowel, Vowel, VowelFor
 // Every example puts the vowel on ก, as the owner's table does ("กะ + น = กัน").
 const EXAMPLE_CONSONANT = 'ก';
 
-const THAI_RUN = /([฀-๿]+)/;
+const THAI_RUN = /([\u0E00-\u0E7F]+)/;
 
 const VOWEL_BY_ID = Object.fromEntries(vowels.map((vowel) => [vowel.id, vowel])) as Record<string, Vowel>;
 const MARK_BY_CHARACTER = Object.fromEntries(finalExamples.marks.map((mark) => [mark.mark, mark])) as Record<

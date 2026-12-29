@@ -32,6 +32,10 @@ const RESTRICTED_SYNTAX = [
     selector: "CallExpression[callee.property.name='toHaveClass'] > .arguments:not([value=/^(sr-only|font-burmese)$/])",
     message: 'Assert on a data-* attribute; only sr-only and font-burmese may be asserted as classes.',
   },
+  {
+    selector: 'Literal[regex.pattern=/\\[[^\\]]*[\\u0E00\\u0E31\\u0E34-\\u0E3A\\u0E47-\\u0E4E\\u0E7F]/]',
+    message: 'Write Thai marks in a character class as \\u escapes; on their own they are hard to read.',
+  },
 ];
 
 export default defineConfig(

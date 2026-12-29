@@ -26,7 +26,7 @@ const INK_HEIGHTS: Record<string, number> = {
 };
 
 // A tone mark stacked on a vowel above the consonant, as in กี่.
-const STACKED_MARKS = /[ัิ-ื][่-๋]/;
+const STACKED_MARKS = /[\u0E31\u0E34-\u0E37][\u0E48-\u0E4B]/;
 const STACKED_INK_HEIGHT = 1.26;
 
 export const getThaiInkHeight = (thai: string): number =>

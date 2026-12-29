@@ -80,6 +80,12 @@ describe('lint rules', { timeout: 30_000 }, () => {
       "it('calls onToggle', () => expect(onToggle).toHaveBeenCalledOnce());",
       "it('calls onToggle', () => expect(onToggle).toHaveBeenCalledTimes(1));",
     ],
+    [
+      'no-restricted-syntax',
+      'src/helpers/thaiInk.ts',
+      'export const MARKS = /[่-๋]/;',
+      'export const MARKS = /[\\u0E48-\\u0E4B]/;',
+    ],
   ])('%s reports the old form and accepts the new one', async (ruleId, filePath, bad, good) => {
     expect(await getRuleIds(bad, filePath)).toEqual([ruleId]);
     expect(await getRuleIds(good, filePath)).toEqual([]);
