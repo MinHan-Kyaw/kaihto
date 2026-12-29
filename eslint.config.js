@@ -56,6 +56,13 @@ export default defineConfig(
       ],
       // Safari/VoiceOver drops list semantics from lists styled with `list-style: none` unless role="list" is explicit.
       'jsx-a11y/no-redundant-roles': ['error', { ul: ['list'] }],
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: "JSXAttribute[name.name='className'] TemplateLiteral",
+          message: 'Join class names with the classNames helper.',
+        },
+      ],
       'react/jsx-boolean-value': ['error', 'never'],
       'react/self-closing-comp': 'error',
       'react/no-array-index-key': 'error',

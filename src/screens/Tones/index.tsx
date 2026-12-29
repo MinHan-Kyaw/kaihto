@@ -20,6 +20,7 @@ import {
   vowels,
 } from '../../data';
 import { assetUrl } from '../../helpers/assetUrl';
+import { classNames } from '../../helpers/classNames';
 import { getContentText, getPronunciation } from '../../helpers/language';
 import { getMarkedTone } from '../../helpers/tones';
 import { findSyllable, getSyllable, getSyllableTone } from '../../helpers/vowels';
@@ -241,7 +242,7 @@ const FourMarks = () => {
                     <span className="font-thai font-medium" lang="th">
                       {mark.thaiName}
                     </span>{' '}
-                    <span className={`text-sm text-ink-muted ${contentText.font}`} lang={contentText.lang}>
+                    <span className={classNames('text-sm text-ink-muted', contentText.font)} lang={contentText.lang}>
                       {getPronunciation(mark, lang)}
                     </span>
                   </>

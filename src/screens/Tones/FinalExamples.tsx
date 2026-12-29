@@ -121,7 +121,7 @@ const ExampleRow = ({
 
   return (
     <li
-      className={`col-span-4 grid grid-cols-subgrid items-baseline ${mark ? 'pt-8 pb-0.5' : 'py-0.5'}`}
+      className={classNames('col-span-4 grid grid-cols-subgrid items-baseline', mark ? 'pt-8 pb-0.5' : 'py-0.5')}
       data-unused={unused || undefined}
     >
       <span className="font-thai text-lg" lang="th">
@@ -129,7 +129,7 @@ const ExampleRow = ({
       </span>{' '}
       <span className="text-ink-muted">=</span>{' '}
       <span className="whitespace-nowrap">
-        <span className={`font-thai text-xl font-medium ${unused ? 'text-ink-muted' : 'text-brand'}`} lang="th">
+        <span className={classNames('font-thai text-xl font-medium', unused ? 'text-ink-muted' : 'text-brand')} lang="th">
           <ResultWord result={result} mark={mark} />
         </span>
         {starred && <span className="font-bold text-ink-muted">*</span>}
@@ -204,7 +204,7 @@ const VowelCard = ({ vowel: vowelId, examples, note, noteEn, form }: FinalExampl
         ))}
       </ul>
       {noteText && (
-        <p className={`mt-2 text-sm font-bold text-ink-muted ${contentText.font}`} lang={contentText.lang}>
+        <p className={classNames('mt-2 text-sm font-bold text-ink-muted', contentText.font)} lang={contentText.lang}>
           <MixedText text={noteText} />
         </p>
       )}
