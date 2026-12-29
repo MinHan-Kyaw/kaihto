@@ -18,12 +18,12 @@ type MeaningsTabId = 'pictures' | 'text';
 const TAB_PATHS: Record<MeaningsTabId, string> = { pictures: '/meanings', text: '/meanings/text' };
 
 // Labels are translation keys.
-const tabs: { id: MeaningsTabId; label: string }[] = [
+const TABS: { id: MeaningsTabId; label: string }[] = [
   { id: 'pictures', label: 'meanings.pictures' },
   { id: 'text', label: 'meanings.text' },
 ];
 
-const tabCounts: Record<MeaningsTabId, number> = { pictures: meanings.length, text: meanings.length };
+const TAB_COUNTS: Record<MeaningsTabId, number> = { pictures: meanings.length, text: meanings.length };
 
 const CARD_PARTS = [
   { id: 'thai', label: 'cards.thai' },
@@ -42,7 +42,7 @@ const getWordTones = ({ syllables }: MeaningWord) =>
     return tone && syllable ? [{ syllable, tone: toneById[tone] }] : [];
   });
 
-const wordTones = new Map(meanings.map((word) => [word.id, getWordTones(word)]));
+const WORD_TONES = new Map(meanings.map((word) => [word.id, getWordTones(word)]));
 
 // A titled section's id, e.g. chapter 5's "Gp 2 + Vowels + Tone Mark" → "meanings-chapter-5-gp-2-vowels-tone-mark".
 const getSectionId = (chapter: number, title: string) =>
@@ -124,7 +124,7 @@ const Meanings = ({ showText = false }: MeaningsProps) => {
               showThai={shownParts.thai}
               showMeaning={shownParts.meaning}
               showPronunciation={shownParts.pronunciation}
-              tones={shownParts.tone ? wordTones.get(word.id) : undefined}
+              tones={shownParts.tone ? WORD_TONES.get(word.id) : undefined}
             />
           </li>
         ))}
@@ -154,8 +154,8 @@ const Meanings = ({ showText = false }: MeaningsProps) => {
       <div className="sticky top-header z-5 -mx-4 -mt-2 flex items-center gap-1 bg-surface px-4 py-2">
         <div className="min-w-0 flex-1">
           <ClassTabs
-            items={tabs.map(({ id, label }) => ({ id, label: t(label) }))}
-            counts={tabCounts}
+            items={TABS.map(({ id, label }) => ({ id, label: t(label) }))}
+            counts={TAB_COUNTS}
             selectedId={selectedTabId}
             label={t('meanings.tabs')}
             countLabel={t('meanings.count')}

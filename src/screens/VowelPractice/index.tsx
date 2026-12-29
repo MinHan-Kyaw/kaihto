@@ -22,8 +22,8 @@ import type { Vowel, VowelGroupId, VowelQuestion as VowelQuestionType } from '..
 
 type GroupSelection = Partial<Record<VowelGroupId, boolean>>;
 
-const practiceGroups = vowelGroups.filter((group) => vowels.some((vowel) => vowel.group === group.id && isCombinable(vowel)));
-const ALL_GROUPS: GroupSelection = Object.fromEntries(practiceGroups.map((group) => [group.id, true]));
+const PRACTICE_GROUPS = vowelGroups.filter((group) => vowels.some((vowel) => vowel.group === group.id && isCombinable(vowel)));
+const ALL_GROUPS: GroupSelection = Object.fromEntries(PRACTICE_GROUPS.map((group) => [group.id, true]));
 
 const buildQuestions = (groups: GroupSelection) =>
   generateVowelQuestions(
@@ -149,7 +149,7 @@ const VowelPractice = () => {
       <BackLink to="/practice">{t('practice.title')}</BackLink>
       <CheckboxChips
         legend={t('vowelPractice.groups')}
-        options={practiceGroups.map((group) => ({
+        options={PRACTICE_GROUPS.map((group) => ({
           id: group.id,
           checked: Boolean(groups[group.id]),
           label: (

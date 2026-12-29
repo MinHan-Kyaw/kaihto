@@ -16,25 +16,25 @@ const DEFAULT_GROUP_ID: VowelGroupId = 'short';
 
 const isVowelGroupId = (value: string | null): value is VowelGroupId => vowelGroups.some((group) => group.id === value);
 
-const counts = Object.fromEntries(
+const COUNTS = Object.fromEntries(
   vowelGroups.map((group) => [group.id, vowels.filter((vowel) => vowel.group === group.id).length])
 ) as Record<VowelGroupId, number>;
 
-const overviewGroups = vowelGroups
+const OVERVIEW_GROUPS = vowelGroups
   .filter((group) => group.id !== 'standalone')
   .map((group) => ({ ...group, vowels: vowels.filter((vowel) => vowel.group === group.id) }));
 
 type VowelTabId = VowelGroupId | 'all';
 
 // Labels are translation keys.
-const tabs: { id: VowelTabId; label: string }[] = [
+const TABS: { id: VowelTabId; label: string }[] = [
   ...vowelGroups.map((group) => ({ id: group.id, label: `vowelGroups.${group.id}.shortName` })),
   { id: 'all', label: 'common.all' },
 ];
 
-const tabCounts: Record<VowelTabId, number> = {
-  ...counts,
-  all: overviewGroups.reduce((total, overviewGroup) => total + overviewGroup.vowels.length, 0),
+const TAB_COUNTS: Record<VowelTabId, number> = {
+  ...COUNTS,
+  all: OVERVIEW_GROUPS.reduce((total, overviewGroup) => total + overviewGroup.vowels.length, 0),
 };
 
 // The pronunciation is Burmese script, so it is only offered in Burmese.
@@ -87,8 +87,8 @@ const Vowels = ({ showAll = false }: VowelsProps) => {
 
       <div className="sticky top-header z-5 -mx-4 -mt-2 bg-surface px-4 py-2">
         <ClassTabs
-          items={tabs.map(({ id, label }) => ({ id, label: t(label) }))}
-          counts={tabCounts}
+          items={TABS.map(({ id, label }) => ({ id, label: t(label) }))}
+          counts={TAB_COUNTS}
           selectedId={selectedTabId}
           label={t('vowels.tabs')}
           countLabel={t('vowels.count')}
@@ -110,7 +110,7 @@ const Vowels = ({ showAll = false }: VowelsProps) => {
             />
           </div>
           <div className="grid gap-4 sm:grid-cols-3">
-            {overviewGroups.map((overviewGroup) => (
+            {OVERVIEW_GROUPS.map((overviewGroup) => (
               <section key={overviewGroup.id} aria-labelledby={`vowel-group-${overviewGroup.id}`}>
                 <h2 id={`vowel-group-${overviewGroup.id}`} className="mb-2 text-center text-lg font-bold">
                   {t(`vowelGroups.${overviewGroup.id}.name`)}
