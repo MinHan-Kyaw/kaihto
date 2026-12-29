@@ -14,7 +14,7 @@ const Home = () => {
   const { t } = useTranslation();
 
   return (
-    <section className="mx-auto mt-6 flex max-w-[30rem] flex-col items-center gap-6 text-center" aria-labelledby="home-title">
+    <section className="mx-auto mt-6 flex max-w-120 flex-col items-center gap-6 text-center" aria-labelledby="home-title">
       <ul className="flex gap-3" aria-hidden="true">
         {HERO_LETTERS.map(({ letter, tilt }) => (
           <li
@@ -53,7 +53,7 @@ const Home = () => {
           {t('home.practiceVowels')}
         </ButtonLink>
       </div>
-      <ul className="mt-2 grid w-full grid-cols-3 gap-3" aria-label={t('home.classes')}>
+      <ul className="mt-2 grid w-full grid-cols-3 gap-3" aria-label={t('home.classes')} role="list">
         {consonantClasses.map((consonantClass) => (
           <li key={consonantClass.id} className="flex flex-col rounded-2xl border-2 border-line px-2 py-3">
             <span className="text-2xl font-extrabold text-brand">

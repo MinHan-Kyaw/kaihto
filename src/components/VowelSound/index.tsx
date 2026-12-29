@@ -11,7 +11,11 @@ const VowelSound = ({ vowel }: VowelSoundProps) => {
   const { lang } = useTranslation();
 
   if (lang === 'en') {
-    return <span className="whitespace-nowrap">( {vowel.sound} )</span>;
+    return (
+      <span className="whitespace-nowrap" lang="th-Latn">
+        ( {vowel.sound} )
+      </span>
+    );
   }
 
   return (
@@ -22,7 +26,9 @@ const VowelSound = ({ vowel }: VowelSoundProps) => {
           {vowel.pronunciation}
         </span>
       </span>{' '}
-      <span className="whitespace-nowrap">- {vowel.sound} )</span>
+      <span className="whitespace-nowrap" lang="th-Latn">
+        - {vowel.sound} )
+      </span>
     </>
   );
 };

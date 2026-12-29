@@ -81,7 +81,7 @@ describe('CollapsibleSection', () => {
 
       await userEvent.click(screen.getByRole('button', { name: /^Chapter 5/ }));
 
-      expect(onToggle).toHaveBeenCalledOnce();
+      expect(onToggle).toHaveBeenCalledTimes(1);
     });
   });
 });

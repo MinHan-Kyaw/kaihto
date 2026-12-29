@@ -2,7 +2,8 @@ import { classNames } from '../../helpers/classNames';
 import { getLetterWithWord } from '../../helpers/vocabulary';
 import { useTranslation } from '../../i18n';
 import type { VocabularyItem } from '../../types/learning';
-import ResultIcon, { type AnswerResult } from '../ResultIcon';
+import ResultIcon from '../ResultIcon';
+import type { AnswerResult } from '../ResultIcon';
 
 export type SpeechStatus = 'idle' | 'listening' | 'no-speech' | 'blocked' | 'failed';
 

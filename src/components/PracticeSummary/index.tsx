@@ -49,9 +49,7 @@ const PracticeSummary = ({
         {t('practice.summary.complete')}
       </h1>
       <div className="flex w-full flex-col items-center rounded-3xl border-2 border-brand-border bg-brand-light p-6 shadow-edge-brand-soft">
-        <span className="text-[0.8125rem] font-bold tracking-[0.05em] text-ink-muted uppercase">
-          {t('practice.summary.score')}
-        </span>
+        <span className="text-[0.8125rem] font-bold tracking-wider text-ink-muted uppercase">{t('practice.summary.score')}</span>
         <span className="text-5xl leading-[1.2] font-extrabold">
           {score} / {total}
         </span>
