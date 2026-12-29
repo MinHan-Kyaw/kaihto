@@ -92,6 +92,12 @@ describe('lint rules', { timeout: 30_000 }, () => {
       'export const Sound = () => <span lang="en">{vowel.sound}</span>;',
       'export const Sound = () => <span lang="th-Latn">{vowel.sound}</span>;',
     ],
+    [
+      'no-restricted-syntax',
+      'src/components/AnswerOptions/index.tsx',
+      'export const Name = () => {\n  const content = getContentText(lang);\n\n  return <span lang={content.lang} />;\n};',
+      'export const Name = () => {\n  const contentText = getContentText(lang);\n\n  return <span lang={contentText.lang} />;\n};',
+    ],
   ])('%s reports the old form and accepts the new one', async (ruleId, filePath, bad, good) => {
     expect(await getRuleIds(bad, filePath)).toEqual([ruleId]);
     expect(await getRuleIds(good, filePath)).toEqual([]);

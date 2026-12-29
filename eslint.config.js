@@ -41,6 +41,10 @@ const RESTRICTED_SYNTAX = [
       "JSXElement:not(:has(> JSXOpeningElement:has(JSXAttribute[name.name='lang'][value.value='th-Latn']))) > JSXExpressionContainer > :matches(MemberExpression[property.name='sound'], Identifier[name='sound'])",
     message: 'Mark a romanized sound with lang="th-Latn".',
   },
+  {
+    selector: "VariableDeclarator[init.callee.name='getContentText'] > Identifier.id[name!='contentText']",
+    message: 'Name the result of getContentText contentText.',
+  },
 ];
 
 export default defineConfig(

@@ -30,7 +30,7 @@ const getOptionResult = (
 
 const AnswerOptions = ({ question, selectedAnswerId, answered, onSelectAnswer }: AnswerOptionsProps) => {
   const { lang, t } = useTranslation();
-  const content = getContentText(lang);
+  const contentText = getContentText(lang);
 
   return (
     <ul className="grid w-full gap-3 md:grid-cols-3" aria-label={t('common.answerOptions')} role="list">
@@ -46,8 +46,8 @@ const AnswerOptions = ({ question, selectedAnswerId, answered, onSelectAnswer }:
               {getLetterWithWord(option)}
             </span>{' '}
             <span
-              className={classNames('text-[1.0625rem] leading-[1.8] text-ink-muted', content.font)}
-              lang={content.pronunciationLang}
+              className={classNames('text-[1.0625rem] leading-[1.8] text-ink-muted', contentText.font)}
+              lang={contentText.pronunciationLang}
             >
               {getPronunciation(option, lang)}
             </span>
