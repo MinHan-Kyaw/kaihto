@@ -16,19 +16,19 @@ const DEFAULT_CLASS_ID: ConsonantClassId = 'middle';
 const isConsonantClassId = (value: string | null): value is ConsonantClassId =>
   consonantClasses.some((consonantClass) => consonantClass.id === value);
 
-const counts = Object.fromEntries(
+const COUNTS = Object.fromEntries(
   consonantClasses.map((consonantClass) => [consonantClass.id, getConsonantsByClass(consonants, consonantClass.id).length])
 ) as Record<ConsonantClassId, number>;
 
 type ConsonantTabId = ConsonantClassId | 'all';
 
 // Labels are translation keys.
-const tabs: { id: ConsonantTabId; label: string }[] = [
+const TABS: { id: ConsonantTabId; label: string }[] = [
   ...consonantClasses.map((consonantClass) => ({ id: consonantClass.id, label: `classes.${consonantClass.id}.shortName` })),
   { id: 'all', label: 'common.all' },
 ];
 
-const tabCounts: Record<ConsonantTabId, number> = { ...counts, all: consonants.length };
+const TAB_COUNTS: Record<ConsonantTabId, number> = { ...COUNTS, all: consonants.length };
 
 const CARD_PARTS = [
   { id: 'thai', label: 'cards.thai' },
@@ -38,7 +38,7 @@ const CARD_PARTS = [
 
 type CardPart = (typeof CARD_PARTS)[number]['id'];
 
-const classes = consonantClasses.map((consonantClass) => ({
+const CLASSES = consonantClasses.map((consonantClass) => ({
   ...consonantClass,
   consonants: getConsonantsByClass(consonants, consonantClass.id),
 }));
@@ -84,8 +84,8 @@ const Consonants = ({ showAll = false }: ConsonantsProps) => {
 
       <div className="sticky top-header z-5 -mx-4 -mt-2 bg-surface px-4 py-2">
         <ClassTabs
-          items={tabs.map(({ id, label }) => ({ id, label: t(label) }))}
-          counts={tabCounts}
+          items={TABS.map(({ id, label }) => ({ id, label: t(label) }))}
+          counts={TAB_COUNTS}
           selectedId={selectedTabId}
           label={t('consonants.tabs')}
           countLabel={t('consonants.count')}
@@ -104,7 +104,7 @@ const Consonants = ({ showAll = false }: ConsonantsProps) => {
           </div>
           {/* The low class has more letters than the middle and high classes together, so it gets a double-width column. */}
           <div className="grid gap-4 sm:grid-cols-[1fr_1fr_2fr]">
-            {classes.map((consonantClass) => (
+            {CLASSES.map((consonantClass) => (
               <section key={consonantClass.id} aria-labelledby={`consonant-class-${consonantClass.id}`}>
                 <h2 id={`consonant-class-${consonantClass.id}`} className="mb-2 text-center text-lg font-bold">
                   {t(`classes.${consonantClass.id}.name`)}

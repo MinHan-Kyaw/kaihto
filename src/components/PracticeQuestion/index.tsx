@@ -1,4 +1,5 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef } from 'react';
+import type { ReactNode } from 'react';
 
 import { assetUrl } from '../../helpers/assetUrl';
 import { classNames } from '../../helpers/classNames';
@@ -14,7 +15,7 @@ interface PracticeQuestionProps {
 
 const PracticeQuestion = ({ question, children }: PracticeQuestionProps) => {
   const { lang, t } = useTranslation();
-  const content = getContentText(lang);
+  const contentText = getContentText(lang);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const isFirstQuestion = useRef(true);
   const { answer, mode } = question;
@@ -35,7 +36,7 @@ const PracticeQuestion = ({ question, children }: PracticeQuestionProps) => {
             className="size-full object-contain drop-shadow-picture"
             src={assetUrl(answer.image)}
             alt={getMeaning(answer, lang)}
-            lang={content.lang}
+            lang={contentText.lang}
           />
         </div>
       )}
@@ -43,7 +44,10 @@ const PracticeQuestion = ({ question, children }: PracticeQuestionProps) => {
         {t(`practice.prompts.${mode}`)}
       </h2>
       {mode === 'type' && (
-        <p className={classNames('-mt-2 text-[1.0625rem] leading-[1.8] text-ink-muted', content.font)} lang={content.lang}>
+        <p
+          className={classNames('-mt-2 text-[1.0625rem] leading-[1.8] text-ink-muted', contentText.font)}
+          lang={contentText.pronunciationLang}
+        >
           {getPronunciation(answer, lang)}
         </p>
       )}
@@ -52,7 +56,10 @@ const PracticeQuestion = ({ question, children }: PracticeQuestionProps) => {
           <span className="font-thai text-[1.625rem] leading-[1.3] font-medium" lang="th">
             {getLetterWithWord(answer)}
           </span>{' '}
-          <span className={classNames('text-[1.0625rem] leading-[1.8] text-ink-muted', content.font)} lang={content.lang}>
+          <span
+            className={classNames('text-[1.0625rem] leading-[1.8] text-ink-muted', contentText.font)}
+            lang={contentText.pronunciationLang}
+          >
             {getPronunciation(answer, lang)}
           </span>
         </p>

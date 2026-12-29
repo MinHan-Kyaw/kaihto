@@ -1,10 +1,12 @@
-import { useId, type FormEvent } from 'react';
+import { useId } from 'react';
+import type { FormEvent } from 'react';
 
 import { classNames } from '../../helpers/classNames';
 import { getLetterWithWord } from '../../helpers/vocabulary';
 import { useTranslation } from '../../i18n';
 import type { VocabularyItem } from '../../types/learning';
-import ResultIcon, { type AnswerResult } from '../ResultIcon';
+import ResultIcon from '../ResultIcon';
+import type { AnswerResult } from '../ResultIcon';
 
 interface TypedAnswerProps {
   value: string;
@@ -39,7 +41,7 @@ const TypedAnswer = ({ value, answered, result, correctAnswer, onChange, onSubmi
         <input
           id={inputId}
           className={classNames(
-            'min-h-[4.75rem] w-full rounded-2xl border-2 px-12 py-2 text-center font-thai text-[1.625rem] leading-[1.3] font-medium text-ink shadow-edge read-only:cursor-default',
+            'min-h-19 w-full rounded-2xl border-2 px-12 py-2 text-center font-thai text-[1.625rem] leading-[1.3] font-medium text-ink shadow-edge read-only:cursor-default',
             STATUS_CLASS_NAMES[result ?? 'default']
           )}
           type="text"

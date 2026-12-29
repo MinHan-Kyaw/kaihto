@@ -2,7 +2,8 @@ import type { ButtonHTMLAttributes } from 'react';
 
 import { classNames } from '../../helpers/classNames';
 
-import { getButtonClassName, type ButtonVariant } from './className';
+import { getButtonClassName } from './className';
+import type { ButtonVariant } from './className';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
