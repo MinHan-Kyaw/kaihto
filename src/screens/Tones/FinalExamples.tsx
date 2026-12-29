@@ -1,6 +1,6 @@
 import { finalExamples, vowels } from '../../data';
 import { classNames } from '../../helpers/classNames';
-import { getContentText } from '../../helpers/language';
+import { getContentText, getPronunciation } from '../../helpers/language';
 import { combineVowel, getVowelLabel } from '../../helpers/vowels';
 import { useTranslation } from '../../i18n';
 import type { FinalExample, FinalExampleMark, FinalExampleVowel, Vowel, VowelForm } from '../../types/learning';
@@ -66,7 +66,7 @@ const MarkPointer = ({ mark }: { mark: FinalExampleMark }) => {
       </svg>
       <span className="-mt-2.5 flex items-center gap-1 text-sm font-bold">
         <span className={contentText.font} lang={contentText.lang}>
-          {lang === 'en' ? mark.pronunciationEn : mark.pronunciation}
+          {getPronunciation(mark, lang)}
         </span>{' '}
         {/* The mark itself, large, as the owner asked. It sits on a no-break space, which leaves it high above the line,
             so it is moved down to sit between the brackets. */}
@@ -156,8 +156,7 @@ const ExampleRow = ({
           <>
             {' '}
             <span className="sr-only">
-              <span lang="th">{mark.thaiName}</span>{' '}
-              <span lang={contentText.lang}>{lang === 'en' ? mark.pronunciationEn : mark.pronunciation}</span>
+              <span lang="th">{mark.thaiName}</span> <span lang={contentText.lang}>{getPronunciation(mark, lang)}</span>
             </span>
           </>
         )}
