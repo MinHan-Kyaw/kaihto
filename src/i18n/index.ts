@@ -40,7 +40,7 @@ export const translate = (lang: Language, key: string, values?: TranslationValue
 // Without a provider (most unit tests) the app reads English.
 export const LanguageContext = createContext<Language>('en');
 
-export const useTranslation = () => {
+export const useTranslation = (): { lang: Language; t: (key: string, values?: TranslationValues) => string } => {
   const lang = useContext(LanguageContext);
   const t = useCallback((key: string, values?: TranslationValues) => translate(lang, key, values), [lang]);
 
@@ -53,8 +53,9 @@ export const getLanguageFromPath = (pathname: string, base: string): Language =>
   return path === BURMESE_PATH_SEGMENT || path.startsWith(`${BURMESE_PATH_SEGMENT}/`) ? 'my' : DEFAULT_LANGUAGE;
 };
 
-export const getRouterBasename = (lang: Language, base: string) => (lang === 'my' ? `${base}${BURMESE_PATH_SEGMENT}` : base);
+export const getRouterBasename = (lang: Language, base: string): string =>
+  lang === 'my' ? `${base}${BURMESE_PATH_SEGMENT}` : base;
 
 // `path` is the router location (pathname + search), relative to the current language's basename.
-export const getPathInLanguage = (path: string, lang: Language, base: string) =>
+export const getPathInLanguage = (path: string, lang: Language, base: string): string =>
   `${getRouterBasename(lang, base).replace(/\/$/, '')}${path}`;

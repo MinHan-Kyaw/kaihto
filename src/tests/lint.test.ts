@@ -32,6 +32,12 @@ describe('lint rules', { timeout: 30_000 }, () => {
       'export const Card = ({ className }: { className: string }) => <li className={`px-3 ${className}`} />;',
       "import { classNames } from '../../helpers/classNames';\n\nexport const Card = ({ className }: { className: string }) => <li className={classNames('px-3', className)} />;",
     ],
+    [
+      '@typescript-eslint/explicit-module-boundary-types',
+      'src/helpers/language.ts',
+      'export const getFont = (lang: string) => lang;',
+      'export const getFont = (lang: string): string => lang;',
+    ],
   ])('%s reports the old form and accepts the new one', async (ruleId, filePath, bad, good) => {
     expect(await getRuleIds(bad, filePath)).toEqual([ruleId]);
     expect(await getRuleIds(good, filePath)).toEqual([]);
