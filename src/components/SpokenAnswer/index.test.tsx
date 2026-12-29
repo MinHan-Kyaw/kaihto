@@ -3,7 +3,8 @@ import userEvent from '@testing-library/user-event';
 
 import { buildVocabularyItem } from '../../tests/fixtures';
 
-import SpokenAnswer, { type SpeechStatus } from '.';
+import SpokenAnswer from '.';
+import type { SpeechStatus } from '.';
 
 const renderSpokenAnswer = (
   overrides: Partial<{ transcript: string; status: SpeechStatus; answered: boolean; result: 'correct' | 'incorrect' | null }> = {}

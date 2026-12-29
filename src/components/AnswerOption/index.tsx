@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 
 import { classNames } from '../../helpers/classNames';
-import ResultIcon, { type AnswerResult } from '../ResultIcon';
+import ResultIcon from '../ResultIcon';
+import type { AnswerResult } from '../ResultIcon';
 
 type AnswerStatus = 'default' | 'selected' | AnswerResult;
 

@@ -1,8 +1,10 @@
-import { Link, type LinkProps } from 'react-router';
+import { Link } from 'react-router';
+import type { LinkProps } from 'react-router';
 
 import { classNames } from '../../helpers/classNames';
 
-import { getButtonClassName, type ButtonVariant } from './className';
+import { getButtonClassName } from './className';
+import type { ButtonVariant } from './className';
 
 interface ButtonLinkProps extends LinkProps {
   variant?: ButtonVariant;
