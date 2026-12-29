@@ -36,6 +36,11 @@ const RESTRICTED_SYNTAX = [
     selector: 'Literal[regex.pattern=/\\[[^\\]]*[\\u0E00\\u0E31\\u0E34-\\u0E3A\\u0E47-\\u0E4E\\u0E7F]/]',
     message: 'Write Thai marks in a character class as \\u escapes; on their own they are hard to read.',
   },
+  {
+    selector:
+      "JSXElement:not(:has(> JSXOpeningElement:has(JSXAttribute[name.name='lang'][value.value='th-Latn']))) > JSXExpressionContainer > :matches(MemberExpression[property.name='sound'], Identifier[name='sound'])",
+    message: 'Mark a romanized sound with lang="th-Latn".',
+  },
 ];
 
 export default defineConfig(
