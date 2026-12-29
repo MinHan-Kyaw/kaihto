@@ -45,7 +45,10 @@ const AnswerOptions = ({ question, selectedAnswerId, answered, onSelectAnswer }:
             <span className="font-thai text-[1.625rem] leading-[1.3] font-medium" lang="th">
               {getLetterWithWord(option)}
             </span>{' '}
-            <span className={classNames('text-[1.0625rem] leading-[1.8] text-ink-muted', content.font)} lang={content.lang}>
+            <span
+              className={classNames('text-[1.0625rem] leading-[1.8] text-ink-muted', content.font)}
+              lang={content.pronunciationLang}
+            >
               {getPronunciation(option, lang)}
             </span>
           </AnswerOption>

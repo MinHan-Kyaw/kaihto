@@ -44,7 +44,10 @@ const PracticeQuestion = ({ question, children }: PracticeQuestionProps) => {
         {t(`practice.prompts.${mode}`)}
       </h2>
       {mode === 'type' && (
-        <p className={classNames('-mt-2 text-[1.0625rem] leading-[1.8] text-ink-muted', content.font)} lang={content.lang}>
+        <p
+          className={classNames('-mt-2 text-[1.0625rem] leading-[1.8] text-ink-muted', content.font)}
+          lang={content.pronunciationLang}
+        >
           {getPronunciation(answer, lang)}
         </p>
       )}
@@ -53,7 +56,10 @@ const PracticeQuestion = ({ question, children }: PracticeQuestionProps) => {
           <span className="font-thai text-[1.625rem] leading-[1.3] font-medium" lang="th">
             {getLetterWithWord(answer)}
           </span>{' '}
-          <span className={classNames('text-[1.0625rem] leading-[1.8] text-ink-muted', content.font)} lang={content.lang}>
+          <span
+            className={classNames('text-[1.0625rem] leading-[1.8] text-ink-muted', content.font)}
+            lang={content.pronunciationLang}
+          >
             {getPronunciation(answer, lang)}
           </span>
         </p>

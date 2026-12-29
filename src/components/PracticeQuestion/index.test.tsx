@@ -26,7 +26,7 @@ describe('PracticeQuestion', () => {
       );
 
       expect(screen.getByRole('heading', { name: 'Type the Thai letter' })).toBeInTheDocument();
-      expect(screen.getByText('gor gai')).toHaveAttribute('lang', 'en');
+      expect(screen.getByText('gor gai')).toHaveAttribute('lang', 'th-Latn');
       expect(screen.queryByText(/ไก่/)).not.toBeInTheDocument();
     });
   });
@@ -42,7 +42,7 @@ describe('PracticeQuestion', () => {
       expect(screen.getByRole('heading', { name: 'Which group is this letter in?' })).toBeInTheDocument();
       expect(screen.getByRole('img', { name: 'chicken' })).toBeInTheDocument();
       expect(screen.getByText('ก (ไก่)')).toHaveAttribute('lang', 'th');
-      expect(screen.getByText('gor gai')).toHaveAttribute('lang', 'en');
+      expect(screen.getByText('gor gai')).toHaveAttribute('lang', 'th-Latn');
     });
   });
 

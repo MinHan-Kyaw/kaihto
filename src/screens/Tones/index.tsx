@@ -242,7 +242,7 @@ const FourMarks = () => {
                     <span className="font-thai font-medium" lang="th">
                       {mark.thaiName}
                     </span>{' '}
-                    <span className={classNames('text-sm text-ink-muted', contentText.font)} lang={contentText.lang}>
+                    <span className={classNames('text-sm text-ink-muted', contentText.font)} lang={contentText.pronunciationLang}>
                       {getPronunciation(mark, lang)}
                     </span>
                   </>

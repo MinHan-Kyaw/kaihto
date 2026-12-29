@@ -81,7 +81,8 @@ public/
 - Screens compose components, read data from `src/data`, hold state, and call services.
 - Every text node in Thai gets `lang="th"`. `<html lang>` is set to the page language (`my` or `en`), so UI text needs no
   `lang`. Learning content that switches language takes `lang` and the Myanmar font from `getContentText(lang)`
-  (`src/helpers/language.ts`); Burmese content that is always Burmese gets `lang="my"` and `font-burmese`.
+  (`src/helpers/language.ts`), and a pronunciation takes its `pronunciationLang`: romanized Thai is `th-Latn`, not `en`.
+  Burmese content that is always Burmese gets `lang="my"` and `font-burmese`.
 - Thai text uses `font-thai` (Sarabun, a looped font chosen because its letters, including ฃ and ฅ, match the macOS
   Thonburi style) at `font-normal`/`font-medium`. Heavier weights fill in the loops that learners rely on to tell letters
   apart (e.g. ด/ค). Its Latin subset is loaded too, so dashes and brackets inside Thai text match. Sarabun has no dotted

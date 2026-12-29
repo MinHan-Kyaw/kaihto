@@ -114,12 +114,8 @@ const WordCard = ({
             </span>
           )}
           {showMeaning && pronunciation && ' '}
-          {/* Romanized Thai in English, Burmese script in Burmese. */}
           {pronunciation && (
-            <span
-              className={classNames('whitespace-nowrap text-ink-muted', content.font)}
-              lang={lang === 'en' ? 'th-Latn' : 'my'}
-            >
+            <span className={classNames('whitespace-nowrap text-ink-muted', content.font)} lang={content.pronunciationLang}>
               ({pronunciation})
             </span>
           )}
